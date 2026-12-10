@@ -10,7 +10,7 @@
 
 .hero {
   min-height: 100vh;
-  background: url('../../images/homepage img.png') center / cover no-repeat;
+  background: url('../../images/homepage img.webp') center / cover no-repeat;
   display: flex;
   flex-direction: column;
   align-items: center;
