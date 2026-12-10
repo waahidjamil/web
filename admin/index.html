@@ -304,6 +304,16 @@
 
   async function uploadMany(files) {
     for (const f of [...files]) await uploadOne(f);
+    refreshLibrary();
+  }
+  async function refreshLibrary() {
+    try {
+      const { media } = await api('/api/admin/media');
+      const known = new Set(media.map((m) => m.url));
+      // keep just-uploaded files the storage listing hasn't caught up on yet
+      state.media = [...state.media.filter((m) => !known.has(m.url) && Date.now() - new Date(m.uploadedAt) < 60000), ...media];
+      renderLibrary();
+    } catch {}
   }
 
   // Resize big photos in the browser before upload (max 2560px, WebP). Videos go up as-is.
@@ -342,15 +352,15 @@
         multipart: file.size > 25 * 1048576,
         onUploadProgress: ({ percentage }) => { bar.style.width = percentage + '%'; st.textContent = Math.round(percentage) + '%'; },
       });
-      const { media } = await api('/api/admin/media', { method: 'POST', body: {
-        url: blob.url, pathname: blob.pathname, contentType: file.type, size: file.size,
-        name: original.name, width, height,
-      } });
-      state.media = media; renderLibrary();
+      // Show it right away, then refresh the library from storage.
+      const item = { url: blob.url, pathname: blob.pathname, name: original.name, size: file.size, width, height,
+        type: file.type.startsWith('video/') ? 'video' : 'image', uploadedAt: new Date().toISOString() };
+      state.media = [item, ...state.media.filter((m) => m.url !== blob.url)];
+      renderLibrary();
       bar.style.width = '100%'; row.classList.add('done');
       st.textContent = shrunk ? `Done · shrunk ${fmtSize(shrunk[0])} → ${fmtSize(shrunk[1])}` : 'Done';
       setTimeout(() => row.remove(), 6000);
-      return media.find((m) => m.url === blob.url);
+      return item;
     } catch (e) {
       row.classList.add('err'); st.textContent = e.message || 'Upload failed';
       return null;
