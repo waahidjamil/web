@@ -408,3 +408,18 @@ a.lsts-card:hover { transform: translateY(-3px); }
   .lst-film-cap { justify-content: center; text-align: left; }
   .lst-film-grid { gap: 44px; }
 }
+
+/* ===== iPhone-style frame for the Quick Tour ===== */
+.lst-film.lst-iphone { overflow: visible; background: #0b0b0d; border: 0; border-radius: 46px; padding: 11px;
+  box-shadow: 0 0 0 2px #2a2c31, 0 0 0 3px #0b0b0d, 0 30px 70px rgba(11, 29, 58, .28); }
+.lst-iphone .lst-screen { position: relative; width: 100%; height: 100%; border-radius: 35px; overflow: hidden; background: #000; }
+.lst-iphone .lst-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.lst-notch { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 38%; height: 24px; background: #0b0b0d; border-radius: 0 0 16px 16px; z-index: 5; pointer-events: none; }
+.lst-notch::after { content: ''; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 34%; height: 5px; border-radius: 3px; background: #1d1f24; }
+.lst-homebar { position: absolute; left: 50%; bottom: 19px; transform: translateX(-50%); width: 34%; height: 4px; border-radius: 3px; background: rgba(255, 255, 255, .78); z-index: 5; pointer-events: none; mix-blend-mode: difference; }
+.lst-side-btn { position: absolute; width: 3px; background: #2a2c31; border-radius: 2px; z-index: -1; }
+.lst-side-l1 { left: -4px; top: 17%; height: 7%; }
+.lst-side-l2 { left: -4px; top: 26%; height: 7%; }
+.lst-side-r { right: -4px; top: 22%; height: 11%; }
+.lst-iphone .lst-fs-hit { bottom: 6px; right: 4px; }
+@media (max-width: 900px) { .lst-film.lst-iphone { max-width: 320px; border-radius: 44px; } }

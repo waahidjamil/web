@@ -125,9 +125,16 @@
           <div class="lst-film-cap"><span class="lst-cap-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>The Full Film</b><i>Cinematic property tour · Sound on</i></span></div>
         </div>
         <div>
-          <div class="lst-film tall">
-            <iframe src="https://listings.upwardstudio.com/videos/01a25719-9a11-7b70-9a24-a2285cd339b4" title="979 Saigon Circle — short tour" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen webkitallowfullscreen loading="lazy"></iframe>
-            <button type="button" class="lst-fs-hit" aria-label="Watch full screen"></button>
+          <div class="lst-film tall lst-iphone">
+            <div class="lst-screen">
+              <iframe src="https://listings.upwardstudio.com/videos/01a25719-9a11-7b70-9a24-a2285cd339b4" title="979 Saigon Circle — short tour" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen webkitallowfullscreen loading="lazy"></iframe>
+              <button type="button" class="lst-fs-hit" aria-label="Watch full screen"></button>
+            </div>
+            <span class="lst-notch" aria-hidden="true"></span>
+            <span class="lst-homebar" aria-hidden="true"></span>
+            <span class="lst-side-btn lst-side-l1" aria-hidden="true"></span>
+            <span class="lst-side-btn lst-side-l2" aria-hidden="true"></span>
+            <span class="lst-side-btn lst-side-r" aria-hidden="true"></span>
           </div>
           <div class="lst-film-cap"><span class="lst-cap-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>The Quick Tour</b><i>Short walkthrough · Made for mobile</i></span></div>
         </div>
@@ -398,7 +405,7 @@
     var theater = document.getElementById('theater'), frame = theater.querySelector('.lst-theater-frame');
     var home = null, moved = null;
     function open(film) {
-      moved = film.querySelector('iframe'); home = film;
+      moved = film.querySelector('iframe'); home = moved.parentNode;
       theater.classList.toggle('tall', film.classList.contains('tall'));
       frame.insertBefore(moved, frame.firstChild); // moving the player resets it, so tap play again inside
       theater.classList.add('open'); document.body.style.overflow = 'hidden';
