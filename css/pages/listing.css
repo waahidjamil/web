@@ -354,3 +354,12 @@ a.lsts-card:hover { transform: translateY(-3px); }
 .lsts-hero-shade { background:
   radial-gradient(ellipse at 50% 0%, rgba(6, 15, 31, .88) 0%, rgba(6, 15, 31, .5) 42%, rgba(6, 15, 31, .08) 78%),
   linear-gradient(0deg, rgba(6, 15, 31, .3) 0%, transparent 30%); }
+
+/* Featured card: title block at the top, buttons at the bottom */
+.lsts-hero-content { inset: 0; top: 0; bottom: 0; padding: 46px 24px 40px; justify-content: space-between; pointer-events: none; }
+.lsts-hero-content > * { pointer-events: auto; }
+.lsts-hero-top { display: flex; flex-direction: column; align-items: center; }
+.lsts-hero-actions { margin-top: 0; }
+.lsts-hero-shade { background:
+  linear-gradient(180deg, rgba(6, 15, 31, .82) 0%, rgba(6, 15, 31, .35) 30%, transparent 50%),
+  linear-gradient(0deg, rgba(6, 15, 31, .7) 0%, rgba(6, 15, 31, .2) 22%, transparent 38%); }
