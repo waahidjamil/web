@@ -176,13 +176,13 @@
         <input type="hidden" name="property" value="979 Saigon Circle, McLean, VA 22102">
         <div class="lst-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
         <div class="lst-row">
-          <label>First name<input name="firstName" autocomplete="given-name" required></label>
-          <label>Last name<input name="lastName" autocomplete="family-name" required></label>
+          <label><span>First name <span class="lst-req" aria-hidden="true">*</span></span><input name="firstName" autocomplete="given-name" required></label>
+          <label><span>Last name <span class="lst-req" aria-hidden="true">*</span></span><input name="lastName" autocomplete="family-name" required></label>
         </div>
-        <label>Email<input name="email" type="email" autocomplete="email" required></label>
-        <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+        <label><span>Email <span class="lst-req" aria-hidden="true">*</span></span><input name="email" type="email" autocomplete="email" required></label>
+        <label><span>Phone <span class="lst-req" aria-hidden="true">*</span></span><input name="phone" type="tel" autocomplete="tel" required></label>
         <fieldset class="lst-choice">
-          <legend>Are you working with an agent?</legend>
+          <legend>Are you working with an agent? <span class="lst-req" aria-hidden="true">*</span></legend>
           <label><input type="radio" name="hasAgent" value="no" checked> No</label>
           <label><input type="radio" name="hasAgent" value="yes"> Yes</label>
         </fieldset>

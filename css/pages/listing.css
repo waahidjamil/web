@@ -284,3 +284,4 @@ a.lsts-card:hover { transform: translateY(-3px); }
 /* Center the "working with an agent?" question and its options */
 .lst-choice { justify-content: center; text-align: center; }
 .lst-choice legend { text-align: center; width: 100%; }
+.lst-req { color: var(--color-gold-dark); font-weight: 700; }
