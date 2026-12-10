@@ -271,3 +271,7 @@ a.lsts-card:hover { transform: translateY(-3px); }
 .lsts-feature-info { align-items: center; text-align: center; }
 .lsts-feature-info .lst-btn { align-self: center; }
 .lsts-feature-info p { max-width: 380px; }
+/* Featured listing card: center the text block */
+.lsts-feature-info { align-items: center; text-align: center; }
+.lsts-feature-info .lst-btn { align-self: center; }
+.lsts-feature-info p { max-width: 380px; }
