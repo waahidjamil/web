@@ -375,3 +375,11 @@ a.lsts-card:hover { transform: translateY(-3px); }
 }
 @keyframes goldFlash { 0% { background-position: 100% 0; } 100% { background-position: 0% 0; } }
 @media (prefers-reduced-motion: reduce) { .gold-flash { animation: none; } }
+/* 4-stat bar */
+.lsts-head-stats { max-width: 960px; }
+@media (max-width: 700px) {
+  .lsts-head-stats { display: grid; grid-template-columns: 1fr 1fr; }
+  .lsts-head-stats div + div { border-top: 0; border-left: 0; }
+  .lsts-head-stats div:nth-child(even) { border-left: 1px solid rgba(201,169,110,.25); }
+  .lsts-head-stats div:nth-child(n+3) { border-top: 1px solid rgba(201,169,110,.25); }
+}
