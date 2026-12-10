@@ -117,11 +117,11 @@ document.addEventListener('DOMContentLoaded', function () {
         var progress = Math.min((timestamp - start) / duration, 1);
         var easedProgress = easeOutQuad(progress);
         var current = Math.floor(easedProgress * target);
-        el.textContent = prefix + current + suffix;
+        el.textContent = prefix + current.toLocaleString('en-US') + suffix;
         if (progress < 1) {
           requestAnimationFrame(step);
         } else {
-          el.textContent = prefix + target + suffix;
+          el.textContent = prefix + target.toLocaleString('en-US') + suffix;
         }
       }
 
@@ -626,11 +626,11 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!start) start = timestamp;
         var progress = Math.min((timestamp - start) / duration, 1);
         var current = Math.floor(aboutEaseOut(progress) * target);
-        el.textContent = prefix + current + suffix;
+        el.textContent = prefix + current.toLocaleString('en-US') + suffix;
         if (progress < 1) {
           requestAnimationFrame(step);
         } else {
-          el.textContent = prefix + target + suffix;
+          el.textContent = prefix + target.toLocaleString('en-US') + suffix;
         }
       }
 
