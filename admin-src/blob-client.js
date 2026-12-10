@@ -1,1 +1,1 @@
-export { upload } from '@vercel/blob/client';
+export { uploadPresigned as upload } from '@vercel/blob/client';

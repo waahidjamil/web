@@ -9,7 +9,7 @@ Upload photos/videos and choose what shows in each spot on the site, no code nee
 - `js/slots.js` runs on each page, asks `/api/media` what's assigned, and swaps the image/video. If nothing is assigned (or anything fails) the page keeps its original image.
 
 ## Setup (one time, in Vercel → project "web")
-1. Storage → Create → Blob → **Public** access → connect to this project (all environments). This adds `BLOB_READ_WRITE_TOKEN`.
+1. Storage → Create → Blob → **Public** access → connect to this project (all environments). This adds `BLOB_STORE_ID` (OIDC); a `BLOB_READ_WRITE_TOKEN` also works.
 2. Settings → Environment Variables → add `ADMIN_PASSWORD` (Production + Preview).
 3. Redeploy.
 
