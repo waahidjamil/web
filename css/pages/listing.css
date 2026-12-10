@@ -281,3 +281,6 @@ a.lsts-card:hover { transform: translateY(-3px); }
 .lsts-feature-info .lsts-loc { margin-top: 10px; }
 .lsts-request { margin-top: 26px; }
 .lsts-feature-info p { max-width: 400px; line-height: 1.85; margin: 22px 0 36px; font-size: .98rem; }
+/* Center the "working with an agent?" question and its options */
+.lst-choice { justify-content: center; text-align: center; }
+.lst-choice legend { text-align: center; width: 100%; }
