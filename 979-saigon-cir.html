@@ -322,7 +322,7 @@
       buttons.forEach(function (b) {
         b.addEventListener('click', function () {
           video.muted = !video.muted;
-          if (!video.muted) { video.currentTime = 0; video.play(); }
+          if (!video.muted && video.paused) video.play().catch(function () {});
           sync();
         });
       });
