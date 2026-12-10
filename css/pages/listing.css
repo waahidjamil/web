@@ -393,3 +393,18 @@ a.lsts-card:hover { transform: translateY(-3px); }
   .lsts-head-stats b { font-size: 1.25rem; }
   .lsts-head-stats span { font-size: .55rem; letter-spacing: .14em; }
 }
+
+/* Film captions: small play icon + title + subline */
+.lst-film-cap { display: flex; align-items: center; gap: 12px; margin-top: 16px; text-transform: none; letter-spacing: 0; }
+.lst-cap-ico { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--color-gold); display: flex; align-items: center; justify-content: center; }
+.lst-cap-ico svg { width: 12px; height: 12px; fill: var(--color-gold); margin-left: 2px; }
+.lst-film-cap b { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--color-navy); }
+.lst-film-cap i { display: block; font-style: normal; font-size: .78rem; color: var(--color-mid-gray); margin-top: 2px; }
+.lst-film { border: 1px solid rgba(201, 169, 110, .35); }
+@media (max-width: 900px) {
+  .lst-film-grid > div { display: flex; flex-direction: column; align-items: center; }
+  .lst-film.wide { width: 100%; }
+  .lst-film.tall { width: 100%; }
+  .lst-film-cap { justify-content: center; text-align: left; }
+  .lst-film-grid { gap: 44px; }
+}
