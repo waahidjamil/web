@@ -192,3 +192,16 @@
 .lst-thanks h2 { color: #fff; }
 .lst-form { border-color: transparent; box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
 .lst-form a { color: var(--color-gold-dark); }
+
+/* Films: both videos exactly the same height, captions on one line.
+   Column widths match the aspect ratios (16:9 vs 9:16 → 3.16 : 1), so heights line up. */
+.lst-films { padding: 80px 0 88px; }
+.lst-films .lst-films-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
+.lst-film-grid { grid-template-columns: minmax(0, 3.1605fr) minmax(0, 1fr); gap: 24px; margin-top: 36px; align-items: start; }
+.lst-film.tall { max-width: none; }
+.lst-film-cap { margin-top: 14px; }
+@media (max-width: 900px) {
+  .lst-films .lst-films-head { display: block; }
+  .lst-film-grid { grid-template-columns: 1fr; }
+  .lst-film.tall { max-width: 340px; }
+}
