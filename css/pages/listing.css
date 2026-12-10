@@ -275,3 +275,4 @@ a.lsts-card:hover { transform: translateY(-3px); }
 .lsts-feature-info { align-items: center; text-align: center; }
 .lsts-feature-info .lst-btn { align-self: center; }
 .lsts-feature-info p { max-width: 380px; }
+.lsts-feature-info p, .lst-sub, .lst-request-copy p { text-wrap: balance; }
