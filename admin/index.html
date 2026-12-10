@@ -542,12 +542,12 @@
           : `<tr><td>${esc(new Date(l.receivedAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }))}</td>
              <td><b>${esc(l.firstName)} ${esc(l.lastName)}</b></td>
              <td><a href="mailto:${esc(l.email)}">${esc(l.email)}</a><br><a href="tel:${esc(l.phone)}">${esc(l.phone)}</a></td>
-             <td>${l.hasAgent === 'yes' ? 'Yes' : 'No'}</td><td>${esc(l.property)}</td><td class="msg">${esc(l.message)}</td></tr>`).join('') +
+             <td>${l.hasAgent === 'yes' ? `Yes${l.agentName ? `<br><b>${esc(l.agentName)}</b>` : ''}${l.agentBrokerage ? `<br><span style="color:var(--mid)">${esc(l.agentBrokerage)}</span>` : ''}` : 'No'}</td><td>${esc(l.property)}</td><td class="msg">${esc(l.message)}</td></tr>`).join('') +
         '</tbody></table></div>';
     } catch (e) { if (e.message !== 'Signed out') $('leads').innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
   }
   $('leads-csv').addEventListener('click', () => {
-    const cols = ['receivedAt', 'firstName', 'lastName', 'email', 'phone', 'hasAgent', 'property', 'message'];
+    const cols = ['receivedAt', 'firstName', 'lastName', 'email', 'phone', 'hasAgent', 'agentName', 'agentBrokerage', 'property', 'message'];
     const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
     const csv = [cols.join(','), ...leads.filter((l) => !l.unreadable).map((l) => cols.map((c) => q(l[c])).join(','))].join('\n');
     const a = document.createElement('a');

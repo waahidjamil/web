@@ -21,6 +21,8 @@ export default async function handler(req, res) {
     email: clean(b.email, 160).toLowerCase(),
     phone: clean(b.phone, 40),
     hasAgent: b.hasAgent === 'yes' ? 'yes' : 'no',
+    agentName: b.hasAgent === 'yes' ? clean(b.agentName, 120) : '',
+    agentBrokerage: b.hasAgent === 'yes' ? clean(b.agentBrokerage, 120) : '',
     message: String(b.message ?? '').trim().slice(0, 2000),
     property: clean(b.property, 120),
     page: clean(b.page, 300),
@@ -28,6 +30,9 @@ export default async function handler(req, res) {
   };
   if (!lead.firstName || !lead.lastName || !/^\S+@\S+\.\S+$/.test(lead.email) || lead.phone.replace(/\D/g, '').length < 10) {
     return res.status(400).json({ error: 'Please fill in your name, email and phone.' });
+  }
+  if (lead.hasAgent === 'yes' && !lead.agentName) {
+    return res.status(400).json({ error: "Please add your agent's name." });
   }
   Object.assign(lead, LISTINGS[lead.property] || {});
 

@@ -186,6 +186,10 @@
           <label><input type="radio" name="hasAgent" value="no" checked> No</label>
           <label><input type="radio" name="hasAgent" value="yes"> Yes</label>
         </fieldset>
+        <div class="lst-agent" hidden>
+          <label><span>Your agent's name <span class="lst-req" aria-hidden="true">*</span></span><input name="agentName" autocomplete="off" placeholder="First and last name"></label>
+          <label><span>Their brokerage</span><input name="agentBrokerage" autocomplete="off" placeholder="e.g. Compass"></label>
+        </div>
         <label>Anything else?<textarea name="message" rows="3" placeholder="Timeline, questions, preferred showing times…"></textarea></label>
         <button type="submit" class="lst-btn gold lst-submit">Send Me the Details</button>
         <p class="lst-form-msg" role="status" aria-live="polite"></p>
@@ -281,12 +285,25 @@
     var form = document.getElementById('lead-form');
     if (!form) return;
     var msg = form.querySelector('.lst-form-msg'), btn = form.querySelector('.lst-submit');
+    var agentBox = form.querySelector('.lst-agent'), agentInput = form.querySelector('[name=agentName]');
+    form.querySelectorAll('[name=hasAgent]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        var yes = form.querySelector('[name=hasAgent]:checked').value === 'yes';
+        agentBox.hidden = !yes; agentInput.required = yes;
+        if (yes) agentInput.focus();
+      });
+    });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       msg.textContent = '';
       var d = Object.fromEntries(new FormData(form).entries());
       if (!d.firstName || !d.lastName || !/^\S+@\S+\.\S+$/.test(d.email || '') || (d.phone || '').replace(/\D/g, '').length < 10) {
         msg.textContent = 'Please fill in your name, a valid email and a phone number.';
+        return;
+      }
+      if (d.hasAgent === 'yes' && !(d.agentName || '').trim()) {
+        msg.textContent = "Please add your agent's name.";
+        agentInput.focus();
         return;
       }
       d.page = location.href;
