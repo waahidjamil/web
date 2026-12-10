@@ -159,3 +159,9 @@
   .lst-signature { display: none; }
   .lst-hero { min-height: 100svh; }
 }
+
+/* Phones: while the hero film plays untouched, fade the text + dark tint so the video is fully visible */
+.lst-hero.has-video .container,
+.lst-hero.has-video::before { transition: opacity .7s ease; }
+.lst-hero.has-video.is-idle .container { opacity: 0; pointer-events: none; }
+.lst-hero.has-video.is-idle::before { opacity: 0; }

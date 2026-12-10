@@ -342,6 +342,22 @@
       var hb = hero.querySelector('.lst-hero-sound'); hb.hidden = false;
       wireSound(v, [hb]);
       v.play().catch(function () {});
+
+      // Hide the text after a few seconds of just watching; any touch or scroll brings it back.
+      var IDLE_MS = 3500, timer = null;
+      function heroVisible() { var r = hero.getBoundingClientRect(); return r.bottom > window.innerHeight * 0.5 && r.top < window.innerHeight * 0.5; }
+      function arm() { clearTimeout(timer); timer = setTimeout(function () { if (!v.paused && heroVisible()) hero.classList.add('is-idle'); }, IDLE_MS); }
+      function wake() { hero.classList.remove('is-idle'); arm(); }
+      hero.addEventListener('click', function (e) {
+        if (e.target.closest('.lst-hero-sound')) { arm(); return; }   // mute button keeps the video clean
+        if (hero.classList.contains('is-idle')) { e.preventDefault(); wake(); }
+      }, true);
+      ['touchstart', 'scroll', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function (e) {
+        if (ev === 'touchstart' && e.target.closest && e.target.closest('.lst-hero-sound')) return;
+        wake();
+      }, { passive: true }); });
+      v.addEventListener('playing', arm);
+      arm();
       return;
     }
 
