@@ -119,13 +119,15 @@
       <div class="lst-film-grid">
         <div>
           <div class="lst-film wide">
-            <iframe src="https://listings.upwardstudio.com/videos/01a25715-aa74-7a20-8e28-e2f009ce919b" title="979 Saigon Circle — property film" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            <iframe src="https://listings.upwardstudio.com/videos/01a25715-aa74-7a20-8e28-e2f009ce919b" title="979 Saigon Circle — property film" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen webkitallowfullscreen loading="lazy"></iframe>
+            <button type="button" class="lst-expand" aria-label="Watch full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
           </div>
           <div class="lst-film-cap">Full property film</div>
         </div>
         <div>
           <div class="lst-film tall">
-            <iframe src="https://listings.upwardstudio.com/videos/01a25719-9a11-7b70-9a24-a2285cd339b4" title="979 Saigon Circle — short tour" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            <iframe src="https://listings.upwardstudio.com/videos/01a25719-9a11-7b70-9a24-a2285cd339b4" title="979 Saigon Circle — short tour" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen webkitallowfullscreen loading="lazy"></iframe>
+            <button type="button" class="lst-expand" aria-label="Watch full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
           </div>
           <div class="lst-film-cap">60-second tour</div>
         </div>
@@ -196,6 +198,11 @@
       </div>
     </div>
   </section>
+
+  <div class="lst-theater" id="theater" role="dialog" aria-modal="true" aria-label="Video player">
+    <button type="button" class="lst-theater-close" aria-label="Close">&times;</button>
+    <div class="lst-theater-frame"></div>
+  </div>
 
   <div class="lst-lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
     <button class="lst-lb-btn lst-lb-close" aria-label="Close">&times;</button>
@@ -365,6 +372,30 @@
         });
       }, { threshold: 0.35 }).observe(sv);
     } else { sv.preload = 'auto'; sv.play(); }
+  })();
+  </script>
+  <script>
+  // Phones can't make these embedded players full screen (iPhone only allows that for
+  // plain videos), so "Full screen" opens the player in an edge-to-edge viewer instead.
+  (function () {
+    var theater = document.getElementById('theater'), frame = theater.querySelector('.lst-theater-frame');
+    var home = null, moved = null;
+    function open(film) {
+      moved = film.querySelector('iframe'); home = film;
+      theater.classList.toggle('tall', film.classList.contains('tall'));
+      frame.appendChild(moved); // moving the player resets it, so tap play again inside
+      theater.classList.add('open'); document.body.style.overflow = 'hidden';
+    }
+    function close() {
+      if (moved && home) home.insertBefore(moved, home.firstChild);
+      theater.classList.remove('open'); document.body.style.overflow = '';
+      moved = home = null;
+    }
+    document.querySelectorAll('.lst-expand').forEach(function (b) {
+      b.addEventListener('click', function () { open(b.closest('.lst-film')); });
+    });
+    theater.querySelector('.lst-theater-close').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && theater.classList.contains('open')) close(); });
   })();
   </script>
 </body>

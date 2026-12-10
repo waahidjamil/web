@@ -252,3 +252,14 @@ a.lsts-card:hover { transform: translateY(-3px); }
 .lsts-price { font-size: 1.2rem; }
 @media (max-width: 1100px) { .lsts-card { width: calc((100% - 2 * 18px) / 3); } }
 @media (max-width: 640px) { .lsts-card { width: 100%; } }
+
+/* Full-screen viewer for the embedded films (needed on iPhone) */
+.lst-expand { display: none; position: absolute; top: 10px; right: 10px; z-index: 3; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 20px; border: 1px solid rgba(255,255,255,.35); background: rgba(6,15,31,.65); color: #fff; font-family: inherit; font-size: .62rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+.lst-expand svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
+@media (pointer: coarse), (max-width: 900px) { .lst-expand { display: inline-flex; } }
+.lst-theater { position: fixed; inset: 0; z-index: 3000; background: #000; display: none; align-items: center; justify-content: center; }
+.lst-theater.open { display: flex; }
+.lst-theater-frame { position: relative; width: 100vw; aspect-ratio: 16 / 9; max-height: 100svh; max-width: calc(100svh * 16 / 9); }
+.lst-theater.tall .lst-theater-frame { width: auto; height: 100svh; aspect-ratio: 9 / 16; max-width: 100vw; max-height: calc(100vw * 16 / 9); }
+.lst-theater-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.lst-theater-close { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; z-index: 2; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: rgba(0,0,0,.6); color: #fff; font-size: 1.7rem; line-height: 1; cursor: pointer; }
