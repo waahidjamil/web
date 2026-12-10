@@ -244,3 +244,11 @@ a.lsts-card:hover { transform: translateY(-3px); }
   .lsts-feature { grid-template-columns: 1fr; }
   .lsts-feature-info { padding: 28px 24px 32px; }
 }
+/* Sold grid: one even row of 5 on desktop; any partial row is centered */
+.lsts-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.lsts-card { width: calc((100% - 4 * 18px) / 5); }
+.lsts-info { padding: 16px 12px 18px; }
+.lsts-info h3 { font-size: 1rem; }
+.lsts-price { font-size: 1.2rem; }
+@media (max-width: 1100px) { .lsts-card { width: calc((100% - 2 * 18px) / 3); } }
+@media (max-width: 640px) { .lsts-card { width: 100%; } }
