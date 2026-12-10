@@ -125,18 +125,31 @@
           <div class="lst-film-cap"><span class="lst-cap-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>The Full Film</b><i>Cinematic property tour · Sound on</i></span></div>
         </div>
         <div>
-          <div class="lst-film tall lst-iphone">
+          <div class="lst-film tall lst-iphone" data-carousel>
             <div class="lst-screen">
-              <iframe src="https://listings.upwardstudio.com/videos/01a25719-9a11-7b70-9a24-a2285cd339b4" title="979 Saigon Circle — short tour" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen webkitallowfullscreen loading="lazy"></iframe>
-              <button type="button" class="lst-fs-hit" aria-label="Watch full screen"></button>
+              <div class="lst-slide is-active" data-title="The Quick Tour" data-sub="Short walkthrough · Made for mobile">
+                <iframe src="https://listings.upwardstudio.com/videos/01a25719-9a11-7b70-9a24-a2285cd339b4" title="979 Saigon Circle — short tour" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen webkitallowfullscreen loading="lazy"></iframe>
+                <button type="button" class="lst-fs-hit" aria-label="Watch full screen"></button>
+              </div>
+              <!-- PLACEHOLDER: replace this slide with the next video when it arrives -->
+              <div class="lst-slide lst-slide-soon" data-title="Next Film" data-sub="Coming soon">
+                <div class="lst-soon">
+                  <span class="lst-soon-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                  <b>New film</b>
+                  <i>Coming soon</i>
+                </div>
+              </div>
             </div>
             <span class="lst-notch" aria-hidden="true"></span>
             <span class="lst-homebar" aria-hidden="true"></span>
             <span class="lst-side-btn lst-side-l1" aria-hidden="true"></span>
             <span class="lst-side-btn lst-side-l2" aria-hidden="true"></span>
             <span class="lst-side-btn lst-side-r" aria-hidden="true"></span>
+            <button type="button" class="lst-phone-arrow prev" aria-label="Previous video"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="lst-phone-arrow next" aria-label="Next video"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+            <div class="lst-dots" aria-hidden="true"><i class="on"></i><i></i></div>
           </div>
-          <div class="lst-film-cap"><span class="lst-cap-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>The Quick Tour</b><i>Short walkthrough · Made for mobile</i></span></div>
+          <div class="lst-film-cap lst-film-cap-tall"><span class="lst-cap-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>The Quick Tour</b><i>Short walkthrough · Made for mobile</i></span></div>
         </div>
       </div>
     </div>
@@ -405,7 +418,7 @@
     var theater = document.getElementById('theater'), frame = theater.querySelector('.lst-theater-frame');
     var home = null, moved = null;
     function open(film) {
-      moved = film.querySelector('iframe'); home = moved.parentNode;
+      moved = film.querySelector('.lst-slide.is-active iframe') || film.querySelector('iframe'); home = moved.parentNode;
       theater.classList.toggle('tall', film.classList.contains('tall'));
       frame.insertBefore(moved, frame.firstChild); // moving the player resets it, so tap play again inside
       theater.classList.add('open'); document.body.style.overflow = 'hidden';
@@ -423,6 +436,28 @@
     theater.querySelector('.lst-fs-exit').addEventListener('click', close);
     theater.querySelector('.lst-theater-close').addEventListener('click', close);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && theater.classList.contains('open')) close(); });
+  })();
+  </script>
+  <script>
+  // Phone carousel: arrows switch between vertical videos. Leaving a video unloads it so its sound stops.
+  (function () {
+    document.querySelectorAll('[data-carousel]').forEach(function (phone) {
+      var slides = phone.querySelectorAll('.lst-slide'), i = 0;
+      var wrap = phone.parentNode, dots = phone.querySelectorAll('.lst-dots i'), cap = wrap.querySelector('.lst-film-cap-tall');
+      function go(n) {
+        var cur = slides[i], f = cur.querySelector('iframe');
+        if (f) { f.dataset.src = f.src; f.src = 'about:blank'; }
+        cur.classList.remove('is-active');
+        i = (n + slides.length) % slides.length;
+        var next = slides[i], nf = next.querySelector('iframe');
+        if (nf && nf.dataset.src) nf.src = nf.dataset.src;
+        next.classList.add('is-active');
+        dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+        if (cap) { cap.querySelector('b').textContent = next.dataset.title; cap.querySelector('i').textContent = next.dataset.sub; }
+      }
+      phone.querySelector('.prev').addEventListener('click', function () { go(i - 1); });
+      phone.querySelector('.next').addEventListener('click', function () { go(i + 1); });
+    });
   })();
   </script>
 </body>

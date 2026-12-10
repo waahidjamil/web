@@ -423,3 +423,38 @@ a.lsts-card:hover { transform: translateY(-3px); }
 .lst-side-r { right: -4px; top: 22%; height: 11%; }
 .lst-iphone .lst-fs-hit { bottom: 6px; right: 4px; }
 @media (max-width: 900px) { .lst-film.lst-iphone { max-width: 320px; border-radius: 44px; } }
+
+/* ===== iPhone frame v2: screen is exactly 9:16 so the player fits; bezel sits outside it ===== */
+.lst-film.lst-iphone { aspect-ratio: auto; height: auto; padding: 11px; }
+.lst-iphone .lst-screen { height: auto; aspect-ratio: 9 / 16; border-radius: 28px; }
+.lst-homebar { bottom: 4px; height: 3px; width: 30%; background: #3a3d44; mix-blend-mode: normal; }
+.lst-notch { height: 20px; }
+/* desktop: size the phone column so its total height equals the 16:9 film next to it */
+@media (min-width: 901px) {
+  .lst-film-grid { grid-template-columns: minmax(0, 1fr) calc(0.240356 * (100% - 33.625px) + 9.625px); }
+}
+.lst-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .35s ease; }
+.lst-slide.is-active { opacity: 1; visibility: visible; }
+.lst-slide iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.lst-slide-soon { background: radial-gradient(circle at 50% 40%, #1a2f55 0%, var(--color-navy-dark) 70%); }
+.lst-soon { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #fff; text-align: center; }
+.lst-soon-ico { width: 58px; height: 58px; border-radius: 50%; border: 1px solid var(--color-gold); display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+.lst-soon-ico svg { width: 20px; height: 20px; fill: var(--color-gold); margin-left: 3px; }
+.lst-soon b { font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; }
+.lst-soon i { font-style: normal; font-size: .82rem; color: var(--color-gold-light); letter-spacing: .06em; }
+.lst-phone-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 6; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(201, 169, 110, .7); background: rgba(255, 255, 255, .95); box-shadow: 0 6px 18px rgba(11, 29, 58, .2); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: .2s; }
+.lst-phone-arrow svg { width: 16px; height: 16px; fill: none; stroke: var(--color-navy); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.lst-phone-arrow:hover { background: var(--color-gold); }
+.lst-phone-arrow.prev { left: -19px; }
+.lst-phone-arrow.next { right: -19px; }
+.lst-dots { display: flex; justify-content: center; gap: 7px; margin-top: 14px; }
+.lst-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--color-light-gray); transition: .25s; }
+.lst-dots i.on { background: var(--color-gold); width: 20px; border-radius: 4px; }
+.lst-film-cap-tall { margin-top: 10px; }
+@media (max-width: 900px) {
+  .lst-film.lst-iphone { width: min(300px, 100% - 48px); max-width: none; }
+  .lst-film-grid > div { overflow: visible; }
+}
+/* dots sit just under the phone; both captions use the same top spacing so they line up */
+.lst-iphone .lst-dots { position: absolute; left: 0; right: 0; bottom: -24px; margin: 0; }
+.lst-film-grid .lst-film-cap, .lst-film-cap-tall { margin-top: 38px; }
