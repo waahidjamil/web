@@ -326,3 +326,25 @@ a.lsts-card:hover { transform: translateY(-3px); }
   .lsts-strip .lsts-thumb:nth-child(4), .lsts-strip .lsts-thumb:nth-child(3) { display: none; }
 }
 .lsts-hero-rule { margin: 20px 0 4px; }
+
+/* ===== Listings: dramatic header ===== */
+.lsts-head { position: relative; overflow: hidden; padding: 170px 0 96px; text-align: center; color: #fff; background: var(--color-navy-dark); isolation: isolate; }
+.lsts-head::before { content: ''; position: absolute; inset: -20px; z-index: -2; background: var(--lsts-bg) center / cover no-repeat; filter: blur(2px) saturate(.9); opacity: .32; transform: scale(1.05); }
+.lsts-head::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(6,15,31,.75) 0%, rgba(11,29,58,.55) 45%, rgba(6,15,31,.95) 100%); }
+.lsts-head-orb { position: absolute; width: 760px; height: 760px; left: 50%; top: 40%; transform: translate(-50%, -50%); z-index: -1; background: radial-gradient(circle, rgba(201,169,110,.18) 0%, transparent 62%); pointer-events: none; }
+.lsts-head .lst-label { letter-spacing: .32em; }
+.lsts-head h1 { color: #fff; font-size: clamp(2.8rem, 6.5vw, 5.2rem); font-weight: 500; line-height: 1; margin-top: 14px; }
+.lsts-head h1 em { color: var(--color-gold); font-style: italic; }
+.lsts-head-rule { width: 70px; height: 1px; margin: 26px auto 22px; background: linear-gradient(90deg, transparent, var(--color-gold), transparent); }
+.lsts-head p { color: rgba(255,255,255,.72); font-size: 1.08rem; max-width: 560px; margin: 0 auto; text-wrap: balance; }
+.lsts-head-stats { display: flex; justify-content: center; gap: 0; margin: 42px auto 0; max-width: 760px; border-top: 1px solid rgba(201,169,110,.25); border-bottom: 1px solid rgba(201,169,110,.25); }
+.lsts-head-stats div { flex: 1; padding: 20px 12px; }
+.lsts-head-stats div + div { border-left: 1px solid rgba(201,169,110,.25); }
+.lsts-head-stats b { display: block; font-size: 1.5rem; font-weight: 600; color: var(--color-gold); letter-spacing: .02em; }
+.lsts-head-stats span { display: block; margin-top: 4px; font-size: .64rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.lsts-active { padding-top: 64px; }
+@media (max-width: 700px) {
+  .lsts-head { padding: 130px 0 64px; }
+  .lsts-head-stats { flex-direction: column; }
+  .lsts-head-stats div + div { border-left: 0; border-top: 1px solid rgba(201,169,110,.25); }
+}
