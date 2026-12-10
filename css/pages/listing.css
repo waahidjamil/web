@@ -93,3 +93,7 @@
   .lst-hero .container { padding-bottom: 48px; }
   .lst-films, .lst-gallery { padding: 72px 0; }
 }
+
+/* headings on dark backgrounds */
+.lst-hero h1, .lst-films h2, .lst-cta h2 { color: var(--color-white); }
+.lst-grid { grid-auto-flow: dense; }
