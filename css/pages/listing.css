@@ -97,3 +97,37 @@
 /* headings on dark backgrounds */
 .lst-hero h1, .lst-films h2, .lst-cta h2 { color: var(--color-white); }
 .lst-grid { grid-auto-flow: dense; }
+
+/* Price upon request + lead form */
+.lst-price-request { font-size: clamp(1.1rem, 2vw, 1.5rem); letter-spacing: .14em; text-transform: uppercase; }
+.lst-request { background: #fff; padding: 110px 0; }
+.lst-request-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; align-items: start; }
+.lst-request h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 500; line-height: 1.15; color: var(--color-navy); }
+.lst-request h2 em { color: var(--color-gold); font-style: italic; }
+.lst-request-copy p, .lst-thanks p { color: var(--color-dark-gray); margin-top: 16px; line-height: 1.7; }
+.lst-request a { color: var(--color-gold-dark); }
+.lst-request-call { font-weight: 500; }
+.lst-form { display: grid; gap: 16px; background: var(--color-off-white); padding: 34px; border-radius: 12px; border: 1px solid var(--color-light-gray); }
+.lst-form label { display: grid; gap: 6px; font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--color-navy); }
+.lst-form input:not([type=radio]), .lst-form textarea {
+  font: inherit; font-size: 1rem; letter-spacing: 0; text-transform: none; font-weight: 400;
+  padding: 12px 14px; border: 1px solid #d8d6cf; border-radius: 6px; background: #fff; color: var(--color-black); width: 100%;
+}
+.lst-form input:focus, .lst-form textarea:focus { outline: none; border-color: var(--color-gold); box-shadow: 0 0 0 3px rgba(201,169,110,.18); }
+.lst-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.lst-choice { border: 0; display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+.lst-choice legend { font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--color-navy); margin-bottom: 4px; padding: 0; width: 100%; }
+.lst-choice label { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; letter-spacing: 0; text-transform: none; font-weight: 400; }
+.lst-opt { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--color-mid-gray); }
+.lst-submit { justify-content: center; border: 0; cursor: pointer; width: 100%; }
+.lst-submit:disabled { opacity: .6; cursor: default; }
+.lst-form-msg { color: var(--color-error); font-size: .9rem; min-height: 1px; }
+.lst-consent { font-size: .72rem; color: var(--color-mid-gray); line-height: 1.6; }
+.lst-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.lst-thanks { grid-column: 1 / -1; text-align: center; max-width: 620px; margin: 0 auto; }
+@media (max-width: 900px) {
+  .lst-request { padding: 72px 0; }
+  .lst-request-grid { grid-template-columns: 1fr; gap: 32px; }
+  .lst-form { padding: 24px; }
+  .lst-row { grid-template-columns: 1fr; }
+}

@@ -89,6 +89,13 @@
     .pick{cursor:pointer;transition:.12s}
     .pick:hover{border-color:var(--gold);box-shadow:0 0 0 2px #f1e6cf}
 
+    .leads-table{width:100%;border-collapse:collapse;font-size:14px}
+    .leads-table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mid);font-weight:600;padding:10px 14px;border-bottom:1px solid var(--line)}
+    .leads-table td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+    .leads-table tr:last-child td{border-bottom:0}
+    .leads-table a{color:var(--navy)}
+    .leads-table .msg{color:#555;max-width:320px;white-space:pre-wrap}
+    .leads-wrap{overflow-x:auto}
     .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:8px;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none;max-width:90vw}
     .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
     .toast.bad{background:var(--err)}
@@ -114,6 +121,12 @@
     <div><a href="/" target="_blank">View site ↗</a><button id="logout">Sign out</button></div>
   </div>
   <main>
+    <section>
+      <h2>Leads <button class="btn ghost small" id="leads-csv" style="float:right">Download CSV</button></h2>
+      <p class="sub">People who asked for the price and details on a listing page. Newest first.</p>
+      <div class="card" id="leads"><div class="empty">Loading…</div></div>
+    </section>
+
     <section>
       <h2>Upload</h2>
       <p class="sub">Photos and videos you upload go into the library below. Then pick where they show on the site.</p>
@@ -190,6 +203,7 @@
   function showLogin() { $('app-view').classList.add('hidden'); $('login-view').classList.remove('hidden'); $('pw').focus(); }
   async function showApp() {
     $('login-view').classList.add('hidden'); $('app-view').classList.remove('hidden');
+    loadLeads();
     try { state = await api('/api/admin/state'); render(); }
     catch (e) { if (e.message !== 'Signed out') toast(e.message, true); }
   }
@@ -366,6 +380,32 @@
       return null;
     }
   }
+
+
+  // ---------- leads ----------
+  let leads = [];
+  async function loadLeads() {
+    try {
+      ({ leads } = await api('/api/admin/leads'));
+      if (!leads.length) { $('leads').innerHTML = '<div class="empty">No leads yet. They\'ll show up here as soon as someone fills out a listing form.</div>'; return; }
+      $('leads').innerHTML = '<div class="leads-wrap"><table class="leads-table"><thead><tr><th>Received</th><th>Name</th><th>Contact</th><th>Agent?</th><th>Property</th><th>Message</th></tr></thead><tbody>' +
+        leads.map((l) => l.unreadable
+          ? `<tr><td>${esc(new Date(l.receivedAt).toLocaleString())}</td><td colspan="5" style="color:var(--mid)">Saved with an older password, can't be read</td></tr>`
+          : `<tr><td>${esc(new Date(l.receivedAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }))}</td>
+             <td><b>${esc(l.firstName)} ${esc(l.lastName)}</b></td>
+             <td><a href="mailto:${esc(l.email)}">${esc(l.email)}</a><br><a href="tel:${esc(l.phone)}">${esc(l.phone)}</a></td>
+             <td>${l.hasAgent === 'yes' ? 'Yes' : 'No'}</td><td>${esc(l.property)}</td><td class="msg">${esc(l.message)}</td></tr>`).join('') +
+        '</tbody></table></div>';
+    } catch (e) { if (e.message !== 'Signed out') $('leads').innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+  }
+  $('leads-csv').addEventListener('click', () => {
+    const cols = ['receivedAt', 'firstName', 'lastName', 'email', 'phone', 'hasAgent', 'property', 'message'];
+    const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+    const csv = [cols.join(','), ...leads.filter((l) => !l.unreadable).map((l) => cols.map((c) => q(l[c])).join(','))].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    a.download = 'jamilrealty-leads.csv'; a.click();
+  });
 
   // ---------- start ----------
   api('/api/admin/login').then((r) => (r.loggedIn ? showApp() : showLogin())).catch(showLogin);

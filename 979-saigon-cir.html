@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>979 Saigon Circle, McLean VA — $6,999,999 | Jamil Realty</title>
-  <meta name="description" content="Just listed: 979 Saigon Circle, McLean, Virginia 22102. Offered at $6,999,999. Watch the film and tour the gallery. Private showings by appointment with Jamil Realty.">
-  <meta property="og:title" content="979 Saigon Circle, McLean — Offered at $6,999,999">
+  <title>979 Saigon Circle, McLean VA — Just Listed | Jamil Realty</title>
+  <meta name="description" content="Just listed: 979 Saigon Circle, McLean, Virginia 22102. Price available upon request. Watch the film and tour the gallery. Private showings by appointment with Jamil Realty.">
+  <meta property="og:title" content="Just Listed: 979 Saigon Circle, McLean, Virginia">
   <meta property="og:description" content="Just listed in McLean, Virginia. Watch the film and tour the gallery.">
   <meta property="og:image" content="https://ewtzxlmqwb1bdpdp.public.blob.vercel-storage.com/media/1-web-or-mls-asc_21_1-qVZwymoYSyymCqzmVoYqBUaRrBOcRF.jpg">
 
@@ -67,10 +67,46 @@
       <div class="lst-tag">Just Listed</div>
       <h1>979 Saigon Circle</h1>
       <div class="lst-address">McLean, Virginia 22102</div>
-      <div class="lst-price">$6,999,999</div>
+      <div class="lst-price lst-price-request">Price Upon Request</div>
       <div class="lst-actions">
-        <a href="#film" class="lst-btn gold"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Watch the Film</a>
-        <a href="contact" class="lst-btn">Schedule a Private Showing</a>
+        <a href="#request" class="lst-btn gold">Request Price &amp; Details</a>
+        <a href="#film" class="lst-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Watch the Film</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="lst-request" id="request">
+    <div class="container lst-request-grid">
+      <div class="lst-request-copy">
+        <div class="lst-label">Property Package</div>
+        <h2>Price and full details, <em>sent to you.</em></h2>
+        <p>Pricing for 979 Saigon Circle is available upon request. Tell us where to send it and we'll share the price, floor plans and complete property details.</p>
+        <p class="lst-request-call">Prefer to talk? Call <a href="tel:7037824830">(703) 782-4830</a></p>
+      </div>
+      <form class="lst-form" id="lead-form" novalidate>
+        <input type="hidden" name="property" value="979 Saigon Circle, McLean, VA 22102">
+        <div class="lst-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+        <div class="lst-row">
+          <label>First name<input name="firstName" autocomplete="given-name" required></label>
+          <label>Last name<input name="lastName" autocomplete="family-name" required></label>
+        </div>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+        <fieldset class="lst-choice">
+          <legend>Are you working with an agent?</legend>
+          <label><input type="radio" name="hasAgent" value="no" checked> No</label>
+          <label><input type="radio" name="hasAgent" value="yes"> Yes</label>
+        </fieldset>
+        <label>Anything else? <span class="lst-opt">(optional)</span><textarea name="message" rows="3" placeholder="Timeline, questions, preferred showing times…"></textarea></label>
+        <button type="submit" class="lst-btn gold lst-submit">Send Me the Details</button>
+        <p class="lst-form-msg" role="status" aria-live="polite"></p>
+        <p class="lst-consent">By submitting, you agree to be contacted by Jamil Realty about this property and expressly consent to receive texts and calls at the number you provided, including marketing, from Samson Properties about real estate related matters, but not as a condition of purchase. Message frequency varies. Text Help for help and Stop to cancel.</p>
+      </form>
+      <div class="lst-thanks" hidden>
+        <div class="lst-label">Thank you</div>
+        <h2>It's on <em>the way.</em></h2>
+        <p>We've received your request and will send the price and full property details shortly. For anything urgent, call <a href="tel:7037824830">(703) 782-4830</a>.</p>
       </div>
     </div>
   </section>
@@ -144,7 +180,7 @@
       <p class="lst-sub">Showings are by appointment. Reach out and we'll set up a private tour.</p>
       <div class="lst-actions">
         <a href="tel:7037824830" class="lst-btn gold">Call (703) 782-4830</a>
-        <a href="contact" class="lst-btn">Send a Message</a>
+        <a href="#request" class="lst-btn">Request Price &amp; Details</a>
       </div>
     </div>
   </section>
@@ -219,6 +255,35 @@
     var x0 = null;
     lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     lb.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  })();
+  </script>
+  <script>
+  (function () {
+    var form = document.getElementById('lead-form');
+    if (!form) return;
+    var msg = form.querySelector('.lst-form-msg'), btn = form.querySelector('.lst-submit');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      msg.textContent = '';
+      var d = Object.fromEntries(new FormData(form).entries());
+      if (!d.firstName || !d.lastName || !/^\S+@\S+\.\S+$/.test(d.email || '') || (d.phone || '').replace(/\D/g, '').length < 10) {
+        msg.textContent = 'Please fill in your name, a valid email and a phone number.';
+        return;
+      }
+      d.page = location.href;
+      btn.disabled = true; btn.textContent = 'Sending…';
+      fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+        .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+        .then(function () {
+          form.hidden = true;
+          var t = document.querySelector('.lst-thanks'); t.hidden = false;
+          document.querySelector('.lst-request-copy').hidden = true;
+        })
+        .catch(function () {
+          msg.textContent = 'Something went wrong. Please call us at (703) 782-4830.';
+          btn.disabled = false; btn.textContent = 'Send Me the Details';
+        });
+    });
   })();
   </script>
 </body>

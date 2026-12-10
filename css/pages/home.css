@@ -1009,3 +1009,4 @@
 }
 .property-play svg { width: 20px; height: 20px; fill: #fff; margin-left: 3px; }
 .property-card-link:hover .property-play { background: var(--color-gold); }
+.featured-price-request { font-size: var(--text-sm) !important; letter-spacing: .14em; text-transform: uppercase; color: var(--color-gold); }

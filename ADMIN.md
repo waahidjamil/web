@@ -19,3 +19,11 @@ Upload photos/videos and choose what shows in each spot on the site, no code nee
 3. Make sure that page has `<script src="js/slots.js"></script>` in `<head>`.
 
 `admin/blob-client.js` is a bundled copy of `@vercel/blob/client`. Rebuild with `npm run build:admin` after upgrading `@vercel/blob`.
+
+## Listing lead form ("Request price & details")
+- Form on listing pages posts to `api/lead.js`. Leads are saved **encrypted** in Blob under `leads/` and shown in /admin → Leads (CSV download).
+- Encryption key: `LEADS_SECRET` env var if set, otherwise derived from `ADMIN_PASSWORD`. If that key changes, older leads become unreadable — download the CSV first.
+- Optional hand-offs (set in Vercel → Environment Variables, then redeploy):
+  - `FUB_API_KEY` → sends a "Property Inquiry" event to Follow Up Boss (triggers FUB action plans/automations).
+  - `LEAD_WEBHOOK_URL` → POSTs the lead as JSON to any webhook (GoHighLevel inbound webhook, Zapier, Make).
+- To add a new listing: copy `979-saigon-cir.html`, change the hidden `property` value, and add the address to `LISTINGS` in `api/lead.js`.
