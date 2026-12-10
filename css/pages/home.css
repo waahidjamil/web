@@ -1016,3 +1016,11 @@
 .featured-media a.video-container { display: block; cursor: pointer; }
 a.featured-card { text-decoration: none; }
 @media (max-width: 768px) { .featured-video { border-radius: var(--border-radius) var(--border-radius) 0 0; } }
+
+/* Phones: featured card — even spacing between every line, everything on one center line */
+@media (max-width: 768px) {
+  .featured-card { gap: 14px; padding: 28px 24px; align-items: center; text-align: center; width: 100%; box-sizing: border-box; }
+  .featured-card > * { margin: 0 !important; }
+  .featured-card h3, .featured-location { line-height: 1.2; }
+  .featured-link { padding: 0; border: 0; }
+}
