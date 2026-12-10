@@ -363,3 +363,15 @@ a.lsts-card:hover { transform: translateY(-3px); }
 .lsts-hero-shade { background:
   linear-gradient(180deg, rgba(6, 15, 31, .82) 0%, rgba(6, 15, 31, .35) 30%, transparent 50%),
   linear-gradient(0deg, rgba(6, 15, 31, .7) 0%, rgba(6, 15, 31, .2) 22%, transparent 38%); }
+
+/* Gold text with a light sweep, like the JR logo (3s loop) */
+.gold-flash {
+  font-weight: 600;
+  background: linear-gradient(100deg, var(--color-gold) 0%, var(--color-gold) 40%, #fff6dd 50%, var(--color-gold) 60%, var(--color-gold) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: var(--color-gold);
+  animation: goldFlash 3s linear infinite;
+}
+@keyframes goldFlash { 0% { background-position: 100% 0; } 100% { background-position: 0% 0; } }
+@media (prefers-reduced-motion: reduce) { .gold-flash { animation: none; } }
