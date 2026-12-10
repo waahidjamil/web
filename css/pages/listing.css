@@ -348,3 +348,9 @@ a.lsts-card:hover { transform: translateY(-3px); }
   .lsts-head-stats { flex-direction: column; }
   .lsts-head-stats div + div { border-left: 0; border-top: 1px solid rgba(201,169,110,.25); }
 }
+
+/* Featured card: text block at the TOP of the film */
+.lsts-hero-content { top: 0; bottom: auto; padding: 46px 24px 0; }
+.lsts-hero-shade { background:
+  radial-gradient(ellipse at 50% 0%, rgba(6, 15, 31, .88) 0%, rgba(6, 15, 31, .5) 42%, rgba(6, 15, 31, .08) 78%),
+  linear-gradient(0deg, rgba(6, 15, 31, .3) 0%, transparent 30%); }
