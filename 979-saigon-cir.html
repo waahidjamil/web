@@ -120,14 +120,14 @@
         <div>
           <div class="lst-film wide">
             <iframe src="https://listings.upwardstudio.com/videos/01a25715-aa74-7a20-8e28-e2f009ce919b" title="979 Saigon Circle — property film" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen webkitallowfullscreen loading="lazy"></iframe>
-            <button type="button" class="lst-expand" aria-label="Watch full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
+            <button type="button" class="lst-fs-hit" aria-label="Watch full screen"></button>
           </div>
           <div class="lst-film-cap">Full property film</div>
         </div>
         <div>
           <div class="lst-film tall">
             <iframe src="https://listings.upwardstudio.com/videos/01a25719-9a11-7b70-9a24-a2285cd339b4" title="979 Saigon Circle — short tour" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen webkitallowfullscreen loading="lazy"></iframe>
-            <button type="button" class="lst-expand" aria-label="Watch full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
+            <button type="button" class="lst-fs-hit" aria-label="Watch full screen"></button>
           </div>
           <div class="lst-film-cap">60-second tour</div>
         </div>
@@ -201,7 +201,7 @@
 
   <div class="lst-theater" id="theater" role="dialog" aria-modal="true" aria-label="Video player">
     <button type="button" class="lst-theater-close" aria-label="Close">&times;</button>
-    <div class="lst-theater-frame"></div>
+    <div class="lst-theater-frame"><button type="button" class="lst-fs-hit lst-fs-exit" aria-label="Exit full screen"></button></div>
   </div>
 
   <div class="lst-lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
@@ -383,7 +383,7 @@
     function open(film) {
       moved = film.querySelector('iframe'); home = film;
       theater.classList.toggle('tall', film.classList.contains('tall'));
-      frame.appendChild(moved); // moving the player resets it, so tap play again inside
+      frame.insertBefore(moved, frame.firstChild); // moving the player resets it, so tap play again inside
       theater.classList.add('open'); document.body.style.overflow = 'hidden';
     }
     function close() {
@@ -391,9 +391,12 @@
       theater.classList.remove('open'); document.body.style.overflow = '';
       moved = home = null;
     }
-    document.querySelectorAll('.lst-expand').forEach(function (b) {
+    // An invisible tap target sits exactly over the player's own full-screen icon, so
+    // that icon now works on phones (and exits again from the viewer).
+    document.querySelectorAll('.lst-film .lst-fs-hit').forEach(function (b) {
       b.addEventListener('click', function () { open(b.closest('.lst-film')); });
     });
+    theater.querySelector('.lst-fs-exit').addEventListener('click', close);
     theater.querySelector('.lst-theater-close').addEventListener('click', close);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && theater.classList.contains('open')) close(); });
   })();
