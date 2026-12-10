@@ -63,6 +63,7 @@
 
   <!-- ===== 979 SAIGON CIRCLE — LISTING PAGE ===== -->
   <section class="lst-hero" style="background-image:url('https://ewtzxlmqwb1bdpdp.public.blob.vercel-storage.com/media/1-web-or-mls-asc_21_1-qVZwymoYSyymCqzmVoYqBUaRrBOcRF.jpg')">
+    <button type="button" class="lst-sound lst-hero-sound" hidden aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path class="wave" d="M16.5 12A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg><span>Tap for sound</span></button>
     <div class="container">
       <div class="lst-tag">Just Listed</div>
       <h1>979 Saigon Circle</h1>
@@ -75,6 +76,24 @@
     </div>
   </section>
 
+
+  <section class="lst-signature" id="signature">
+    <div class="container lst-signature-grid">
+      <div class="lst-signature-copy">
+        <div class="lst-label">The Signature Film</div>
+        <h2>979 Saigon Circle <em>in 30 seconds.</em></h2>
+        <p class="lst-sub">Gallery-white marble, walls of glass, a two-story great room and a chandelier that cascades from the ceiling. Turn the sound on.</p>
+        <div class="lst-actions">
+          <button type="button" class="lst-btn gold lst-sig-sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 12A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg><span>Play with Sound</span></button>
+          <a href="#request" class="lst-btn">Request Price &amp; Details</a>
+        </div>
+      </div>
+      <div class="lst-phone">
+        <video class="lst-sig-video" src="media/saigon/saigon-signature.mp4" poster="media/saigon/saigon-signature-poster.jpg" muted loop playsinline preload="none" aria-label="979 Saigon Circle signature film"></video>
+        <button type="button" class="lst-sound lst-phone-sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path class="wave" d="M16.5 12A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg><span>Tap for sound</span></button>
+      </div>
+    </div>
+  </section>
 
   <section class="lst-request" id="request">
     <div class="container lst-request-grid">
@@ -284,6 +303,59 @@
           btn.disabled = false; btn.textContent = 'Send Me the Details';
         });
     });
+  })();
+  </script>
+  <script>
+  (function () {
+    var SRC = 'media/saigon/saigon-signature.mp4', POSTER = 'media/saigon/saigon-signature-poster.jpg';
+    var mobile = window.matchMedia('(max-width: 768px)').matches;
+
+    function wireSound(video, buttons) {
+      function sync() {
+        buttons.forEach(function (b) {
+          b.setAttribute('aria-pressed', String(!video.muted));
+          var t = b.querySelector('span');
+          if (t) t.textContent = video.muted ? (b.classList.contains('lst-sig-sound') ? 'Play with Sound' : 'Tap for sound') : 'Mute';
+          b.classList.toggle('on', !video.muted);
+        });
+      }
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          video.muted = !video.muted;
+          if (!video.muted) { video.currentTime = 0; video.play(); }
+          sync();
+        });
+      });
+      video.addEventListener('click', function () { buttons[buttons.length - 1].click(); });
+      sync();
+    }
+
+    // Phones: the signature film becomes the hero background.
+    if (mobile) {
+      var hero = document.querySelector('.lst-hero');
+      var v = document.createElement('video');
+      v.className = 'lst-hero-video'; v.src = SRC; v.poster = POSTER;
+      v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      hero.insertBefore(v, hero.firstChild);
+      hero.classList.add('has-video');
+      var hb = hero.querySelector('.lst-hero-sound'); hb.hidden = false;
+      wireSound(v, [hb]);
+      v.play().catch(function () {});
+      return;
+    }
+
+    // Computers: play the phone-framed film when it scrolls into view.
+    var sv = document.querySelector('.lst-sig-video');
+    wireSound(sv, [document.querySelector('.lst-sig-sound'), document.querySelector('.lst-phone-sound')]);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { sv.preload = 'auto'; sv.play().catch(function () {}); }
+          else if (!sv.paused) sv.pause();
+        });
+      }, { threshold: 0.35 }).observe(sv);
+    } else { sv.preload = 'auto'; sv.play(); }
   })();
   </script>
 </body>
