@@ -1164,3 +1164,5 @@
     grid-template-columns: 1fr;
   }
 }
+
+.showcase-caption { text-align: center; margin-top: 22px; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(201, 169, 110, .85); }
