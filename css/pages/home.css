@@ -1024,3 +1024,18 @@ a.featured-card { text-decoration: none; }
   .featured-card h3, .featured-location { line-height: 1.2; }
   .featured-link { padding: 0; border: 0; }
 }
+
+/* "View Listing" as a solid gold button. Letter-spacing adds invisible space after the
+   last letter, so the right padding is reduced by that amount to keep it visually centered. */
+.featured-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--color-gold); color: var(--color-navy) !important;
+  padding: 12px calc(26px - .14em) 12px 26px; border-radius: 2px;
+  font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; line-height: 1;
+  border-left: 0 !important; transition: background .25s ease;
+}
+.featured-link .arr { letter-spacing: 0; font-size: .9rem; line-height: 1; transition: transform .25s ease; }
+a.featured-card:hover .featured-link { background: var(--color-gold-light); }
+a.featured-card:hover .featured-link .arr { transform: translateX(3px); }
+@media (min-width: 769px) { .featured-link { margin-left: var(--space-md); } }
+@media (max-width: 768px) { .featured-link { padding: 13px calc(28px - .14em) 13px 28px !important; margin-top: 4px !important; } }
