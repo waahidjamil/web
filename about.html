@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages/about.css">
+  <script src="js/slots.js"></script>
 </head>
 <body>
 
@@ -73,7 +74,7 @@
   <!-- OUR STORY -->
   <section class="story-section">
     <div class="story-image" data-animate>
-      <img src="images/JB Trio.png" alt="Jamil Realty" class="story-photo">
+      <img data-slot="about-story-photo" src="images/JB Trio.png" alt="Jamil Realty" class="story-photo">
     </div>
     <div class="story-content" data-animate-stagger>
       <span class="section-label">Who We Are</span>
@@ -95,7 +96,7 @@
         <a href="waahid-jamil" class="team-card-link">
           <div class="team-card">
             <div class="team-photo">
-              <img src="images/Waahid Headshot.png" alt="Waahid Jamil" class="team-photo-img">
+              <img data-slot="headshot-waahid" src="images/Waahid Headshot.png" alt="Waahid Jamil" class="team-photo-img">
             </div>
             <h3>Waahid Jamil</h3>
             <div class="team-role">Co-Founder, Social Media Marketing & Team Operations Specialist</div>
@@ -106,7 +107,7 @@
         <a href="saad-jamil" class="team-card-link">
           <div class="team-card">
             <div class="team-photo">
-              <img src="images/Saad Headshot.jpg" alt="Saad Jamil" class="team-photo-img">
+              <img data-slot="headshot-saad" src="images/Saad Headshot.jpg" alt="Saad Jamil" class="team-photo-img">
             </div>
             <h3>Saad Jamil</h3>
             <div class="team-role">Co-Founder & Listing Strategist</div>
@@ -117,7 +118,7 @@
         <a href="arslan-jamil" class="team-card-link">
           <div class="team-card">
             <div class="team-photo">
-              <img src="images/Arslan 2.png" alt="Arslan Jamil" class="team-photo-img">
+              <img data-slot="headshot-arslan" src="images/Arslan 2.png" alt="Arslan Jamil" class="team-photo-img">
             </div>
             <h3>Arslan Jamil</h3>
             <div class="team-role">Co-Founder & Negotiation Lead</div>
@@ -169,33 +170,33 @@
     <div class="awards-marquee">
       <div class="awards-marquee-track">
         <!-- Set 1 -->
-        <img src="images/1.png" alt="Award badge" class="awards-marquee-badge">
-        <img src="images/2.png" alt="Award badge" class="awards-marquee-badge">
-        <img src="images/3.png" alt="Award badge" class="awards-marquee-badge">
-        <img src="images/4.png" alt="Award badge" class="awards-marquee-badge">
-        <img src="images/5.png" alt="Award badge" class="awards-marquee-badge">
-        <img src="images/6.png" alt="Award badge" class="awards-marquee-badge">
+        <img data-slot="award-badge-1" src="images/1.png" alt="Award badge" class="awards-marquee-badge">
+        <img data-slot="award-badge-2" src="images/2.png" alt="Award badge" class="awards-marquee-badge">
+        <img data-slot="award-badge-3" src="images/3.png" alt="Award badge" class="awards-marquee-badge">
+        <img data-slot="award-badge-4" src="images/4.png" alt="Award badge" class="awards-marquee-badge">
+        <img data-slot="award-badge-5" src="images/5.png" alt="Award badge" class="awards-marquee-badge">
+        <img data-slot="award-badge-6" src="images/6.png" alt="Award badge" class="awards-marquee-badge">
         <!-- Set 2 -->
-        <img src="images/1.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
-        <img src="images/2.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
-        <img src="images/3.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
-        <img src="images/4.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
-        <img src="images/5.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
-        <img src="images/6.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-1" src="images/1.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-2" src="images/2.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-3" src="images/3.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-4" src="images/4.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-5" src="images/5.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-6" src="images/6.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
         <!-- Set 3 -->
-        <img src="images/1.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
-        <img src="images/2.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
-        <img src="images/3.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
-        <img src="images/4.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
-        <img src="images/5.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
-        <img src="images/6.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-1" src="images/1.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-2" src="images/2.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-3" src="images/3.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-4" src="images/4.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-5" src="images/5.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-6" src="images/6.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
         <!-- Set 4 -->
-        <img src="images/1.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
-        <img src="images/2.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
-        <img src="images/3.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
-        <img src="images/4.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
-        <img src="images/5.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
-        <img src="images/6.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-1" src="images/1.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-2" src="images/2.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-3" src="images/3.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-4" src="images/4.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-5" src="images/5.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-6" src="images/6.png" alt="Award badge" class="awards-marquee-badge" aria-hidden="true">
       </div>
     </div>
   </section>

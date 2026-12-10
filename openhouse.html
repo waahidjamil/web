@@ -126,6 +126,7 @@
     .oh-fs-btn:hover{background:rgba(255,255,255,.25)}
     .oh-fs-btn svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   </style>
+  <script src="js/slots.js"></script>
 </head>
 <body>
 
@@ -138,7 +139,7 @@
   <!-- LEFT: PROPERTY -->
   <div class="oh-property">
     <!-- Replace background with property photo: style="background:url('your-photo.jpg') center/cover" -->
-    <div class="oh-property-bg"></div>
+    <div class="oh-property-bg" data-slot="openhouse-property" data-slot-mode="bg"></div>
     <div class="oh-property-grain"></div>
     <div class="oh-property-orb"></div>
 
@@ -162,7 +163,7 @@
       <div class="oh-property-price">$325,000</div>
 
       <div class="oh-agent-bar">
-        <img src="images/Waahid Headshot.png" alt="Waahid Jamil" style="width:42px;height:42px;border-radius:50%;object-fit:cover;margin-top:10px">
+        <img data-slot="headshot-waahid" src="images/Waahid Headshot.png" alt="Waahid Jamil" style="width:42px;height:42px;border-radius:50%;object-fit:cover;margin-top:10px">
         <div class="oh-agent-info">
           <div class="oh-agent-name">Waahid Jamil</div>
           <div class="oh-agent-role">Listing Agent · (703) 782-4830</div>

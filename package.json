@@ -1,0 +1,14 @@
+{
+  "name": "jamilrealty-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:admin": "esbuild admin-src/blob-client.js --bundle --format=esm --minify --platform=browser --outfile=admin/blob-client.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

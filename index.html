@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages/home.css">
+  <script src="js/slots.js"></script>
 </head>
 <body>
 
@@ -59,7 +60,7 @@
   </nav>
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" data-slot="home-hero" data-slot-mode="bg">
     <div class="hero-line"></div>
     <div class="hero-eyebrow">Northern Virginia & Beyond</div>
     <h1>Luxury Real Estate, Built <em>Different.</em></h1>
@@ -157,33 +158,33 @@
     <div class="marquee">
       <div class="marquee-track">
         <!-- Set 1 -->
-        <img src="images/1.png" alt="Award badge" class="marquee-badge">
-        <img src="images/2.png" alt="Award badge" class="marquee-badge">
-        <img src="images/3.png" alt="Award badge" class="marquee-badge">
-        <img src="images/4.png" alt="Award badge" class="marquee-badge">
-        <img src="images/5.png" alt="Award badge" class="marquee-badge">
-        <img src="images/6.png" alt="Award badge" class="marquee-badge">
+        <img data-slot="award-badge-1" src="images/1.png" alt="Award badge" class="marquee-badge">
+        <img data-slot="award-badge-2" src="images/2.png" alt="Award badge" class="marquee-badge">
+        <img data-slot="award-badge-3" src="images/3.png" alt="Award badge" class="marquee-badge">
+        <img data-slot="award-badge-4" src="images/4.png" alt="Award badge" class="marquee-badge">
+        <img data-slot="award-badge-5" src="images/5.png" alt="Award badge" class="marquee-badge">
+        <img data-slot="award-badge-6" src="images/6.png" alt="Award badge" class="marquee-badge">
         <!-- Set 2 -->
-        <img src="images/1.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
-        <img src="images/2.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
-        <img src="images/3.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
-        <img src="images/4.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
-        <img src="images/5.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
-        <img src="images/6.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-1" src="images/1.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-2" src="images/2.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-3" src="images/3.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-4" src="images/4.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-5" src="images/5.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-6" src="images/6.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
         <!-- Set 3 -->
-        <img src="images/1.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
-        <img src="images/2.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
-        <img src="images/3.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
-        <img src="images/4.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
-        <img src="images/5.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
-        <img src="images/6.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-1" src="images/1.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-2" src="images/2.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-3" src="images/3.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-4" src="images/4.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-5" src="images/5.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-6" src="images/6.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
         <!-- Set 4 -->
-        <img src="images/1.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
-        <img src="images/2.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
-        <img src="images/3.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
-        <img src="images/4.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
-        <img src="images/5.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
-        <img src="images/6.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-1" src="images/1.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-2" src="images/2.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-3" src="images/3.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-4" src="images/4.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-5" src="images/5.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
+        <img data-slot="award-badge-6" src="images/6.png" alt="Award badge" class="marquee-badge" aria-hidden="true">
       </div>
     </div>
   </section>
@@ -222,7 +223,7 @@
         <!-- Leesburg $4.6M -->
         <div class="property-card">
           <div class="property-image">
-            <img src="images/Leesburg Front.png" alt="Leesburg Estate">
+            <img data-slot="home-sold-leesburg" src="images/Leesburg Front.png" alt="Leesburg Estate">
           </div>
           <div class="property-info">
             <div class="property-status">Sold</div>
@@ -235,7 +236,7 @@
         <!-- Great Falls Residence -->
         <div class="property-card">
           <div class="property-image">
-            <img src="images/855 Front.jpg" alt="Great Falls Residence">
+            <img data-slot="home-sold-greatfalls-residence" src="images/855 Front.jpg" alt="Great Falls Residence">
           </div>
           <div class="property-info">
             <div class="property-status">Sold</div>
@@ -248,7 +249,7 @@
         <!-- Great Falls Estate -->
         <div class="property-card">
           <div class="property-image">
-            <img src="images/gf img.png" alt="Great Falls Estate">
+            <img data-slot="home-sold-greatfalls-estate" src="images/gf img.png" alt="Great Falls Estate">
           </div>
           <div class="property-info">
             <div class="property-status">Sold</div>
@@ -261,7 +262,7 @@
         <!-- Vienna Residence -->
         <div class="property-card">
           <div class="property-image">
-            <img src="images/viena.png" alt="Vienna Residence">
+            <img data-slot="home-sold-vienna" src="images/viena.png" alt="Vienna Residence">
           </div>
           <div class="property-info">
             <div class="property-status">Sold</div>
@@ -275,7 +276,7 @@
 
         <div class="property-card">
           <div class="property-image">
-            <img src="images/Leesburg Front.png" alt="Leesburg Estate">
+            <img data-slot="home-sold-leesburg" src="images/Leesburg Front.png" alt="Leesburg Estate">
           </div>
           <div class="property-info">
             <div class="property-status">Sold</div>
@@ -287,7 +288,7 @@
 
         <div class="property-card">
           <div class="property-image">
-            <img src="images/855 Front.jpg" alt="Great Falls Residence">
+            <img data-slot="home-sold-greatfalls-residence" src="images/855 Front.jpg" alt="Great Falls Residence">
           </div>
           <div class="property-info">
             <div class="property-status">Sold</div>
@@ -299,7 +300,7 @@
 
         <div class="property-card">
           <div class="property-image">
-            <img src="images/gf img.png" alt="Great Falls Estate">
+            <img data-slot="home-sold-greatfalls-estate" src="images/gf img.png" alt="Great Falls Estate">
           </div>
           <div class="property-info">
             <div class="property-status">Sold</div>
@@ -311,7 +312,7 @@
 
         <div class="property-card">
           <div class="property-image">
-            <img src="images/viena.png" alt="Vienna Residence">
+            <img data-slot="home-sold-vienna" src="images/viena.png" alt="Vienna Residence">
           </div>
           <div class="property-info">
             <div class="property-status">Sold</div>
@@ -363,7 +364,7 @@
       <div class="stagger-grid">
         <div class="stagger-card">
           <div class="stagger-photo">
-            <img src="images/Waahid Headshot.png" alt="Waahid Jamil" class="stagger-photo-img">
+            <img data-slot="headshot-waahid" src="images/Waahid Headshot.png" alt="Waahid Jamil" class="stagger-photo-img">
           </div>
           <div class="stagger-name">Waahid Jamil</div>
           <div class="stagger-title">Co-Founder & Marketing Specialist</div>
@@ -371,7 +372,7 @@
 
         <div class="stagger-card">
           <div class="stagger-photo">
-            <img src="images/Saad Headshot.jpg" alt="Saad Jamil" class="stagger-photo-img">
+            <img data-slot="headshot-saad" src="images/Saad Headshot.jpg" alt="Saad Jamil" class="stagger-photo-img">
           </div>
           <div class="stagger-name">Saad Jamil</div>
           <div class="stagger-title">Co-Founder & Listing Strategist</div>
@@ -379,7 +380,7 @@
 
         <div class="stagger-card">
           <div class="stagger-photo">
-            <img src="images/Arslan 2.png" alt="Arslan Jamil" class="stagger-photo-img">
+            <img data-slot="headshot-arslan" src="images/Arslan 2.png" alt="Arslan Jamil" class="stagger-photo-img">
           </div>
           <div class="stagger-name">Arslan Jamil</div>
           <div class="stagger-title">Co-Founder & Negotiation Lead</div>

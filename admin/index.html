@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>Site Media · Jamil Realty Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#0B1D3A;--navy2:#132D54;--gold:#C9A96E;--gold2:#B08C4A;--bg:#F7F7F5;--line:#EAEAE6;--mid:#8A8A8A;--ink:#111;--err:#C62828;--ok:#2E7D32}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+    button{font:inherit;cursor:pointer}
+    .top{background:var(--navy);color:#fff;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
+    .top h1{font-size:17px;font-weight:500;letter-spacing:.02em}
+    .top h1 span{color:var(--gold)}
+    .top a,.top button{color:#fff;opacity:.8;background:none;border:0;font-size:14px;text-decoration:none;margin-left:20px}
+    .top a:hover,.top button:hover{opacity:1}
+    main{max-width:1120px;margin:0 auto;padding:32px 24px 80px}
+    h2{font-size:20px;font-weight:600;color:var(--navy);margin-bottom:4px}
+    .sub{color:var(--mid);font-size:14px;margin-bottom:18px}
+    section{margin-bottom:44px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:10px}
+    .btn{border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:6px;padding:8px 16px;font-size:14px;font-weight:500}
+    .btn:hover{background:var(--navy2)}
+    .btn.ghost{background:#fff;color:var(--navy)}
+    .btn.ghost:hover{background:var(--bg)}
+    .btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+    .btn.small{padding:5px 11px;font-size:13px}
+    .btn.danger{color:var(--err);border-color:#e8c4c4;background:#fff}
+    .btn:disabled{opacity:.5;cursor:default}
+
+    /* login */
+    .login{max-width:380px;margin:12vh auto;padding:36px}
+    .login h2{margin-bottom:6px}
+    .login input{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:6px;font:inherit;margin:18px 0 12px}
+    .login .btn{width:100%;padding:11px}
+    .msg{font-size:14px;color:var(--err);min-height:20px;margin-top:10px}
+
+    /* upload */
+    .drop{display:block;cursor:pointer;border:2px dashed #cfc7b6;border-radius:10px;background:#fff;padding:34px;text-align:center;transition:.15s}
+    .drop.over{border-color:var(--gold);background:#fbf8f2}
+    .drop strong{color:var(--navy);font-weight:600}
+    .drop p{color:var(--mid);font-size:14px;margin-top:6px}
+    .opt{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:14px;font-size:13px;color:#555}
+    .queue{margin-top:12px;display:grid;gap:8px}
+    .qi{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px}
+    .qi .row{display:flex;justify-content:space-between;gap:12px}
+    .qi .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .bar{height:4px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}
+    .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+    .qi.err{border-color:#e8c4c4;color:var(--err)}
+    .qi.done .bar i{background:var(--ok)}
+
+    /* slots */
+    .group-title{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold2);font-weight:600;margin:22px 0 8px}
+    .slot{display:grid;grid-template-columns:120px 1fr auto;gap:18px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}
+    .slot:last-child{border-bottom:0}
+    .thumb{width:120px;height:80px;border-radius:6px;overflow:hidden;background:#eee;position:relative}
+    .thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block}
+    .thumb.fit img{object-fit:contain;padding:4px}
+    .slot h3{font-size:15px;font-weight:600;color:var(--navy)}
+    .slot .where{font-size:13px;color:var(--mid)}
+    .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:20px;margin-left:8px;vertical-align:2px;font-weight:500}
+    .tag.custom{background:#f3ead8;color:var(--gold2)}
+    .tag.orig{background:var(--bg);color:var(--mid)}
+    .tag.vid{position:absolute;left:6px;bottom:6px;background:rgba(11,29,58,.85);color:#fff;margin:0}
+    .actions{display:flex;gap:8px}
+
+    /* library */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+    .tile{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+    .tile .thumb{width:100%;height:120px;border-radius:0}
+    .tile .meta{padding:9px 11px;font-size:12px;color:var(--mid);flex:1}
+    .tile .meta b{display:block;color:var(--ink);font-weight:500;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .tile .tile-actions{display:flex;gap:6px;padding:0 11px 11px}
+    .empty{color:var(--mid);font-size:14px;padding:22px;text-align:center}
+
+    /* picker */
+    .modal{position:fixed;inset:0;background:rgba(6,15,31,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+    .modal.open{display:flex}
+    .modal .card{width:min(900px,100%);max-height:86vh;display:flex;flex-direction:column}
+    .modal header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .modal header h3{font-size:17px;color:var(--navy);font-weight:600}
+    .modal .body{padding:18px 22px;overflow:auto}
+    .pick{cursor:pointer;transition:.12s}
+    .pick:hover{border-color:var(--gold);box-shadow:0 0 0 2px #f1e6cf}
+
+    .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:8px;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none;max-width:90vw}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .toast.bad{background:var(--err)}
+    .hidden{display:none!important}
+    @media(max-width:640px){.slot{grid-template-columns:84px 1fr}.thumb{width:84px;height:60px}.actions{grid-column:1/-1}}
+  </style>
+</head>
+<body>
+
+<div id="login-view" class="hidden">
+  <form class="card login" id="login-form">
+    <h2>Jamil Realty Admin</h2>
+    <p class="sub">Sign in to manage the photos and videos on the site.</p>
+    <input type="password" id="pw" placeholder="Admin password" autocomplete="current-password" required>
+    <button class="btn" type="submit">Sign in</button>
+    <div class="msg" id="login-msg"></div>
+  </form>
+</div>
+
+<div id="app-view" class="hidden">
+  <div class="top">
+    <h1>Jamil Realty <span>·</span> Site Media</h1>
+    <div><a href="/" target="_blank">View site ↗</a><button id="logout">Sign out</button></div>
+  </div>
+  <main>
+    <section>
+      <h2>Upload</h2>
+      <p class="sub">Photos and videos you upload go into the library below. Then pick where they show on the site.</p>
+      <label class="drop" id="drop">
+        <input type="file" id="file-input" accept="image/*,video/*" multiple hidden>
+        <strong>Drop photos or videos here</strong> or click to choose
+        <p>JPG, PNG, WebP, MP4, MOV · up to 300 MB per file</p>
+      </label>
+      <div class="opt"><input type="checkbox" id="shrink" checked><label for="shrink">Shrink large photos so the site loads fast (recommended)</label></div>
+      <div class="queue" id="queue"></div>
+    </section>
+
+    <section>
+      <h2>Spots on the site</h2>
+      <p class="sub">Click <b>Change</b> to swap what shows in a spot. Changes go live in about a minute.</p>
+      <div id="slots"></div>
+    </section>
+
+    <section>
+      <h2>Library</h2>
+      <p class="sub">Everything you've uploaded. Deleting a file also removes it from any spot it's in (that spot goes back to its original).</p>
+      <div class="grid" id="library"></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="picker">
+  <div class="card">
+    <header>
+      <h3 id="picker-title">Choose a file</h3>
+      <div class="actions">
+        <label class="btn gold small">Upload new<input type="file" id="picker-upload" accept="image/*,video/*" hidden></label>
+        <button class="btn ghost small" id="picker-close">Cancel</button>
+      </div>
+    </header>
+    <div class="body"><div class="grid" id="picker-grid"></div></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  import { upload } from '/admin/blob-client.js';
+
+  const $ = (id) => document.getElementById(id);
+  let state = { slotList: [], assignments: {}, media: [] };
+  let pickingSlot = null;
+
+  // ---------- helpers ----------
+  function toast(text, bad) {
+    const t = $('toast');
+    t.textContent = text; t.className = 'toast show' + (bad ? ' bad' : '');
+    clearTimeout(t._h); t._h = setTimeout(() => (t.className = 'toast'), 3800);
+  }
+  async function api(path, opts = {}) {
+    const res = await fetch(path, {
+      ...opts,
+      headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401 && path !== '/api/admin/login') { showLogin(); throw new Error('Signed out'); }
+    if (!res.ok) throw new Error(data.error || 'Something went wrong');
+    return data;
+  }
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmtSize = (b) => !b ? '' : b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.round(b / 1024) + ' KB';
+  function thumbHtml(url, type) {
+    if (type === 'video') return `<div class="thumb"><video src="${esc(url)}#t=0.5" muted preload="metadata" playsinline></video><span class="tag vid">▶ Video</span></div>`;
+    return `<div class="thumb"><img src="${esc(encodeURI(decodeURI(url)))}" loading="lazy" alt=""></div>`;
+  }
+
+  // ---------- auth ----------
+  function showLogin() { $('app-view').classList.add('hidden'); $('login-view').classList.remove('hidden'); $('pw').focus(); }
+  async function showApp() {
+    $('login-view').classList.add('hidden'); $('app-view').classList.remove('hidden');
+    try { state = await api('/api/admin/state'); render(); }
+    catch (e) { if (e.message !== 'Signed out') toast(e.message, true); }
+  }
+  $('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault(); $('login-msg').textContent = '';
+    try { await api('/api/admin/login', { method: 'POST', body: { password: $('pw').value } }); $('pw').value = ''; showApp(); }
+    catch (err) { $('login-msg').textContent = err.message; }
+  });
+  $('logout').addEventListener('click', async () => { await api('/api/admin/login', { method: 'DELETE' }); showLogin(); });
+
+  // ---------- render ----------
+  function render() { renderSlots(); renderLibrary(); }
+
+  function renderSlots() {
+    let html = '', group = null;
+    for (const s of state.slotList) {
+      if (s.group !== group) {
+        if (group !== null) html += '</div>';
+        group = s.group; html += `<div class="group-title">${esc(group)}</div><div class="card">`;
+      }
+      const a = state.assignments[s.id];
+      html += `<div class="slot">
+        ${(a ? thumbHtml(a.url, a.type) : thumbHtml(s.default, 'image')).replace('class="thumb"', s.group === 'Award badges' ? 'class="thumb fit"' : 'class="thumb"')}
+        <div><h3>${esc(s.label)}<span class="tag ${a ? 'custom' : 'orig'}">${a ? 'Custom' : 'Original'}</span></h3>
+          <div class="where">${esc(s.where)} · takes ${s.accepts.join(' or ')}</div></div>
+        <div class="actions">
+          <button class="btn small" data-change="${s.id}">Change</button>
+          ${a ? `<button class="btn ghost small" data-reset="${s.id}">Reset to original</button>` : ''}
+        </div></div>`;
+    }
+    $('slots').innerHTML = html + (group !== null ? '</div>' : '');
+  }
+
+  function usedIn(url) {
+    return state.slotList.filter((s) => state.assignments[s.id]?.url === url).map((s) => s.label);
+  }
+
+  function renderLibrary() {
+    if (!state.media.length) { $('library').innerHTML = '<div class="empty card" style="grid-column:1/-1">Nothing uploaded yet.</div>'; return; }
+    $('library').innerHTML = state.media.map((m, i) => {
+      const used = usedIn(m.url);
+      return `<div class="tile">${thumbHtml(m.url, m.type)}
+        <div class="meta"><b title="${esc(m.name)}">${esc(m.name)}</b>${fmtSize(m.size)}${m.width ? ` · ${m.width}×${m.height}` : ''}
+          ${used.length ? `<div style="color:var(--gold2);margin-top:3px">In use: ${esc(used.join(', '))}</div>` : ''}</div>
+        <div class="tile-actions"><button class="btn ghost small" data-copy="${i}">Copy link</button><button class="btn danger small" data-del="${i}">Delete</button></div>
+      </div>`;
+    }).join('');
+  }
+
+  // ---------- slot actions ----------
+  $('slots').addEventListener('click', async (e) => {
+    const change = e.target.closest('[data-change]'), reset = e.target.closest('[data-reset]');
+    if (change) openPicker(change.dataset.change);
+    if (reset) assign(reset.dataset.reset, null);
+  });
+
+  async function assign(slot, url) {
+    try {
+      const { assignments } = await api('/api/admin/assign', { method: 'POST', body: { slot, url } });
+      state.assignments = assignments; render();
+      toast(url ? 'Saved. The live site updates in about a minute.' : 'Back to the original. Live in about a minute.');
+    } catch (e) { toast(e.message, true); }
+  }
+
+  function openPicker(slotId) {
+    pickingSlot = state.slotList.find((s) => s.id === slotId);
+    $('picker-title').textContent = 'Choose for: ' + pickingSlot.label;
+    $('picker-upload').accept = pickingSlot.accepts.map((t) => t + '/*').join(',');
+    renderPicker(); $('picker').classList.add('open');
+  }
+  function renderPicker() {
+    const items = state.media.map((m, i) => [m, i]).filter(([m]) => pickingSlot.accepts.includes(m.type));
+    $('picker-grid').innerHTML = items.length
+      ? items.map(([m, i]) => `<div class="tile pick" data-pick="${i}">${thumbHtml(m.url, m.type)}<div class="meta"><b>${esc(m.name)}</b>${fmtSize(m.size)}</div></div>`).join('')
+      : `<div class="empty" style="grid-column:1/-1">No ${pickingSlot.accepts.join(' or ')} files in the library yet. Use <b>Upload new</b>.</div>`;
+  }
+  const closePicker = () => { $('picker').classList.remove('open'); pickingSlot = null; };
+  $('picker-close').addEventListener('click', closePicker);
+  $('picker').addEventListener('click', (e) => { if (e.target === $('picker')) closePicker(); });
+  $('picker-grid').addEventListener('click', (e) => {
+    const t = e.target.closest('[data-pick]'); if (!t) return;
+    const slot = pickingSlot.id; closePicker(); assign(slot, state.media[t.dataset.pick].url);
+  });
+  $('picker-upload').addEventListener('change', async (e) => {
+    const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+    const slot = pickingSlot.id; closePicker();
+    const item = await uploadOne(file);
+    if (item) assign(slot, item.url);
+  });
+
+  // ---------- library actions ----------
+  $('library').addEventListener('click', async (e) => {
+    const c = e.target.closest('[data-copy]'), d = e.target.closest('[data-del]');
+    if (c) { await navigator.clipboard.writeText(state.media[c.dataset.copy].url); toast('Link copied'); }
+    if (d) {
+      const m = state.media[d.dataset.del], used = usedIn(m.url);
+      const warn = used.length ? `\n\nIt's currently used in: ${used.join(', ')}. Those spots will go back to their originals.` : '';
+      if (!confirm(`Delete "${m.name}"? This can't be undone.${warn}`)) return;
+      try {
+        const r = await api('/api/admin/media', { method: 'DELETE', body: { url: m.url } });
+        state.media = r.media; state.assignments = r.assignments; render(); toast('Deleted');
+      } catch (err) { toast(err.message, true); }
+    }
+  });
+
+  // ---------- uploading ----------
+  const drop = $('drop');
+  ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', (e) => uploadMany(e.dataTransfer.files));
+  $('file-input').addEventListener('change', (e) => { uploadMany(e.target.files); e.target.value = ''; });
+
+  async function uploadMany(files) {
+    for (const f of [...files]) await uploadOne(f);
+  }
+
+  // Resize big photos in the browser before upload (max 2560px, WebP). Videos go up as-is.
+  async function prepare(file) {
+    const isImg = /^image\/(jpeg|png|webp)$/.test(file.type);
+    if (!isImg) return { file, width: null, height: null };
+    const bmp = await createImageBitmap(file);
+    const { width, height } = bmp;
+    const MAX = 2560;
+    const needs = $('shrink').checked && (file.size > 1.2 * 1048576 || Math.max(width, height) > MAX);
+    if (!needs) { bmp.close?.(); return { file, width, height }; }
+    const scale = Math.min(1, MAX / Math.max(width, height));
+    const w = Math.round(width * scale), h = Math.round(height * scale);
+    const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+    canvas.getContext('2d').drawImage(bmp, 0, 0, w, h); bmp.close?.();
+    const blob = await new Promise((r) => canvas.toBlob(r, 'image/webp', 0.86));
+    if (!blob || blob.size >= file.size) return { file, width, height };
+    const name = file.name.replace(/\.[^.]+$/, '') + '.webp';
+    return { file: new File([blob], name, { type: 'image/webp' }), width: w, height: h, shrunk: [file.size, blob.size] };
+  }
+
+  async function uploadOne(original) {
+    const row = document.createElement('div');
+    row.className = 'qi';
+    row.innerHTML = `<div class="row"><span class="name">${esc(original.name)}</span><span class="st">Preparing…</span></div><div class="bar"><i></i></div>`;
+    $('queue').prepend(row);
+    const st = row.querySelector('.st'), bar = row.querySelector('.bar i');
+    try {
+      if (!/^(image|video)\//.test(original.type)) throw new Error('Only photos and videos');
+      const { file, width, height, shrunk } = await prepare(original);
+      const safe = file.name.toLowerCase().replace(/[^a-z0-9.\-_]+/g, '-').replace(/-+/g, '-');
+      st.textContent = 'Uploading…';
+      const blob = await upload('media/' + safe, file, {
+        access: 'public',
+        handleUploadUrl: '/api/admin/upload',
+        multipart: file.size > 25 * 1048576,
+        onUploadProgress: ({ percentage }) => { bar.style.width = percentage + '%'; st.textContent = Math.round(percentage) + '%'; },
+      });
+      const { media } = await api('/api/admin/media', { method: 'POST', body: {
+        url: blob.url, pathname: blob.pathname, contentType: file.type, size: file.size,
+        name: original.name, width, height,
+      } });
+      state.media = media; renderLibrary();
+      bar.style.width = '100%'; row.classList.add('done');
+      st.textContent = shrunk ? `Done · shrunk ${fmtSize(shrunk[0])} → ${fmtSize(shrunk[1])}` : 'Done';
+      setTimeout(() => row.remove(), 6000);
+      return media.find((m) => m.url === blob.url);
+    } catch (e) {
+      row.classList.add('err'); st.textContent = e.message || 'Upload failed';
+      return null;
+    }
+  }
+
+  // ---------- start ----------
+  api('/api/admin/login').then((r) => (r.loggedIn ? showApp() : showLogin())).catch(showLogin);
+</script>
+</body>
+</html>
