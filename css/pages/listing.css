@@ -166,3 +166,29 @@
 .lst-hero.has-video.is-idle .container { opacity: 0; pointer-events: none; }
 .lst-hero.has-video.is-idle::before { opacity: 0; }
 .lst-sound[hidden] { display: none !important; }
+
+/* ===== Rhythm: alternate dark / light sections so they don't run together ===== */
+/* Signature film (dark) — tighter, smaller phone */
+.lst-signature { padding: 84px 0; }
+.lst-signature-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; max-width: 1040px; margin: 0 auto; }
+.lst-phone { width: min(290px, 100%); border-radius: 40px; padding: 10px; }
+.lst-phone video { border-radius: 31px; }
+.lst-phone-sound { bottom: 26px; }
+
+/* Films (light) */
+.lst-films { background: #fff; color: var(--color-navy); padding: 96px 0; }
+.lst-films h2 { color: var(--color-navy); }
+.lst-films .lst-sub { color: var(--color-mid-gray); }
+.lst-film { border-color: var(--color-light-gray); box-shadow: 0 24px 60px rgba(11, 29, 58, .16); }
+.lst-film-cap { color: var(--color-mid-gray); }
+
+/* Gallery (soft grey) stays as is */
+
+/* Request form (dark) — closes the page with contrast */
+.lst-request { background: var(--color-navy); }
+.lst-request h2 { color: #fff; }
+.lst-request-copy p, .lst-thanks p { color: rgba(255, 255, 255, .72); }
+.lst-request a { color: var(--color-gold); }
+.lst-thanks h2 { color: #fff; }
+.lst-form { border-color: transparent; box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
+.lst-form a { color: var(--color-gold-dark); }
