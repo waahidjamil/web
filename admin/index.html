@@ -96,6 +96,33 @@
     .leads-table a{color:var(--navy)}
     .leads-table .msg{color:#555;max-width:320px;white-space:pre-wrap}
     .leads-wrap{overflow-x:auto}
+    /* library: folders + compact tiles */
+    .lib-head{display:flex;justify-content:space-between;align-items:center}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+    .chip{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:30px;padding:6px 14px;font-size:13px;font-weight:500;display:inline-flex;gap:6px;align-items:center}
+    .chip i{font-style:normal;color:var(--mid);font-weight:400}
+    .chip.active{background:var(--navy);border-color:var(--navy);color:#fff}
+    .chip.active i{color:rgba(255,255,255,.6)}
+    .chip-tools{display:inline-flex;gap:4px;margin-left:4px}
+    .chip-tools button{background:none;border:0;color:var(--mid);font-size:12px;text-decoration:underline;padding:6px}
+    .lib-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+    .lib-grid .tile{position:relative;cursor:pointer;transition:.12s}
+    .lib-grid .tile .thumb{height:104px}
+    .lib-grid .tile .meta{padding:7px 9px 8px;font-size:11px;line-height:1.35}
+    .lib-grid .tile .meta b{font-size:12px}
+    .lib-grid .tile .tile-actions{padding:0 9px 9px;gap:4px}
+    .lib-grid .tile .tile-actions .btn{padding:3px 8px;font-size:11px}
+    .tile .check{position:absolute;top:7px;left:7px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:rgba(11,29,58,.35);box-shadow:0 1px 4px rgba(0,0,0,.3);z-index:2;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;opacity:0;transition:.12s}
+    .lib-grid .tile:hover .check,.tile.sel .check{opacity:1}
+    .tile.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+    .tile.sel .check{background:var(--gold);border-color:var(--gold)}
+    .tile .inuse{position:absolute;top:7px;right:7px;z-index:2;background:var(--gold);color:var(--navy);font-size:10px;font-weight:600;padding:2px 7px;border-radius:10px;letter-spacing:.03em}
+    .tile .folder-tag{color:var(--gold2)}
+    .selbar{position:sticky;top:64px;z-index:15;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--navy);color:#fff;padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:14px}
+    .selbar select,.opt select{font:inherit;font-size:13px;padding:5px 8px;border-radius:6px;border:1px solid var(--line);margin-left:6px}
+    .selbar .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+    .selbar-sep,.opt-sep{width:1px;height:18px;background:rgba(255,255,255,.25)}
+    .opt-sep{background:var(--line);margin:0 6px}
     .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:8px;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none;max-width:90vw}
     .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
     .toast.bad{background:var(--err)}
@@ -135,7 +162,11 @@
         <strong>Drop photos or videos here</strong> or click to choose
         <p>JPG, PNG, WebP, MP4, MOV · up to 300 MB per file</p>
       </label>
-      <div class="opt"><input type="checkbox" id="shrink" checked><label for="shrink">Shrink large photos so the site loads fast (recommended)</label></div>
+      <div class="opt">
+        <label>Upload into <select id="upload-folder"></select></label>
+        <span class="opt-sep"></span>
+        <input type="checkbox" id="shrink" checked><label for="shrink">Shrink large photos so the site loads fast (recommended)</label>
+      </div>
       <div class="queue" id="queue"></div>
     </section>
 
@@ -146,9 +177,21 @@
     </section>
 
     <section>
-      <h2>Library</h2>
-      <p class="sub">Everything you've uploaded. Deleting a file also removes it from any spot it's in (that spot goes back to its original).</p>
-      <div class="grid" id="library"></div>
+      <div class="lib-head">
+        <h2>Library</h2>
+        <button class="btn ghost small" id="new-folder">+ New folder</button>
+      </div>
+      <p class="sub">Click photos to select them, then move them into a folder or delete them. Deleting a file also removes it from any spot it's in.</p>
+      <div class="chips" id="folder-chips"></div>
+      <div class="selbar hidden" id="selbar">
+        <b id="sel-count"></b>
+        <span class="selbar-sep"></span>
+        <label>Move to <select id="move-to"></select></label>
+        <button class="btn small" id="move-go">Move</button>
+        <button class="btn danger small" id="sel-del">Delete</button>
+        <button class="btn ghost small" id="sel-clear">Clear</button>
+      </div>
+      <div class="grid lib-grid" id="library"></div>
     </section>
   </main>
 </div>
@@ -162,7 +205,7 @@
         <button class="btn ghost small" id="picker-close">Cancel</button>
       </div>
     </header>
-    <div class="body"><div class="grid" id="picker-grid"></div></div>
+    <div class="body"><div class="chips" id="picker-chips"></div><div class="grid lib-grid" id="picker-grid"></div></div>
   </div>
 </div>
 
@@ -241,16 +284,116 @@
     return state.slotList.filter((s) => state.assignments[s.id]?.url === url).map((s) => s.label);
   }
 
+  // ---------- folders + library ----------
+  const ALL = '__all', UNSORTED = '__unsorted';
+  let currentFolder = ALL, pickerFolder = ALL;
+  const selected = new Set();
+  const folderOf = (url) => (state.folders || {})[url] || null;
+  const folderNames = () => [...new Set([...(state.folderList || []), ...Object.values(state.folders || {})])].sort((a, b) => a.localeCompare(b));
+  const inFolder = (m, f) => f === ALL || (f === UNSORTED ? !folderOf(m.url) : folderOf(m.url) === f);
+
+  function chipsHtml(active, items, withTools) {
+    const count = (f) => items.filter((m) => inFolder(m, f)).length;
+    const chip = (f, label) => `<button class="chip ${active === f ? 'active' : ''}" data-folder="${esc(f)}">${esc(label)} <i>${count(f)}</i></button>`;
+    let html = chip(ALL, 'All') + folderNames().map((f) => chip(f, f)).join('');
+    if (count(UNSORTED) || active === UNSORTED) html += chip(UNSORTED, 'Unsorted');
+    if (withTools && active !== ALL && active !== UNSORTED) html += `<span class="chip-tools"><button data-rename>Rename folder</button><button data-delfolder>Delete folder</button></span>`;
+    return html;
+  }
+
+  function folderOptions(selectedName, includeUnsorted) {
+    return (includeUnsorted ? `<option value="">Unsorted</option>` : '') +
+      folderNames().map((f) => `<option ${f === selectedName ? 'selected' : ''}>${esc(f)}</option>`).join('') +
+      `<option value="__new">+ New folder…</option>`;
+  }
+
   function renderLibrary() {
-    if (!state.media.length) { $('library').innerHTML = '<div class="empty card" style="grid-column:1/-1">Nothing uploaded yet.</div>'; return; }
-    $('library').innerHTML = state.media.map((m, i) => {
-      const used = usedIn(m.url);
-      return `<div class="tile">${thumbHtml(m.url, m.type)}
-        <div class="meta"><b title="${esc(m.name)}">${esc(m.name)}</b>${fmtSize(m.size)}${m.width ? ` · ${m.width}×${m.height}` : ''}
-          ${used.length ? `<div style="color:var(--gold2);margin-top:3px">In use: ${esc(used.join(', '))}</div>` : ''}</div>
-        <div class="tile-actions"><button class="btn ghost small" data-copy="${i}">Copy link</button><button class="btn danger small" data-del="${i}">Delete</button></div>
+    $('folder-chips').innerHTML = chipsHtml(currentFolder, state.media, true);
+    const upSel = (currentFolder !== ALL && currentFolder !== UNSORTED) ? currentFolder : ($('upload-folder').value || '');
+    $('upload-folder').innerHTML = folderOptions(upSel, true);
+    $('move-to').innerHTML = folderOptions(null, true);
+    const items = state.media.filter((m) => inFolder(m, currentFolder));
+    $('library').innerHTML = items.length ? items.map((m) => {
+      const used = usedIn(m.url), f = folderOf(m.url);
+      return `<div class="tile ${selected.has(m.url) ? 'sel' : ''}" data-url="${esc(m.url)}">
+        <span class="check">&#10003;</span>${used.length ? `<span class="inuse" title="${esc(used.join(', '))}">In use</span>` : ''}
+        ${thumbHtml(m.url, m.type)}
+        <div class="meta"><b title="${esc(m.name)}">${esc(m.name)}</b>${fmtSize(m.size)}${currentFolder === ALL && f ? ` · <span class="folder-tag">${esc(f)}</span>` : ''}</div>
+        <div class="tile-actions"><button class="btn ghost small" data-copy>Copy link</button><button class="btn danger small" data-del>Delete</button></div>
       </div>`;
-    }).join('');
+    }).join('') : `<div class="empty card" style="grid-column:1/-1">${state.media.length ? 'Nothing in this folder yet. Select photos in All and move them here, or upload straight into it.' : 'Nothing uploaded yet.'}</div>`;
+    renderSelbar();
+  }
+
+  function renderSelbar() {
+    for (const u of [...selected]) if (!state.media.some((m) => m.url === u)) selected.delete(u);
+    $('selbar').classList.toggle('hidden', !selected.size);
+    $('sel-count').textContent = `${selected.size} selected`;
+  }
+
+  async function askNewFolder() {
+    const name = (prompt('New folder name (e.g. 979 Saigon Circle):') || '').trim();
+    if (!name) return null;
+    const r = await api('/api/admin/folders', { method: 'POST', body: { action: 'create', folder: name } });
+    state.folders = r.folders; state.folderList = r.folderList;
+    return name;
+  }
+
+  async function moveTo(urls, folder) {
+    const r = await api('/api/admin/folders', { method: 'POST', body: { action: 'move', urls, folder: folder || null } });
+    state.folders = r.folders; state.folderList = r.folderList;
+  }
+
+  $('folder-chips').addEventListener('click', async (e) => {
+    const c = e.target.closest('[data-folder]');
+    if (c) { currentFolder = c.dataset.folder; selected.clear(); renderLibrary(); return; }
+    try {
+      if (e.target.closest('[data-rename]')) {
+        const to = (prompt('Rename folder to:', currentFolder) || '').trim();
+        if (!to || to === currentFolder) return;
+        const r = await api('/api/admin/folders', { method: 'POST', body: { action: 'rename', folder: currentFolder, to } });
+        state.folders = r.folders; state.folderList = r.folderList; currentFolder = to; renderLibrary(); toast('Folder renamed');
+      }
+      if (e.target.closest('[data-delfolder]')) {
+        if (!confirm(`Delete the folder "${currentFolder}"? The photos inside are NOT deleted; they move to Unsorted.`)) return;
+        const r = await api('/api/admin/folders', { method: 'POST', body: { action: 'delete', folder: currentFolder } });
+        state.folders = r.folders; state.folderList = r.folderList; currentFolder = ALL; renderLibrary(); toast('Folder removed');
+      }
+    } catch (err) { toast(err.message, true); }
+  });
+
+  $('new-folder').addEventListener('click', async () => {
+    try { const n = await askNewFolder(); if (n) { currentFolder = n; renderLibrary(); toast('Folder created'); } } catch (err) { toast(err.message, true); }
+  });
+
+  for (const id of ['upload-folder', 'move-to']) {
+    $(id).addEventListener('change', async (e) => {
+      if (e.target.value !== '__new') return;
+      try { const n = await askNewFolder(); renderLibrary(); if (n) $(id).value = n; else $(id).value = ''; } catch (err) { toast(err.message, true); }
+    });
+  }
+
+  $('move-go').addEventListener('click', async () => {
+    const folder = $('move-to').value;
+    if (folder === '__new') return;
+    try {
+      await moveTo([...selected], folder);
+      toast(`Moved ${selected.size} to ${folder || 'Unsorted'}`); selected.clear(); renderLibrary();
+    } catch (err) { toast(err.message, true); }
+  });
+  $('sel-clear').addEventListener('click', () => { selected.clear(); renderLibrary(); });
+  $('sel-del').addEventListener('click', () => deleteFiles([...selected]));
+
+  async function deleteFiles(urls) {
+    const used = urls.flatMap(usedIn);
+    const what = urls.length === 1 ? `"${state.media.find((m) => m.url === urls[0])?.name}"` : `${urls.length} files`;
+    const warn = used.length ? `\n\nIn use on the site: ${used.join(', ')}. Those spots will go back to their originals.` : '';
+    if (!confirm(`Delete ${what}? This can't be undone.${warn}`)) return;
+    try {
+      const r = await api('/api/admin/media', { method: 'DELETE', body: { urls } });
+      Object.assign(state, { media: r.media, assignments: r.assignments, folders: r.folders, folderList: r.folderList });
+      urls.forEach((u) => selected.delete(u)); render(); toast('Deleted');
+    } catch (err) { toast(err.message, true); }
   }
 
   // ---------- slot actions ----------
@@ -275,17 +418,20 @@
     renderPicker(); $('picker').classList.add('open');
   }
   function renderPicker() {
-    const items = state.media.map((m, i) => [m, i]).filter(([m]) => pickingSlot.accepts.includes(m.type));
+    const usable = state.media.filter((m) => pickingSlot.accepts.includes(m.type));
+    $('picker-chips').innerHTML = chipsHtml(pickerFolder, usable, false);
+    const items = usable.filter((m) => inFolder(m, pickerFolder));
     $('picker-grid').innerHTML = items.length
-      ? items.map(([m, i]) => `<div class="tile pick" data-pick="${i}">${thumbHtml(m.url, m.type)}<div class="meta"><b>${esc(m.name)}</b>${fmtSize(m.size)}</div></div>`).join('')
-      : `<div class="empty" style="grid-column:1/-1">No ${pickingSlot.accepts.join(' or ')} files in the library yet. Use <b>Upload new</b>.</div>`;
+      ? items.map((m) => `<div class="tile pick" data-pick="${esc(m.url)}">${thumbHtml(m.url, m.type)}<div class="meta"><b>${esc(m.name)}</b>${fmtSize(m.size)}</div></div>`).join('')
+      : `<div class="empty" style="grid-column:1/-1">No ${pickingSlot.accepts.join(' or ')} files here yet. Use <b>Upload new</b>.</div>`;
   }
+  $('picker-chips').addEventListener('click', (e) => { const c = e.target.closest('[data-folder]'); if (c) { pickerFolder = c.dataset.folder; renderPicker(); } });
   const closePicker = () => { $('picker').classList.remove('open'); pickingSlot = null; };
   $('picker-close').addEventListener('click', closePicker);
   $('picker').addEventListener('click', (e) => { if (e.target === $('picker')) closePicker(); });
   $('picker-grid').addEventListener('click', (e) => {
     const t = e.target.closest('[data-pick]'); if (!t) return;
-    const slot = pickingSlot.id; closePicker(); assign(slot, state.media[t.dataset.pick].url);
+    const slot = pickingSlot.id; closePicker(); assign(slot, t.dataset.pick);
   });
   $('picker-upload').addEventListener('change', async (e) => {
     const file = e.target.files[0]; e.target.value = ''; if (!file) return;
@@ -296,17 +442,12 @@
 
   // ---------- library actions ----------
   $('library').addEventListener('click', async (e) => {
-    const c = e.target.closest('[data-copy]'), d = e.target.closest('[data-del]');
-    if (c) { await navigator.clipboard.writeText(state.media[c.dataset.copy].url); toast('Link copied'); }
-    if (d) {
-      const m = state.media[d.dataset.del], used = usedIn(m.url);
-      const warn = used.length ? `\n\nIt's currently used in: ${used.join(', ')}. Those spots will go back to their originals.` : '';
-      if (!confirm(`Delete "${m.name}"? This can't be undone.${warn}`)) return;
-      try {
-        const r = await api('/api/admin/media', { method: 'DELETE', body: { url: m.url } });
-        state.media = r.media; state.assignments = r.assignments; render(); toast('Deleted');
-      } catch (err) { toast(err.message, true); }
-    }
+    const tile = e.target.closest('.tile[data-url]'); if (!tile) return;
+    const url = tile.dataset.url;
+    if (e.target.closest('[data-copy]')) { await navigator.clipboard.writeText(url); toast('Link copied'); return; }
+    if (e.target.closest('[data-del]')) { deleteFiles([url]); return; }
+    selected.has(url) ? selected.delete(url) : selected.add(url);
+    tile.classList.toggle('sel'); renderSelbar();
   });
 
   // ---------- uploading ----------
@@ -317,7 +458,10 @@
   $('file-input').addEventListener('change', (e) => { uploadMany(e.target.files); e.target.value = ''; });
 
   async function uploadMany(files) {
-    for (const f of [...files]) await uploadOne(f);
+    const folder = $('upload-folder').value && $('upload-folder').value !== '__new' ? $('upload-folder').value : null;
+    const done = [];
+    for (const f of [...files]) { const item = await uploadOne(f); if (item) done.push(item.url); }
+    if (folder && done.length) { try { await moveTo(done, folder); } catch (err) { toast(err.message, true); } }
     refreshLibrary();
   }
   async function refreshLibrary() {

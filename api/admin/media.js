@@ -1,5 +1,5 @@
 import { requireAdmin, readJson } from '../../lib/auth.js';
-import { readSlots, writeSlots, listMedia, deleteMedia } from '../../lib/store.js';
+import { readConfig, writeConfig, listMedia, deleteMedia } from '../../lib/store.js';
 
 // GET/POST: the current library (POST is called right after an upload).
 // DELETE { url }: remove a file and send any spot using it back to its original.
@@ -12,19 +12,18 @@ export default async function handler(req, res) {
   }
 
   if (req.method === 'DELETE') {
-    const { url } = await readJson(req);
-    if (!url || !/\.blob\.vercel-storage\.com\/media\//.test(url)) {
+    const body = await readJson(req);
+    const urls = (body.urls || [body.url]).filter(Boolean).slice(0, 200);
+    if (!urls.length || !urls.every((u) => /\.blob\.vercel-storage\.com\/media\//.test(u))) {
       return res.status(400).json({ error: 'Invalid file' });
     }
-    const slots = await readSlots();
-    let changed = false;
-    for (const [slot, value] of Object.entries(slots)) {
-      if (value.url === url) { delete slots[slot]; changed = true; }
-    }
-    if (changed) await writeSlots(slots);
-    await deleteMedia(url);
-    const media = (await listMedia()).filter((m) => m.url !== url); // listing can lag a moment
-    return res.status(200).json({ media, assignments: slots });
+    const c = await readConfig();
+    for (const [slot, value] of Object.entries(c.slots)) if (urls.includes(value.url)) delete c.slots[slot];
+    for (const u of urls) delete c.folders[u];
+    await writeConfig(c);
+    await Promise.all(urls.map((u) => deleteMedia(u).catch(() => {})));
+    const media = (await listMedia()).filter((m) => !urls.includes(m.url)); // listing can lag a moment
+    return res.status(200).json({ media, assignments: c.slots, folders: c.folders, folderList: c.folderList });
   }
 
   res.status(405).end();
