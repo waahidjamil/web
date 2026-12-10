@@ -105,7 +105,7 @@
   // Safety net: never keep images hidden for long.
   var timer = setTimeout(function () { domReady.then(reveal); }, 1200);
 
-  fetch('/api/media', { credentials: 'omit' })
+  fetch('/api/media')
     .then(function (r) { return r.ok ? r.json() : { slots: {} }; })
     .then(function (data) {
       var slots = (data && data.slots) || {};
