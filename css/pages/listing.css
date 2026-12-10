@@ -165,3 +165,4 @@
 .lst-hero.has-video::before { transition: opacity .7s ease; }
 .lst-hero.has-video.is-idle .container { opacity: 0; pointer-events: none; }
 .lst-hero.has-video.is-idle::before { opacity: 0; }
+.lst-sound[hidden] { display: none !important; }
