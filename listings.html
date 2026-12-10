@@ -67,9 +67,9 @@
       <div class="lsts-head-rule"></div>
       <p>Northern Virginia's most distinguished homes, marketed the <span class="gold-flash">Jamil Realty</span> way.</p>
       <div class="lsts-head-stats">
-        <div><b>$500M+</b><span>In Sales</span></div>
-        <div><b>1,000+</b><span>Homes Sold</span></div>
-        <div><b>50M+</b><span>Social Media Views</span></div>
+        <div><b data-count="500" data-prefix="$" data-suffix="M+">$500M+</b><span>In Sales</span></div>
+        <div><b data-count="1000" data-suffix="+">1,000+</b><span>Homes Sold</span></div>
+        <div><b data-count="50" data-suffix="M+">50M+</b><span>Social Media Views</span></div>
       </div>
     </div>
   </section>
@@ -186,6 +186,29 @@
         if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(function () {}); } else if (!v.paused) v.pause();
       });
     }, { threshold: 0.2 }).observe(v);
+  })();
+  </script>
+  <script>
+  // Count the header stats up from 0 when they come into view (same feel as the homepage).
+  (function () {
+    var els = document.querySelectorAll('.lsts-head-stats [data-count]');
+    if (!els.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function fmt(el, n) { return (el.dataset.prefix || '') + n.toLocaleString('en-US') + (el.dataset.suffix || ''); }
+    function run(el) {
+      var target = parseInt(el.dataset.count, 10), start = null, dur = 2000;
+      function step(t) {
+        if (!start) start = t;
+        var p = Math.min((t - start) / dur, 1), e = p * (2 - p);
+        el.textContent = fmt(el, Math.floor(e * target));
+        if (p < 1) requestAnimationFrame(step); else el.textContent = fmt(el, target);
+      }
+      requestAnimationFrame(step);
+    }
+    els.forEach(function (el) { el.style.minWidth = el.offsetWidth + 'px'; el.style.display = 'inline-block'; el.textContent = fmt(el, 0); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { run(en.target); io.unobserve(en.target); } });
+    }, { threshold: 0.6 });
+    els.forEach(function (el) { io.observe(el); });
   })();
   </script>
 </body>
