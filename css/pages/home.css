@@ -1010,3 +1010,9 @@
 .property-play svg { width: 20px; height: 20px; fill: #fff; margin-left: 3px; }
 .property-card-link:hover .property-play { background: var(--color-gold); }
 .featured-price-request { font-size: var(--text-sm) !important; letter-spacing: .14em; text-transform: uppercase; color: var(--color-gold); }
+
+/* Featured listing film (self-hosted, autoplays muted) */
+.featured-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--border-radius); display: block; }
+.featured-media a.video-container { display: block; cursor: pointer; }
+a.featured-card { text-decoration: none; }
+@media (max-width: 768px) { .featured-video { border-radius: var(--border-radius) var(--border-radius) 0 0; } }

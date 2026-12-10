@@ -199,11 +199,11 @@
       </div>
 
       <!-- Featured: 979 Saigon Circle (newest listing). Previous feature, Georgetown, now lives in the carousel below + Luxury page. -->
-      <div class="featured-property featured-playable">
+      <div class="featured-property">
         <div class="featured-media">
-          <div class="video-container">
-            <iframe src="https://listings.upwardstudio.com/videos/01a25715-aa74-7a20-8e28-e2f009ce919b" title="979 Saigon Circle, McLean — property film" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-          </div>
+          <a href="979-saigon-cir" class="video-container" aria-label="View the 979 Saigon Circle listing">
+            <video class="featured-video" src="media/saigon/saigon-featured.mp4" poster="media/saigon/saigon-featured-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+          </a>
           <a href="979-saigon-cir" class="featured-card slide-in-left" data-animate>
             <div class="featured-tag">Just Listed</div>
             <h3>979 Saigon Circle</h3>
@@ -474,5 +474,20 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script>
+  // Featured listing film: plays silently on a loop while on screen (like the old YouTube feature).
+  (function () {
+    var v = document.querySelector('.featured-video');
+    if (!v) return;
+    v.muted = true;
+    if (!('IntersectionObserver' in window)) { v.preload = 'auto'; v.play().catch(function () {}); return; }
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(function () {}); }
+        else if (!v.paused) v.pause();
+      });
+    }, { threshold: 0.25 }).observe(v);
+  })();
+  </script>
 </body>
 </html>
