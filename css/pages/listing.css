@@ -325,3 +325,4 @@ a.lsts-card:hover { transform: translateY(-3px); }
   .lsts-strip { grid-template-columns: repeat(3, 1fr); }
   .lsts-strip .lsts-thumb:nth-child(4), .lsts-strip .lsts-thumb:nth-child(3) { display: none; }
 }
+.lsts-hero-rule { margin: 20px 0 4px; }
