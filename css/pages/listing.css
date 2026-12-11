@@ -444,12 +444,12 @@ a.lsts-card:hover { transform: translateY(-3px); }
 
 /* ===== iPhone frame v2: screen is exactly 9:16 so the player fits; bezel sits outside it ===== */
 .lst-film.lst-iphone { aspect-ratio: auto; height: auto; padding: 11px; }
-.lst-iphone .lst-screen { height: auto; aspect-ratio: 9 / 16; border-radius: 28px; }
+.lst-iphone .lst-screen { height: auto; aspect-ratio: 9 / 19.5; border-radius: 30px; }
 .lst-homebar { bottom: 4px; height: 3px; width: 30%; background: #3a3d44; mix-blend-mode: normal; }
 .lst-notch { height: 20px; }
 /* desktop: size the phone column so its total height equals the 16:9 film next to it */
 @media (min-width: 901px) {
-  .lst-film-grid { grid-template-columns: minmax(0, 1fr) calc(0.240356 * (100% - 33.625px) + 9.625px); }
+  .lst-film-grid { grid-template-columns: minmax(0, 1fr) calc(0.20611 * 100% + 4.458px); } /* phone height = wide film height (iPhone 9:19.5 screen) */
 }
 .lst-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .35s ease; }
 .lst-slide.is-active { opacity: 1; visibility: visible; }
