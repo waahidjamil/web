@@ -572,3 +572,17 @@ a.lst-slide-soon { display: block; text-decoration: none; cursor: pointer; }
 .lsts-live[data-status="sold"] i, .lsts-live[data-status="under-contract"] i, .lsts-live[data-status="off-market"] i { animation: none; }
 .lst-films:has(.lst-film-grid-single) .lst-films-head { display: block; text-align: center; }
 .lst-films:has(.lst-film-grid-single) .lst-films-head .lst-sub { margin: 12px auto 0; }
+
+/* Lightbox thumbnail row on computers too (click to jump; the drag-to-scrub is phones only) */
+@media (min-width: 769px) {
+  .lst-lb-thumbs { display: flex; gap: 10px; position: absolute; left: 0; right: 0; bottom: 22px; padding: 4px 40px; overflow-x: auto; scrollbar-width: none; }
+  .lst-lb-thumbs::-webkit-scrollbar { display: none; }
+  .lst-lb-thumbs button:first-child { margin-left: auto; }
+  .lst-lb-thumbs button:last-child { margin-right: auto; }
+  .lst-lb-thumbs button { flex: 0 0 76px; height: 56px; padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; background: none; opacity: .45; cursor: pointer; transition: opacity .2s, border-color .2s; }
+  .lst-lb-thumbs button:hover { opacity: .85; }
+  .lst-lb-thumbs button.on { opacity: 1; border-color: var(--color-gold); }
+  .lst-lb-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; box-shadow: none; max-width: none; max-height: none; }
+  .lst-lightbox > img { max-height: calc(100vh - 210px); margin-bottom: 70px; }
+  .lst-lb-count { bottom: 96px; }
+}
