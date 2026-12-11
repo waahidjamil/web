@@ -1042,7 +1042,7 @@ a.featured-card:hover .featured-link .arr { transform: translateX(3px); }
 
 /* ===== Featured listing: text fades over the film instead of a solid navy block ===== */
 /* Computers: frosted, see-through bar */
-.featured-card { background: rgba(11, 29, 58, .62); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border: 1px solid rgba(201, 169, 110, .28); }
+.featured-card { background: rgba(9, 22, 46, .86); backdrop-filter: blur(14px) saturate(1.1); -webkit-backdrop-filter: blur(14px) saturate(1.2); border: 1px solid rgba(201, 169, 110, .28); }
 /* Phones: taller film, text sits on a soft fade at the bottom of it */
 @media (max-width: 768px) {
   .featured-media { aspect-ratio: 4 / 5; border-radius: var(--border-radius); overflow: hidden; }
