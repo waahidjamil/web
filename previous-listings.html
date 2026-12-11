@@ -114,11 +114,33 @@
           </div>
         </div>
       </article>
+      <article class="plst-card" id="leesburg" data-name="Leesburg Estate">
+        <div class="plst-film plst-photo">
+          <img src="images/Leesburg%20Front.webp" alt="40483 Grenata Preserve Place, Leesburg" loading="lazy">
+        </div>
+        <div class="plst-info">
+          <span class="lsts-live plst-status" data-status="sold"><i></i>Sold</span>
+          <h2>Leesburg Estate</h2>
+          <div class="plst-addr">40483 Grenata Preserve Place &middot; Leesburg,&nbsp;Virginia&nbsp;20175</div>
+          <div class="plst-rule"></div>
+          <p>A French-style estate in Grenata Preserve with four finished levels, a chef's kitchen, wine room, media room, seven fireplaces, an elevator, and a saltwater pool with spa and pool house.</p>
+          <dl class="plst-facts">
+            <div><dt>Sold</dt><dd>$4,600,000 &middot; Apr 2023</dd></div>
+            <div><dt>Home</dt><dd>9 Beds &middot; 9 Full / 2 Half Baths</dd></div>
+            <div><dt>Size</dt><dd>12,600 Sq Ft &middot; 3.07 Acres</dd></div>
+            <div><dt>Built</dt><dd>2014</dd></div>
+          </dl>
+          <div class="plst-actions">
+            <button type="button" class="lst-btn gold" data-inquire="40483 Grenata Preserve Place, Leesburg, VA 20175">Inquire About This Home</button>
+            <a href="listings" class="lst-btn plst-btn-line">Current Listings</a>
+          </div>
+        </div>
+      </article>
         </div>
         <button type="button" class="plst-arrow prev" aria-label="Previous listing"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button type="button" class="plst-arrow next" aria-label="Next listing"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
-      <div class="plst-nav"><span class="plst-count"><b>1</b> / 2</span><span class="plst-name">Georgetown Estate</span></div>
+      <div class="plst-nav"><span class="plst-count"><b>1</b> / 3</span><span class="plst-name">Georgetown Estate</span></div>
     </div>
   </section>
 
@@ -129,6 +151,27 @@
       <a href="contact" class="lst-btn gold">Talk to Us About Your Home</a>
     </div>
   </section>
+
+
+  <div class="plst-modal" id="inquire" hidden role="dialog" aria-modal="true" aria-labelledby="inq-title">
+    <div class="plst-modal-card">
+      <button type="button" class="plst-modal-x" aria-label="Close">&times;</button>
+      <div class="lst-label">Inquire</div>
+      <h3 id="inq-title">Ask about this home</h3>
+      <p class="plst-modal-prop"></p>
+      <form id="inq-form" class="plst-modal-form" novalidate>
+        <div class="lst-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+        <div class="plst-two"><label>First name *<input name="firstName" autocomplete="given-name" required></label><label>Last name *<input name="lastName" autocomplete="family-name" required></label></div>
+        <label>Email *<input name="email" type="email" autocomplete="email" required></label>
+        <label>Phone *<input name="phone" type="tel" autocomplete="tel" required></label>
+        <label>Message<textarea name="message" rows="3" placeholder="Questions, timing, what you're looking for…"></textarea></label>
+        <button type="submit" class="lst-btn gold plst-modal-send">Send</button>
+        <p class="plst-modal-msg" role="status" aria-live="polite"></p>
+        <p class="lst-consent">By submitting, you agree to be contacted by Jamil Realty about this property and expressly consent to receive texts and calls at the number you provided, including marketing, from Samson Properties about real estate related matters, but not as a condition of purchase. Message frequency varies. Text Help for help and Stop to cancel.</p>
+      </form>
+      <div class="plst-modal-done" hidden><h3>Thank <em>you.</em></h3><p>We'll be in touch shortly. For anything urgent, call <a href="tel:7037824830">(703) 782-4830</a>.</p></div>
+    </div>
+  </div>
 
   <footer class="footer">
     <div class="container">
@@ -196,7 +239,30 @@
     track.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
     root.querySelector('.prev').addEventListener('click', function () { go(cur - 1); });
     root.querySelector('.next').addEventListener('click', function () { go(cur + 1); });
-    var h = location.hash.slice(1); for (var i = 0; i < n; i++) if (cards[i].id === h) { var k = i; setTimeout(function () { go(k, false); sync(); document.querySelector('.plst').scrollIntoView(); }, 60); }
+    var h = location.hash.slice(1); for (var i = 0; i < n; i++) if (cards[i].id === h) { var k = i; setTimeout(function () { go(k, false); sync(); var t = document.querySelector('.plst').getBoundingClientRect().top + scrollY - 70; scrollTo(0, t); }, 60); }
+  })();
+  </script>
+  <script>
+  // "Inquire" buttons: small form that sends to the same Leads list as the listing pages.
+  (function () {
+    var m = document.getElementById('inquire'); if (!m) return;
+    var form = document.getElementById('inq-form'), msg = m.querySelector('.plst-modal-msg'), send = m.querySelector('.plst-modal-send'), prop = '';
+    function open(p) { prop = p; m.querySelector('.plst-modal-prop').textContent = p; form.hidden = false; m.querySelector('.plst-modal-done').hidden = true; msg.textContent = ''; m.hidden = false; document.body.style.overflow = 'hidden'; setTimeout(function () { form.firstName.focus(); }, 50); }
+    function close() { m.hidden = true; document.body.style.overflow = ''; }
+    document.querySelectorAll('[data-inquire]').forEach(function (b) { b.addEventListener('click', function () { open(b.getAttribute('data-inquire')); }); });
+    m.querySelector('.plst-modal-x').addEventListener('click', close);
+    m.addEventListener('click', function (e) { if (e.target === m) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) close(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); msg.textContent = '';
+      var d = { firstName: form.firstName.value, lastName: form.lastName.value, email: form.email.value, phone: form.phone.value, message: form.message.value, company: form.company.value, hasAgent: 'no', property: prop, page: location.pathname };
+      if (!d.firstName.trim() || !d.lastName.trim() || !/^\S+@\S+\.\S+$/.test(d.email) || d.phone.replace(/\D/g, '').length < 10) { msg.textContent = 'Please fill in your name, email and phone.'; return; }
+      send.disabled = true; send.textContent = 'Sending…';
+      fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+        .then(function (r) { if (!r.ok) throw new Error(); form.reset(); form.hidden = true; m.querySelector('.plst-modal-done').hidden = false; })
+        .catch(function () { msg.textContent = 'Something went wrong. Please call us at (703) 782-4830.'; })
+        .then(function () { send.disabled = false; send.textContent = 'Send'; });
+    });
   })();
   </script>
 </body>

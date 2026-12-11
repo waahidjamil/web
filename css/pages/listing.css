@@ -807,3 +807,26 @@ a.lst-slide-soon { display: block; text-decoration: none; cursor: pointer; }
   .plst-info, .plst-facts div { min-width: 0; }
   .plst-facts dd { text-align: right; }
 }
+
+/* Inquire modal (previous listings) */
+.plst-modal { position: fixed; inset: 0; z-index: 3000; background: rgba(6, 15, 31, .6); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.plst-modal[hidden] { display: none; }
+.plst-modal-card { position: relative; width: min(520px, 100%); max-height: 92vh; overflow: auto; background: #fff; border-radius: 16px; padding: 34px 32px 26px; box-shadow: 0 40px 100px rgba(0,0,0,.4); }
+.plst-modal-x { position: absolute; top: 12px; right: 14px; background: none; border: 0; font-size: 1.8rem; line-height: 1; color: var(--color-mid-gray); cursor: pointer; }
+.plst-modal-card h3 { font-size: 1.6rem; font-weight: 500; color: var(--color-navy); margin-top: 6px; }
+.plst-modal-card h3 em { color: var(--color-gold); }
+.plst-modal-prop { margin-top: 4px; color: var(--color-mid-gray); font-size: .9rem; }
+.plst-modal-form { display: grid; gap: 14px; margin-top: 20px; }
+.plst-modal-form label { display: grid; gap: 6px; font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-navy); }
+.plst-modal-form input, .plst-modal-form textarea { font: inherit; font-size: 1rem; letter-spacing: 0; text-transform: none; font-weight: 400; padding: 12px 14px; border: 1px solid var(--color-light-gray); border-radius: 8px; color: var(--color-dark-gray); }
+.plst-modal-form input:focus, .plst-modal-form textarea:focus { outline: none; border-color: var(--color-gold); box-shadow: 0 0 0 3px rgba(201,169,110,.18); }
+.plst-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.plst-modal-send { justify-content: center; border: 0; cursor: pointer; width: 100%; }
+.plst-modal-msg { color: #c62828; font-size: .85rem; min-height: 1em; margin: 0; }
+.plst-modal-form .lst-consent { font-size: .7rem; line-height: 1.5; color: var(--color-mid-gray); margin: 0; }
+.plst-modal-done p { color: var(--color-dark-gray); margin-top: 10px; line-height: 1.6; }
+.plst-modal-done a { color: var(--color-gold-dark, var(--color-gold)); }
+button.lst-btn { font-family: inherit; cursor: pointer; }
+@media (max-width: 520px) { .plst-two { grid-template-columns: 1fr; } .plst-modal-card { padding: 30px 22px 22px; } }
+.plst-modal-form input, .plst-modal-form textarea { box-sizing: border-box; width: 100%; min-width: 0; }
+.plst-modal-form .lst-consent { max-width: none; }
