@@ -520,7 +520,7 @@ a.lst-slide-soon { display: block; text-decoration: none; cursor: pointer; }
 }
 
 /* Property package: house photo behind the navy, tinted so the text stays readable */
-.lst-request { background: linear-gradient(180deg, rgba(14, 29, 58, .80) 0%, rgba(14, 29, 58, .90) 45%, rgba(14, 29, 58, .96) 100%), url("https://ewtzxlmqwb1bdpdp.public.blob.vercel-storage.com/media/4-web-or-mls-asc_33_1-ptDn2rZFcQXZcXIloLVFN7H97wE8vC.jpg") center top / cover no-repeat, var(--color-navy); }
+.lst-request { background: linear-gradient(180deg, rgba(14, 29, 58, .80) 0%, rgba(14, 29, 58, .90) 45%, rgba(14, 29, 58, .96) 100%), url("https://ewtzxlmqwb1bdpdp.public.blob.vercel-storage.com/media/53-web-or-mls-dsc09635-QTBf6AW3iHRhcRwRqgSS6QqZr1bRCZ.jpg") center top / cover no-repeat, var(--color-navy); }
 
 /* Agent question: more breathing room, set apart from the fields around it */
 .lst-choice { margin: 10px 0 8px; padding: 18px 0 20px; border-top: 1px solid var(--color-light-gray); border-bottom: 1px solid var(--color-light-gray); gap: 14px 40px; }
