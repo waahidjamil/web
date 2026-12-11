@@ -530,5 +530,23 @@
     }, { threshold: 0.5 }).observe(v);
   });
   </script>
+  <script>
+  // Property package photo: size it to line up with the form's bottom (measured with the agent fields closed),
+  // then keep that size so opening "Yes" doesn't stretch the photo.
+  (function () {
+    var ph = document.querySelector('.lst-request-photo'), form = document.getElementById('lead-form'), agent = document.querySelector('.lst-agent');
+    if (!ph || !form) return;
+    function fit() {
+      if (window.innerWidth <= 900) { ph.style.height = ''; return; }
+      if (agent && !agent.hidden) return;
+      ph.style.height = 'auto';
+      var h = form.getBoundingClientRect().bottom - ph.getBoundingClientRect().top;
+      ph.style.height = Math.max(220, Math.round(h)) + 'px';
+    }
+    window.addEventListener('load', fit); window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    fit();
+  })();
+  </script>
 </body>
 </html>
