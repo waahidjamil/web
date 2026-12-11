@@ -721,3 +721,9 @@ a.lst-slide-soon { display: block; text-decoration: none; cursor: pointer; }
 .lst-sig-points li:first-child { padding-left: 0; border-left: 0; }
 .lst-sig-points b { display: block; font-size: 1.15rem; font-weight: 600; color: var(--color-gold); }
 .lst-sig-points span { display: block; margin-top: 4px; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.65); }
+
+/* Hero parallax (computers) */
+.lst-hero-parallax { position: absolute; left: 0; right: 0; top: -12%; bottom: -12%; background: center / cover no-repeat; z-index: 0; will-change: transform; pointer-events: none; }
+.lst-hero.has-parallax { background-image: none !important; }
+.lst-hero.has-parallax::before { z-index: 1; }
+.lst-hero.has-parallax .container { z-index: 2; }
