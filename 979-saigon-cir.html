@@ -128,8 +128,8 @@
           <div class="lst-film tall lst-iphone" data-carousel>
             <div class="lst-screen">
               <div class="lst-slide is-active" data-title="The Quick Tour" data-sub="Short walkthrough · Made for mobile">
-                <iframe src="https://listings.upwardstudio.com/videos/01a25719-9a11-7b70-9a24-a2285cd339b4" title="979 Saigon Circle — short tour" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen webkitallowfullscreen loading="lazy"></iframe>
-                <button type="button" class="lst-fs-hit" aria-label="Watch full screen"></button>
+                <video class="lst-slide-video" src="/media/saigon/saigon-quick-tour.mp4" poster="/media/saigon/saigon-quick-tour-poster.jpg" data-autoplay muted loop playsinline preload="metadata"></video>
+                <button type="button" class="lst-tap" aria-label="Play or pause"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
               </div>
               <div class="lst-slide" data-title="The Second Look" data-sub="Vertical tour · Sound on">
                 <video class="lst-slide-video" src="/media/saigon/saigon-quick-tour-2.mp4" poster="/media/saigon/saigon-quick-tour-2-poster.jpg" data-autoplay muted loop playsinline preload="metadata"></video>
@@ -505,10 +505,18 @@
     var v = b.parentNode.querySelector('video');
     function sync() { b.classList.toggle('is-playing', !v.paused); }
     // Starts on its own (muted, browsers require it). Tap pauses; tap again plays with sound.
-    b.addEventListener('click', function () { if (v.paused) { v.muted = false; v.play(); } else v.pause(); });
+    b.addEventListener('click', function () { if (v.paused) { v.muted = false; v.dataset.userPaused = ''; v.play(); } else { v.dataset.userPaused = '1'; v.pause(); } });
     v.addEventListener('play', sync); v.addEventListener('pause', sync);
     v.addEventListener('ended', function () { v.currentTime = 0; sync(); });
     sync();
+    // Start muted when the phone scrolls into view (only the slide that's showing); stop when it leaves.
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var on = v.parentNode.classList.contains('is-active');
+        if (e.isIntersecting && on && v.paused && !v.dataset.userPaused) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        if (!e.isIntersecting && !v.paused) v.pause();
+      });
+    }, { threshold: 0.5 }).observe(v);
   });
   </script>
 </body>
