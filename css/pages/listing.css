@@ -777,3 +777,33 @@ a.lst-slide-soon { display: block; text-decoration: none; cursor: pointer; }
 /* keep small arrow icons on the same line as their text */
 .lst-ext { display: inline-block !important; flex: none; }
 .lst-tour-bar a, .plst-more a { display: inline-flex; align-items: center; gap: 2px; }
+
+/* Previous listings slider */
+.plst-slider { position: relative; }
+.plst-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 0; padding: 10px 0 40px; margin: -10px 0 -40px; }
+.plst-track::-webkit-scrollbar { display: none; }
+.plst-track > .plst-card { flex: 0 0 100%; scroll-snap-align: start; scroll-margin: 0; }
+.plst-card { box-shadow: 0 20px 50px rgba(11, 29, 58, .12); }
+.plst-photo img { filter: none; }
+.plst-photo:hover img { filter: none; transform: none; }
+.plst-arrow { position: absolute; top: calc(50% - 15px); transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--color-gold); background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 30px rgba(11, 29, 58, .18); z-index: 2; padding: 0; transition: background .2s; }
+.plst-arrow svg { width: 20px; height: 20px; fill: none; stroke: var(--color-navy); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.plst-arrow:hover { background: var(--color-gold); }
+.plst-arrow.prev { left: -26px; } .plst-arrow.next { right: -26px; }
+.plst-nav { display: flex; justify-content: center; align-items: baseline; gap: 14px; margin-top: 28px; }
+.plst-count { font-size: .85rem; letter-spacing: .16em; color: var(--color-mid-gray); }
+.plst-count b { color: var(--color-navy); }
+.plst-name { font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--color-gold-dark, var(--color-gold)); }
+@media (max-width: 1340px) { .plst-arrow.prev { left: 12px; } .plst-arrow.next { right: 12px; } }
+@media (max-width: 900px) {
+  .plst-arrow { top: calc((100vw - 48px) * 9 / 32 + 10px); width: 42px; height: 42px; }
+  .plst-arrow.prev { left: 10px; } .plst-arrow.next { right: 10px; }
+}
+.plst-track { padding: 24px 0 70px; margin: -24px 0 -70px; }
+.plst-track > .plst-card { min-width: 0; }
+.plst-actions .lst-btn { white-space: nowrap; font-size: .72rem; letter-spacing: .12em; }
+@media (max-width: 900px) {
+  .plst-card { grid-template-columns: minmax(0, 1fr); }
+  .plst-info, .plst-facts div { min-width: 0; }
+  .plst-facts dd { text-align: right; }
+}

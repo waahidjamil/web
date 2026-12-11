@@ -66,9 +66,11 @@
     </div>
   </section>
 
-  <section class="plst" id="georgetown">
+  <section class="plst">
     <div class="container">
-      <div class="plst-card">
+      <div class="plst-slider" data-plst>
+        <div class="plst-track">
+      <article class="plst-card" id="georgetown" data-name="Georgetown Estate">
         <div class="plst-film" data-yt="QBhfo0cu6Lc">
           <img src="https://ewtzxlmqwb1bdpdp.public.blob.vercel-storage.com/media/7-web-or-mls-dsc04749-qbegJOZ0HhOGkXgwPCoxWmVM8Sw8EP.jpg" alt="Georgetown Estate, 2915 O Street NW" loading="lazy">
           <button type="button" class="plst-play" aria-label="Play the Georgetown film"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><b>Watch the Film</b></button>
@@ -86,10 +88,37 @@
           </dl>
           <div class="plst-actions">
             <a href="contact" class="lst-btn gold">Ask About This Home</a>
-            <a href="listings" class="lst-btn plst-btn-line">See Current Listings</a>
+            <a href="listings" class="lst-btn plst-btn-line">Current Listings</a>
           </div>
         </div>
+      </article>
+      <article class="plst-card" id="great-falls" data-name="Great Falls Residence">
+        <div class="plst-film plst-photo">
+          <img src="images/855%20Front.webp" alt="855 Nicholas Run Drive, Great Falls" loading="lazy">
+        </div>
+        <div class="plst-info">
+          <span class="lsts-live plst-status" data-status="sold"><i></i>Sold</span>
+          <h2>Great Falls Residence</h2>
+          <div class="plst-addr">855 Nicholas Run Drive &middot; Great&nbsp;Falls,&nbsp;Virginia&nbsp;22066</div>
+          <div class="plst-rule"></div>
+          <p>A three-level colonial estate on nearly two acres near Great Falls Park, with a conservatory, library, theater and a five-car garage. Listed and sold by the Jamil Brothers.</p>
+          <dl class="plst-facts">
+            <div><dt>Sold</dt><dd>$2,687,500 &middot; Dec 2023</dd></div>
+            <div><dt>Home</dt><dd>7 Beds &middot; 7 Full / 2 Half Baths</dd></div>
+            <div><dt>Size</dt><dd>12,846 Sq Ft &middot; 1.79 Acres</dd></div>
+            <div><dt>Our Role</dt><dd>Listing Agents</dd></div>
+          </dl>
+          <div class="plst-actions">
+            <a href="valuation" class="lst-btn gold">What's My Home Worth?</a>
+            <a href="listings" class="lst-btn plst-btn-line">Current Listings</a>
+          </div>
+        </div>
+      </article>
+        </div>
+        <button type="button" class="plst-arrow prev" aria-label="Previous listing"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="plst-arrow next" aria-label="Next listing"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
+      <div class="plst-nav"><span class="plst-count"><b>1</b> / 2</span><span class="plst-name">Georgetown Estate</span></div>
     </div>
   </section>
 
@@ -154,6 +183,21 @@
       box.innerHTML = ''; box.appendChild(f);
     });
   });
+  </script>
+  <script>
+  // Previous listings slider: arrows / swipe; #great-falls style links open the right panel.
+  (function () {
+    var root = document.querySelector('[data-plst]'); if (!root) return;
+    var track = root.querySelector('.plst-track'), cards = track.children, n = cards.length, cur = 0;
+    var num = document.querySelector('.plst-count b'), name = document.querySelector('.plst-name');
+    document.querySelector('.plst-count').lastChild.textContent = ' / ' + n;
+    function go(k, smooth) { k = (k + n) % n; track.scrollTo({ left: cards[k].offsetLeft - track.offsetLeft, behavior: smooth === false ? 'auto' : 'smooth' }); }
+    function sync() { var k = Math.round(track.scrollLeft / track.clientWidth); if (k !== cur && cards[k]) { cur = k; num.textContent = k + 1; name.textContent = cards[k].dataset.name; } }
+    track.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
+    root.querySelector('.prev').addEventListener('click', function () { go(cur - 1); });
+    root.querySelector('.next').addEventListener('click', function () { go(cur + 1); });
+    var h = location.hash.slice(1); for (var i = 0; i < n; i++) if (cards[i].id === h) { var k = i; setTimeout(function () { go(k, false); sync(); document.querySelector('.plst').scrollIntoView(); }, 60); }
+  })();
   </script>
 </body>
 </html>
