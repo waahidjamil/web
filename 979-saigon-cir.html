@@ -132,7 +132,7 @@
                 <button type="button" class="lst-fs-hit" aria-label="Watch full screen"></button>
               </div>
               <div class="lst-slide" data-title="The Second Look" data-sub="Vertical tour · Sound on">
-                <video class="lst-slide-video" src="/media/saigon/saigon-quick-tour-2.mp4" poster="/media/saigon/saigon-quick-tour-2-poster.jpg" playsinline preload="metadata"></video>
+                <video class="lst-slide-video" src="/media/saigon/saigon-quick-tour-2.mp4" poster="/media/saigon/saigon-quick-tour-2-poster.jpg" data-autoplay muted loop playsinline preload="metadata"></video>
                 <button type="button" class="lst-tap" aria-label="Play or pause"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
               </div>
               <a class="lst-slide lst-slide-soon" href="https://www.instagram.com/waahidjamil_/" target="_blank" rel="noopener" data-title="Next Film" data-sub="Coming soon">
@@ -464,6 +464,7 @@
         var next = slides[i], nf = next.querySelector('iframe');
         if (nf && nf.dataset.src) nf.src = nf.dataset.src;
         next.classList.add('is-active');
+        var nv = next.querySelector('video[data-autoplay]'); if (nv) { nv.muted = true; var pr = nv.play(); if (pr && pr.catch) pr.catch(function () {}); }
         dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
         if (cap) { cap.querySelector('b').textContent = next.dataset.title; cap.querySelector('i').textContent = next.dataset.sub; }
       }
@@ -493,9 +494,11 @@
   document.querySelectorAll('.lst-tap').forEach(function (b) {
     var v = b.parentNode.querySelector('video');
     function sync() { b.classList.toggle('is-playing', !v.paused); }
-    b.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
+    // Starts on its own (muted, browsers require it). Tap pauses; tap again plays with sound.
+    b.addEventListener('click', function () { if (v.paused) { v.muted = false; v.play(); } else v.pause(); });
     v.addEventListener('play', sync); v.addEventListener('pause', sync);
     v.addEventListener('ended', function () { v.currentTime = 0; sync(); });
+    sync();
   });
   </script>
 </body>
