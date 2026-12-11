@@ -303,7 +303,6 @@ a.lsts-card:hover { transform: translateY(-3px); }
 .lst-req { color: var(--color-gold-dark); font-weight: 700; }
 .lst-agent { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 14px; background: #fff; border: 1px solid var(--color-light-gray); border-radius: 8px; }
 .lst-agent[hidden] { display: none; }
-.lst-agent label > span:first-child { text-align: center; }
 @media (max-width: 900px) { .lst-agent { grid-template-columns: 1fr; } }
 
 /* ===== Listings: cinematic featured card ===== */
