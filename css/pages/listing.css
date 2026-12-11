@@ -683,3 +683,24 @@ a.lst-slide-soon { display: block; text-decoration: none; cursor: pointer; }
 .jr-share.sheet.on { transform: none; }
 @media (max-width: 640px) { .lst-gal-bar .lst-gal-btns { gap: 8px; } .lst-gal-share span { display: none; } .lst-gal-share { padding-left: 14px; padding-right: 14px; } }
 .jr-share-list span { white-space: nowrap; }
+
+/* 3D tour (Zillow) */
+.lst-tour { background: var(--color-navy); padding: 100px 0; text-align: center; color: #fff; }
+.lst-tour h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); font-weight: 500; line-height: 1.15; color: #fff; }
+.lst-tour h2 em { color: var(--color-gold); font-style: italic; }
+.lst-tour .lst-sub { margin: 14px auto 0; color: rgba(255,255,255,.65); }
+.lst-tour-frame { position: relative; margin: 44px auto 0; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; border: 1px solid rgba(201,169,110,.35); box-shadow: 0 40px 100px rgba(0,0,0,.45); }
+.lst-tour-frame img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(.6); transition: filter .4s, transform .8s; }
+.lst-tour-frame:hover img { filter: brightness(.5); transform: scale(1.02); }
+.lst-tour-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.lst-tour-start { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: none; border: 0; cursor: pointer; color: #fff; font: inherit; }
+.lst-tour-ico { width: 84px; height: 84px; border-radius: 50%; border: 1px solid var(--color-gold); background: rgba(6,15,31,.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; transition: transform .3s, background .3s; }
+.lst-tour-ico svg { width: 34px; height: 34px; fill: none; stroke: var(--color-gold); stroke-width: 1.5; stroke-linejoin: round; }
+.lst-tour-start:hover .lst-tour-ico { transform: scale(1.06); background: rgba(201,169,110,.2); }
+.lst-tour-start b { font-size: .8rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+.lst-tour-bar { margin-top: 18px; }
+.lst-tour-bar a { font-size: .75rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--color-gold); text-decoration: none; border-bottom: 1px solid rgba(201,169,110,.5); padding-bottom: 2px; }
+@media (max-width: 768px) {
+  .lst-tour { padding: 72px 0; }
+  .lst-tour-frame { aspect-ratio: 4 / 5; margin-top: 32px; }
+}
