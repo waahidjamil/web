@@ -488,3 +488,22 @@ a.lst-slide-soon { display: block; text-decoration: none; cursor: pointer; }
 .lst-tap span { width: 64px; height: 64px; border-radius: 50%; border: 1px solid rgba(201,169,110,.8); background: rgba(6,15,31,.5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; transition: opacity .25s ease; }
 .lst-tap svg { width: 22px; height: 22px; fill: var(--color-gold); margin-left: 3px; }
 .lst-tap.is-playing span { opacity: 0; }
+
+/* Property package: what you'll receive + photo to balance the form */
+.lst-receive { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; max-width: 460px; }
+.lst-receive li { position: relative; padding-left: 30px; color: #fff; font-size: .95rem; letter-spacing: .02em; }
+.lst-receive li::before { content: ""; position: absolute; left: 0; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; border: 1px solid var(--color-gold); background: rgba(201,169,110,.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23C9A96E' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.lst-request-photo { position: relative; margin: 36px 0 0; border-radius: 12px; overflow: hidden; border: 1px solid rgba(201,169,110,.35); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.lst-request-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lst-request-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 50px 24px 20px; background: linear-gradient(180deg, rgba(11,31,68,0), rgba(11,31,68,.85)); display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.lst-request-photo figcaption span { color: #fff; font-weight: 600; font-size: 1.05rem; }
+.lst-request-photo figcaption i { font-style: normal; color: var(--color-gold-light); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; }
+@media (min-width: 901px) {
+  .lst-request-grid { align-items: stretch; }
+  .lst-request-copy { display: flex; flex-direction: column; }
+  .lst-request-photo { flex: 1 1 auto; min-height: 220px; }
+}
+@media (max-width: 900px) {
+  .lst-receive { display: inline-grid; grid-template-columns: auto auto; gap: 14px 28px; text-align: left; margin-top: 24px; }
+  .lst-request-photo { display: none; }
+}
