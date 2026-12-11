@@ -128,7 +128,7 @@
           <div class="lst-film tall lst-iphone" data-carousel>
             <div class="lst-screen">
               <div class="lst-slide is-active" data-title="The Quick Tour" data-sub="Short walkthrough · Made for mobile">
-                <video class="lst-slide-video" src="/media/saigon/saigon-quick-tour.mp4" poster="/media/saigon/saigon-quick-tour-poster.jpg" data-autoplay muted loop playsinline preload="metadata"></video>
+                <video class="lst-slide-video" src="/media/saigon/saigon-quick-tour.mp4" poster="/media/saigon/saigon-quick-tour-poster.jpg" loop playsinline preload="metadata"></video>
                 <button type="button" class="lst-tap" aria-label="Play or pause"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
               </div>
               <div class="lst-slide" data-title="The Second Look" data-sub="Vertical tour · Sound on">
@@ -513,7 +513,7 @@
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         var on = v.parentNode.classList.contains('is-active');
-        if (e.isIntersecting && on && v.paused && !v.dataset.userPaused) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        if (e.isIntersecting && on && v.hasAttribute('data-autoplay') && v.paused && !v.dataset.userPaused) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
         if (!e.isIntersecting && !v.paused) v.pause();
       });
     }, { threshold: 0.5 }).observe(v);
