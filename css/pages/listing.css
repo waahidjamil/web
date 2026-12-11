@@ -507,3 +507,14 @@ a.lst-slide-soon { display: block; text-decoration: none; cursor: pointer; }
   .lst-receive { display: inline-grid; grid-template-columns: auto auto; gap: 14px 28px; text-align: left; margin-top: 24px; }
   .lst-request-photo { display: none; }
 }
+
+/* Lightbox thumbnail strip: phones only */
+.lst-lb-thumbs { display: none; }
+@media (max-width: 768px) {
+  .lst-lb-thumbs { display: flex; gap: 8px; position: absolute; left: 0; right: 0; bottom: calc(24px + env(safe-area-inset-bottom)); padding: 4px 16px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .lst-lb-thumbs::-webkit-scrollbar { display: none; }
+  .lst-lb-thumbs button { flex: 0 0 64px; height: 64px; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: none; opacity: .45; scroll-snap-align: center; transition: opacity .2s, border-color .2s; cursor: pointer; }
+  .lst-lb-thumbs button.on { opacity: 1; border-color: var(--color-gold); }
+  .lst-lb-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; box-shadow: none; max-width: none; max-height: none; }
+  .lst-lb-count { bottom: calc(108px + env(safe-area-inset-bottom)); }
+}

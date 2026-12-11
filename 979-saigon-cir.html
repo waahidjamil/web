@@ -255,6 +255,7 @@
     <img alt="">
     <button class="lst-lb-btn lst-lb-next" aria-label="Next photo">&#8250;</button>
     <div class="lst-lb-count"></div>
+    <div class="lst-lb-thumbs" aria-label="All photos"></div>
   </div>
 
   <footer class="footer">
@@ -304,7 +305,17 @@
     var tiles = Array.prototype.slice.call(document.querySelectorAll('.lst-track > button'));
     var lb = document.getElementById('lightbox'), img = lb.querySelector('img'), count = lb.querySelector('.lst-lb-count');
     var i = 0;
-    function show(n) { i = (n + tiles.length) % tiles.length; var s = tiles[i].querySelector('img'); img.src = s.src; img.alt = s.alt; count.textContent = (i + 1) + ' / ' + tiles.length; }
+    // Thumbnail strip (phones): swipe through, tap to jump.
+    var strip = lb.querySelector('.lst-lb-thumbs'), thumbs = tiles.map(function (t, n) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Photo ' + (n + 1));
+      var im = document.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.src = t.querySelector('img').src;
+      b.appendChild(im); b.addEventListener('click', function (e) { e.stopPropagation(); show(n); }); strip.appendChild(b); return b;
+    });
+    function show(n) {
+      i = (n + tiles.length) % tiles.length; var s = tiles[i].querySelector('img'); img.src = s.src; img.alt = s.alt; count.textContent = (i + 1) + ' / ' + tiles.length;
+      thumbs.forEach(function (b, k) { b.classList.toggle('on', k === i); });
+      var t = thumbs[i]; strip.scrollTo({ left: t.offsetLeft - strip.clientWidth / 2 + t.offsetWidth / 2, behavior: 'smooth' });
+    }
     function open(n) { show(n); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
     function close() { lb.classList.remove('open'); document.body.style.overflow = ''; tiles[i].focus(); }
     tiles.forEach(function (t, n) { t.addEventListener('click', function () { open(n); }); });
@@ -317,7 +328,7 @@
       if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1);
     });
     var x0 = null;
-    lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchstart', function (e) { x0 = e.target.closest('.lst-lb-thumbs') ? null : e.touches[0].clientX; }, { passive: true });
     lb.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
   })();
   </script>
