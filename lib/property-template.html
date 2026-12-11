@@ -255,6 +255,7 @@
           form.hidden = true;
           var t = document.querySelector('.lst-thanks'); t.hidden = false;
           document.querySelector('.lst-request-copy').hidden = true;
+          document.getElementById('request').scrollIntoView({ behavior: 'smooth', block: 'start' });
         })
         .catch(function () {
           msg.textContent = 'Something went wrong. Please call us at (703) 782-4830.';

@@ -830,3 +830,9 @@ button.lst-btn { font-family: inherit; cursor: pointer; }
 @media (max-width: 520px) { .plst-two { grid-template-columns: 1fr; } .plst-modal-card { padding: 30px 22px 22px; } }
 .plst-modal-form input, .plst-modal-form textarea { box-sizing: border-box; width: 100%; min-width: 0; }
 .plst-modal-form .lst-consent { max-width: none; }
+
+/* Make sure hidden form states really hide (display:grid/flex rules were overriding [hidden]) */
+.lst-form[hidden], .lst-thanks[hidden], .lst-request-copy[hidden], .lst-agent[hidden], .plst-modal-form[hidden], .plst-modal-done[hidden] { display: none !important; }
+.lst-thanks { grid-column: 1 / -1; text-align: center; max-width: 640px; margin: 0 auto; padding: 40px 0; }
+.lst-thanks h2 { color: #fff; }
+.lst-thanks h2 em { color: var(--color-gold); font-style: italic; }
