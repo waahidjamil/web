@@ -482,3 +482,9 @@ a.lst-slide-soon { display: block; text-decoration: none; cursor: pointer; }
   .lst-gallery .lst-label, .lst-gallery h2 { text-align: center; }
   .lst-gallery > .container > .lst-sub { text-align: center; margin-left: auto; margin-right: auto; }
 }
+
+/* Phone videos: tap to play / pause only */
+.lst-tap { position: absolute; inset: 0; z-index: 2; background: transparent; border: 0; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; }
+.lst-tap span { width: 64px; height: 64px; border-radius: 50%; border: 1px solid rgba(201,169,110,.8); background: rgba(6,15,31,.5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; transition: opacity .25s ease; }
+.lst-tap svg { width: 22px; height: 22px; fill: var(--color-gold); margin-left: 3px; }
+.lst-tap.is-playing span { opacity: 0; }

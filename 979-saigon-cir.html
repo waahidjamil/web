@@ -132,7 +132,8 @@
                 <button type="button" class="lst-fs-hit" aria-label="Watch full screen"></button>
               </div>
               <div class="lst-slide" data-title="The Second Look" data-sub="Vertical tour · Sound on">
-                <video class="lst-slide-video" src="/media/saigon/saigon-quick-tour-2.mp4" poster="/media/saigon/saigon-quick-tour-2-poster.jpg" controls playsinline preload="none"></video>
+                <video class="lst-slide-video" src="/media/saigon/saigon-quick-tour-2.mp4" poster="/media/saigon/saigon-quick-tour-2-poster.jpg" playsinline preload="metadata"></video>
+                <button type="button" class="lst-tap" aria-label="Play or pause"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
               </div>
               <a class="lst-slide lst-slide-soon" href="https://www.instagram.com/waahidjamil_/" target="_blank" rel="noopener" data-title="Next Film" data-sub="Coming soon">
                 <div class="lst-soon">
@@ -486,6 +487,16 @@
     root.querySelector('.next').addEventListener('click', function () { go(cur + 1); });
     document.querySelector('.lst-gal-all').addEventListener('click', function () { items[cur].click(); });
   })();
+  </script>
+  <script>
+  // Phone videos: tap anywhere to play / pause, nothing else.
+  document.querySelectorAll('.lst-tap').forEach(function (b) {
+    var v = b.parentNode.querySelector('video');
+    function sync() { b.classList.toggle('is-playing', !v.paused); }
+    b.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
+    v.addEventListener('play', sync); v.addEventListener('pause', sync);
+    v.addEventListener('ended', function () { v.currentTime = 0; sync(); });
+  });
   </script>
 </body>
 </html>
