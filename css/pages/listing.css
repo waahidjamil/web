@@ -895,3 +895,11 @@ html { scroll-behavior: smooth; }
 .lst-sched-toggle .plus::after { transform: translate(-50%, -50%) rotate(90deg); }
 .lst-sched-toggle[aria-expanded="true"] .plus { transform: rotate(45deg); background: rgba(201,169,110,.12); }
 .lst-sched-toggle:hover .txt { color: var(--color-gold-dark, var(--color-gold)); }
+
+/* Sticky bar: gold button with a light sweep, like the JR logo */
+@media (max-width: 768px) {
+  .lst-stickybar .go { position: relative; overflow: hidden; background: linear-gradient(135deg, #c9a96e 0%, #dcc394 50%, #c9a96e 100%); box-shadow: 0 6px 18px rgba(201,169,110,.25); }
+  .lst-stickybar .go::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; background: linear-gradient(100deg, transparent 0%, rgba(255,255,255,.55) 50%, transparent 100%); transform: skewX(-20deg); animation: lstSweep 3.2s ease-in-out infinite; pointer-events: none; }
+}
+@keyframes lstSweep { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .lst-stickybar .go::after { animation: none; display: none; } }
