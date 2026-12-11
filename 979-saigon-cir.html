@@ -277,15 +277,15 @@
           <figcaption><span>979 Saigon Circle</span><i>McLean, Virginia</i></figcaption>
         </figure>
       </div>
-      <form class="lst-form" id="lead-form" novalidate>
+      <form class="lst-form" id="lead-form" novalidate autocomplete="off">
         <input type="hidden" name="property" value="979 Saigon Circle, McLean, VA 22102">
         <div class="lst-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
         <div class="lst-row">
-          <label><span>First name <span class="lst-req" aria-hidden="true">*</span></span><input name="firstName" autocomplete="given-name" required></label>
-          <label><span>Last name <span class="lst-req" aria-hidden="true">*</span></span><input name="lastName" autocomplete="family-name" required></label>
+          <label><span>First name <span class="lst-req" aria-hidden="true">*</span></span><input name="firstName" autocomplete="off" required></label>
+          <label><span>Last name <span class="lst-req" aria-hidden="true">*</span></span><input name="lastName" autocomplete="off" required></label>
         </div>
-        <label><span>Email <span class="lst-req" aria-hidden="true">*</span></span><input name="email" type="email" autocomplete="email" required></label>
-        <label><span>Phone <span class="lst-req" aria-hidden="true">*</span></span><input name="phone" type="tel" autocomplete="tel" required></label>
+        <label><span>Email <span class="lst-req" aria-hidden="true">*</span></span><input name="email" type="email" autocomplete="off" required></label>
+        <label><span>Phone <span class="lst-req" aria-hidden="true">*</span></span><input name="phone" type="tel" autocomplete="off" required></label>
         <fieldset class="lst-choice">
           <legend>Are you working with an agent? <span class="lst-req" aria-hidden="true">*</span></legend>
           <label><input type="radio" name="hasAgent" value="no" checked> No</label>
@@ -295,7 +295,7 @@
           <label><span>Your agent's name <span class="lst-req" aria-hidden="true">*</span></span><input name="agentName" autocomplete="off" placeholder="First and last name"></label>
           <label><span>Their brokerage</span><input name="agentBrokerage" autocomplete="off" placeholder="e.g. Compass"></label>
         </div>
-        <label>Anything else?<textarea name="message" rows="3" placeholder="Timeline, questions, preferred showing times…"></textarea></label>
+        <label>Anything else?<textarea name="message" rows="3" placeholder="Timeline, questions, preferred showing times…" autocomplete="off"></textarea></label>
         <button type="submit" class="lst-btn gold lst-submit">Send Me the Details</button>
         <p class="lst-form-msg" role="status" aria-live="polite"></p>
         <p class="lst-consent">By submitting, you agree to be contacted by Jamil Realty about this property and expressly consent to receive texts and calls at the number you provided, including marketing, from Samson Properties about real estate related matters, but not as a condition of purchase. Message frequency varies. Text Help for help and Stop to cancel.</p>

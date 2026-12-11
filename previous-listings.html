@@ -181,12 +181,12 @@
       <div class="lst-label">Inquire</div>
       <h3 id="inq-title">Ask about this home</h3>
       <p class="plst-modal-prop"></p>
-      <form id="inq-form" class="plst-modal-form" novalidate>
+      <form id="inq-form" class="plst-modal-form" novalidate autocomplete="off">
         <div class="lst-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
-        <div class="plst-two"><label>First name *<input name="firstName" autocomplete="given-name" required></label><label>Last name *<input name="lastName" autocomplete="family-name" required></label></div>
-        <label>Email *<input name="email" type="email" autocomplete="email" required></label>
-        <label>Phone *<input name="phone" type="tel" autocomplete="tel" required></label>
-        <label>Message<textarea name="message" rows="3" placeholder="Questions, timing, what you're looking for…"></textarea></label>
+        <div class="plst-two"><label>First name *<input name="firstName" autocomplete="off" required></label><label>Last name *<input name="lastName" autocomplete="off" required></label></div>
+        <label>Email *<input name="email" type="email" autocomplete="off" required></label>
+        <label>Phone *<input name="phone" type="tel" autocomplete="off" required></label>
+        <label>Message<textarea name="message" rows="3" placeholder="Questions, timing, what you're looking for…" autocomplete="off"></textarea></label>
         <button type="submit" class="lst-btn gold plst-modal-send">Send</button>
         <p class="plst-modal-msg" role="status" aria-live="polite"></p>
         <p class="lst-consent">By submitting, you agree to be contacted by Jamil Realty about this property and expressly consent to receive texts and calls at the number you provided, including marketing, from Samson Properties about real estate related matters, but not as a condition of purchase. Message frequency varies. Text Help for help and Stop to cancel.</p>
