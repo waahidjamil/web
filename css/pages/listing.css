@@ -774,3 +774,6 @@ a.lst-slide-soon { display: block; text-decoration: none; cursor: pointer; }
 .plst-more { display: block; width: 100%; max-width: none; text-align: center; margin: 34px auto 0; }
 .plst-more a { display: inline-flex; align-items: center; gap: 4px; }
 .plst-more a { font-size: .75rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--color-gold-dark, var(--color-gold)); text-decoration: none; border-bottom: 1px solid rgba(201,169,110,.5); padding-bottom: 2px; }
+/* keep small arrow icons on the same line as their text */
+.lst-ext { display: inline-block !important; flex: none; }
+.lst-tour-bar a, .plst-more a { display: inline-flex; align-items: center; gap: 2px; }
