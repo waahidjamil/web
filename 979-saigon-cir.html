@@ -131,14 +131,17 @@
                 <iframe src="https://listings.upwardstudio.com/videos/01a25719-9a11-7b70-9a24-a2285cd339b4" title="979 Saigon Circle — short tour" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen webkitallowfullscreen loading="lazy"></iframe>
                 <button type="button" class="lst-fs-hit" aria-label="Watch full screen"></button>
               </div>
-              <!-- PLACEHOLDER: replace this slide with the next video when it arrives -->
-              <div class="lst-slide lst-slide-soon" data-title="Next Film" data-sub="Coming soon">
+              <div class="lst-slide" data-title="The Second Look" data-sub="Vertical tour · Sound on">
+                <video class="lst-slide-video" src="/media/saigon/saigon-quick-tour-2.mp4" poster="/media/saigon/saigon-quick-tour-2-poster.jpg" controls playsinline preload="none"></video>
+              </div>
+              <a class="lst-slide lst-slide-soon" href="https://www.instagram.com/waahidjamil_/" target="_blank" rel="noopener" data-title="Next Film" data-sub="Coming soon · Follow on Instagram">
                 <div class="lst-soon">
                   <span class="lst-soon-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
                   <b>New film</b>
                   <i>Coming soon</i>
+                  <em class="lst-soon-ig">Tap to follow @waahidjamil_</em>
                 </div>
-              </div>
+              </a>
             </div>
             <span class="lst-notch" aria-hidden="true"></span>
             <span class="lst-homebar" aria-hidden="true"></span>
@@ -147,7 +150,7 @@
             <span class="lst-side-btn lst-side-r" aria-hidden="true"></span>
             <button type="button" class="lst-phone-arrow prev" aria-label="Previous video"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
             <button type="button" class="lst-phone-arrow next" aria-label="Next video"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-            <div class="lst-dots" aria-hidden="true"><i class="on"></i><i></i></div>
+            <div class="lst-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
           </div>
           <div class="lst-film-cap lst-film-cap-tall"><span class="lst-cap-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>The Quick Tour</b><i>Short walkthrough · Made for mobile</i></span></div>
         </div>
@@ -447,6 +450,7 @@
       function go(n) {
         var cur = slides[i], f = cur.querySelector('iframe');
         if (f) { f.dataset.src = f.src; f.src = 'about:blank'; }
+        var v = cur.querySelector('video'); if (v) v.pause();
         cur.classList.remove('is-active');
         i = (n + slides.length) % slides.length;
         var next = slides[i], nf = next.querySelector('iframe');
