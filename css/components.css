@@ -536,3 +536,15 @@
   color: var(--color-gold);
   margin-bottom: var(--space-md);
 }
+
+/* Phones: "JAMIL REALTY" sits in the exact center of the bar; the JR square stays on the left */
+@media (max-width: 768px) {
+  .nav-logo text:nth-of-type(2) { display: none; }
+  .navbar-brand::after {
+    content: "JAMIL REALTY";
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    margin-left: 1.5px; /* offsets the trailing letter-space so the word is optically centered */
+    font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 3px;
+    color: #0B1D3A; white-space: nowrap; pointer-events: none;
+  }
+}
