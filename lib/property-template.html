@@ -299,7 +299,7 @@
     }, { passive: true });
     root.querySelector('.prev').addEventListener('click', function () { go(cur - 1); });
     root.querySelector('.next').addEventListener('click', function () { go(cur + 1); });
-    document.querySelector('.lst-gal-all').addEventListener('click', function () { items[cur].click(); });
+    document.querySelector('.lst-gal-all:not([data-share])').addEventListener('click', function () { items[cur].click(); });
   })();
   </script>
   <script>
@@ -340,5 +340,6 @@
     fit();
   })();
   </script>
+  <script src="/js/share.js" defer></script>
 </body>
 </html>

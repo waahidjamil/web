@@ -20,6 +20,7 @@ ${l.video ? `    <video class="lst-hero-bgvideo" src="${esc(l.video)}"${l.cover 
       <div class="lst-actions">
         <a href="#request" class="lst-btn gold">${sold ? 'Get in Touch' : 'Request Price &amp; Details'}</a>
         ${l.films.length ? `<a href="#film" class="lst-btn">${PLAY}Watch the Film</a>` : ''}
+        <button type="button" class="lst-btn lst-share-btn" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button>
       </div>
     </div>
   </section>`;
@@ -93,7 +94,7 @@ ${tiles}
       </div>
       <div class="lst-gal-bar">
         <span class="lst-gal-count"><b>1</b> / ${n}</span>
-        <button type="button" class="lst-gal-all">View all photos</button>
+        <div class="lst-gal-btns"><button type="button" class="lst-gal-all lst-gal-share" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button><button type="button" class="lst-gal-all">View all photos</button></div>
       </div>
     </div>
   </section>`;

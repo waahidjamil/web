@@ -67,6 +67,7 @@
       <div class="lst-actions">
         <a href="#request" class="lst-btn gold">Request Price &amp; Details</a>
         <a href="#film" class="lst-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Watch the Film</a>
+        <button type="button" class="lst-btn lst-share-btn" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button>
       </div>
     </div>
   </section>
@@ -143,6 +144,17 @@
     </div>
   </section>
 
+  <section class="lst-facts" aria-label="Key facts">
+    <div class="container">
+      <div class="lst-fact"><b>7</b><span>Bedrooms</span></div>
+      <div class="lst-fact"><b>7<small>/</small>3</b><span>Full / Half Baths</span></div>
+      <div class="lst-fact"><b>10,559</b><span>Square Feet</span></div>
+      <div class="lst-fact"><b>0.75</b><span>Acres</span></div>
+      <div class="lst-fact"><b>4</b><span>Car Garage</span></div>
+      <div class="lst-fact"><b>2026</b><span>Year Built</span></div>
+    </div>
+  </section>
+
   <section class="lst-gallery" id="gallery">
     <div class="container">
       <div class="lst-label">Gallery</div>
@@ -175,19 +187,8 @@
       </div>
       <div class="lst-gal-bar">
         <span class="lst-gal-count"><b>1</b> / 19</span>
-        <button type="button" class="lst-gal-all">View all photos</button>
+        <div class="lst-gal-btns"><button type="button" class="lst-gal-all lst-gal-share" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button><button type="button" class="lst-gal-all">View all photos</button></div>
       </div>
-    </div>
-  </section>
-
-  <section class="lst-facts" aria-label="Key facts">
-    <div class="container">
-      <div class="lst-fact"><b>7</b><span>Bedrooms</span></div>
-      <div class="lst-fact"><b>7<small>/</small>3</b><span>Full / Half Baths</span></div>
-      <div class="lst-fact"><b>10,559</b><span>Square Feet</span></div>
-      <div class="lst-fact"><b>0.75</b><span>Acres</span></div>
-      <div class="lst-fact"><b>4</b><span>Car Garage</span></div>
-      <div class="lst-fact"><b>2026</b><span>Year Built</span></div>
     </div>
   </section>
 
@@ -565,7 +566,7 @@
     }, { passive: true });
     root.querySelector('.prev').addEventListener('click', function () { go(cur - 1); });
     root.querySelector('.next').addEventListener('click', function () { go(cur + 1); });
-    document.querySelector('.lst-gal-all').addEventListener('click', function () { items[cur].click(); });
+    document.querySelector('.lst-gal-all:not([data-share])').addEventListener('click', function () { items[cur].click(); });
   })();
   </script>
   <script>
@@ -606,5 +607,6 @@
     fit();
   })();
   </script>
+  <script src="js/share.js" defer></script>
 </body>
 </html>
