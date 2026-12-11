@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <title>Site Media · Jamil Realty Admin</title>
+  <title>Jamil Realty Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -131,6 +131,32 @@
     .toast.bad{background:var(--err)}
     .hidden{display:none!important}
     @media(max-width:640px){.slot{grid-template-columns:84px 1fr}.thumb{width:84px;height:60px}.actions{grid-column:1/-1}}
+    /* listings */
+    .lst-row{display:grid;grid-template-columns:120px 1fr auto;gap:18px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}
+    .lst-row:last-child{border-bottom:0}
+    .lst-row h3{font-size:15px;font-weight:600;color:var(--navy)}
+    .lst-row .where{font-size:13px;color:var(--mid)}
+    .lst-row .ctrls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+    .status-sel{font:inherit;font-size:13px;font-weight:600;padding:7px 10px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--navy)}
+    .status-sel[data-s="coming-soon"]{background:#f3ead8;border-color:#e6d5b1}
+    .status-sel[data-s="active"]{background:#e3f1e5;border-color:#bfdcc4;color:#1f5d27}
+    .status-sel[data-s="under-contract"]{background:#fff1dc;border-color:#f1d3a3;color:#8a5a12}
+    .status-sel[data-s="sold"]{background:var(--navy);border-color:var(--navy);color:#fff}
+    .status-sel[data-s="off-market"]{background:#eee;color:#555}
+    .tag.hid{background:#fde8e8;color:var(--err)}
+    .ed .body{display:grid;gap:14px}
+    .ed label.f{display:grid;gap:6px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+    .ed label.f input,.ed label.f select,.ed label.f textarea{font:inherit;font-size:15px;font-weight:400;letter-spacing:0;text-transform:none;padding:10px 12px;border:1px solid var(--line);border-radius:6px;color:var(--ink)}
+    .ed .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .ed .hint{font-size:12px;color:var(--mid);font-weight:400;letter-spacing:0;text-transform:none}
+    .ed .media-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .ed .mini{position:relative;width:96px;height:72px;border-radius:6px;overflow:hidden;background:#eee}
+    .ed .mini img,.ed .mini video{width:100%;height:100%;object-fit:cover;display:block}
+    .ed .mini button{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(11,29,58,.8);color:#fff;font-size:13px;line-height:22px;padding:0}
+    .ed .mini .n{position:absolute;left:4px;bottom:3px;font-size:10px;color:#fff;background:rgba(11,29,58,.7);border-radius:8px;padding:0 6px}
+    .ed footer{padding:14px 22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+    .ed .note{background:#fbf8f2;border:1px solid #efe3c8;border-radius:8px;padding:10px 12px;font-size:13px;color:#6b5a35}
+    @media(max-width:640px){.lst-row{grid-template-columns:84px 1fr}.lst-row .ctrls{grid-column:1/-1;justify-content:flex-start}.ed .two{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -147,7 +173,7 @@
 
 <div id="app-view" class="hidden">
   <div class="top">
-    <h1>Jamil Realty <span>·</span> Site Media</h1>
+    <h1>Jamil Realty <span>·</span> Admin</h1>
     <div><a href="/" target="_blank">View site ↗</a><button id="logout">Sign out</button></div>
   </div>
   <main>
@@ -155,6 +181,12 @@
       <h2>Leads <button class="btn ghost small" id="leads-csv" style="float:right">Download CSV</button></h2>
       <p class="sub">People who asked for the price and details on a listing page. Newest first.</p>
       <div class="card" id="leads"><div class="empty">Loading…</div></div>
+    </section>
+
+    <section>
+      <h2>Listings <button class="btn gold small" id="lst-add" style="float:right">+ Add listing</button></h2>
+      <p class="sub">Change a status and it updates everywhere on the site in about a minute. New listings get their own page automatically.</p>
+      <div class="card" id="listings"><div class="empty">Loading…</div></div>
     </section>
 
     <section>
@@ -212,6 +244,46 @@
   </div>
 </div>
 
+<div class="modal ed" id="lst-editor">
+  <div class="card">
+    <header><h3 id="ed-title">Listing</h3><button class="btn ghost small" id="ed-close">Cancel</button></header>
+    <form class="body" id="ed-form" novalidate>
+      <div class="note hidden" id="ed-custom">This listing has its own custom-built page, so its photos and videos are set there. You can change its status, name and whether it shows on the site.</div>
+      <div class="two">
+        <label class="f">Address *<input name="address" required placeholder="979 Saigon Circle"></label>
+        <label class="f">City, state, ZIP<input name="city" placeholder="McLean, Virginia 22102"></label>
+      </div>
+      <div class="two">
+        <label class="f">Status<select name="status" id="ed-status"></select></label>
+        <label class="f">Show on the site<select name="visible"><option value="1">Yes, show it</option><option value="0">No, hide it</option></select></label>
+      </div>
+      <div class="ed-media">
+        <label class="f">Headline <span class="hint">One line under the address, e.g. "A modern estate on two acres"</span><input name="headline" maxlength="140"></label>
+        <label class="f" style="margin-top:14px">Description <span class="hint">Leave a blank line between paragraphs. Don't put the price here.</span><textarea name="description" rows="5"></textarea></label>
+        <div class="f-block" style="margin-top:14px"><div class="hint" style="font-size:12px;font-weight:600;color:var(--navy);letter-spacing:.06em;text-transform:uppercase">Cover photo <span class="hint">Top of the page and the listing card</span></div><div class="media-row" id="ed-cover" style="margin-top:6px"></div></div>
+        <div class="f-block" style="margin-top:14px"><div class="hint" style="font-size:12px;font-weight:600;color:var(--navy);letter-spacing:.06em;text-transform:uppercase">Cover video <span class="hint">Optional. Plays silently behind the title</span></div><div class="media-row" id="ed-video" style="margin-top:6px"></div></div>
+        <div class="f-block" style="margin-top:14px"><div class="hint" style="font-size:12px;font-weight:600;color:var(--navy);letter-spacing:.06em;text-transform:uppercase">Gallery photos <span class="hint">In the order they'll show</span></div><div class="media-row" id="ed-photos" style="margin-top:6px"></div></div>
+        <div class="f-block" style="margin-top:14px"><div class="hint" style="font-size:12px;font-weight:600;color:var(--navy);letter-spacing:.06em;text-transform:uppercase">Films <span class="hint">Vertical videos shown in the phone frame, tap to play</span></div><div class="media-row" id="ed-films" style="margin-top:6px"></div></div>
+      </div>
+    </form>
+    <footer><button class="btn danger small" id="ed-delete" type="button">Delete listing</button><div class="actions"><a class="btn ghost small hidden" id="ed-view" target="_blank">View page ↗</a><button class="btn" id="ed-save" type="button">Save</button></div></footer>
+  </div>
+</div>
+
+<div class="modal" id="lpicker">
+  <div class="card">
+    <header>
+      <h3 id="lp-title">Choose</h3>
+      <div class="actions">
+        <label class="btn gold small">Upload new<input type="file" id="lp-upload" multiple hidden></label>
+        <button class="btn small hidden" id="lp-done">Add selected</button>
+        <button class="btn ghost small" id="lp-close">Cancel</button>
+      </div>
+    </header>
+    <div class="body"><div class="chips" id="lp-chips"></div><div class="grid lib-grid" id="lp-grid"></div></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script type="module">
@@ -261,7 +333,7 @@
   $('logout').addEventListener('click', async () => { await api('/api/admin/login', { method: 'DELETE' }); showLogin(); });
 
   // ---------- render ----------
-  function render() { renderSlots(); renderLibrary(); }
+  function render() { renderSlots(); renderLibrary(); renderListings(); }
 
   function renderSlots() {
     let html = '', group = null;
@@ -395,7 +467,7 @@
     if (!confirm(`Delete ${what}? This can't be undone.${warn}`)) return;
     try {
       const r = await api('/api/admin/media', { method: 'DELETE', body: { urls } });
-      Object.assign(state, { media: r.media, assignments: r.assignments, folders: r.folders, folderList: r.folderList });
+      Object.assign(state, { media: r.media, assignments: r.assignments, folders: r.folders, folderList: r.folderList, listings: r.listings || state.listings });
       urls.forEach((u) => selected.delete(u)); render(); toast('Deleted');
     } catch (err) { toast(err.message, true); }
   }
@@ -529,6 +601,127 @@
     }
   }
 
+
+  // ---------- listings ----------
+  const statusOpts = (cur) => (state.statuses || []).map((s) => `<option value="${s.id}" ${s.id === cur ? 'selected' : ''}>${esc(s.label)}</option>`).join('');
+  const listingUrl = (l) => l.page || `/homes/${l.id}`;
+  function renderListings() {
+    const list = state.listings || [];
+    if (!list.length) { $('listings').innerHTML = '<div class="empty">No listings yet. Click <b>+ Add listing</b>.</div>'; return; }
+    $('listings').innerHTML = list.map((l) => `<div class="lst-row" data-id="${esc(l.id)}">
+        ${l.cover ? thumbHtml(l.cover, 'image') : (l.video ? thumbHtml(l.video, 'video') : '<div class="thumb"></div>')}
+        <div><h3>${esc(l.address)}${l.visible ? '' : '<span class="tag hid">Hidden</span>'}${l.page ? '<span class="tag orig">Custom page</span>' : ''}</h3>
+          <div class="where">${esc(l.city || '')}</div>
+          <div class="pagelinks"><a href="${esc(listingUrl(l))}" target="_blank">${esc(listingUrl(l))} ↗</a></div></div>
+        <div class="ctrls"><select class="status-sel" data-s="${esc(l.status)}" data-status="${esc(l.id)}" aria-label="Status">${statusOpts(l.status)}</select>
+          <button class="btn ghost small" data-edit="${esc(l.id)}">Edit</button></div>
+      </div>`).join('');
+  }
+  $('listings').addEventListener('change', async (e) => {
+    const sel = e.target.closest('[data-status]'); if (!sel) return;
+    sel.dataset.s = sel.value;
+    try {
+      const r = await api('/api/admin/listings', { method: 'POST', body: { id: sel.dataset.status, status: sel.value } });
+      state.listings = r.listings; renderListings();
+      toast(`Status set to ${sel.options[sel.selectedIndex].text}. Live on the site in about a minute.`);
+    } catch (err) { toast(err.message, true); renderListings(); }
+  });
+  $('listings').addEventListener('click', (e) => { const b = e.target.closest('[data-edit]'); if (b) openEditor(b.dataset.edit); });
+  $('lst-add').addEventListener('click', () => openEditor(null));
+
+  let draft = null;
+  const F = () => $('ed-form').elements;
+  function openEditor(id) {
+    const l = id ? state.listings.find((x) => x.id === id) : null;
+    draft = l ? JSON.parse(JSON.stringify(l)) : { address: '', city: '', status: 'coming-soon', headline: '', description: '', cover: '', video: '', photos: [], films: [], visible: true, page: '' };
+    $('ed-title').textContent = l ? 'Edit ' + l.address : 'New listing';
+    $('ed-status').innerHTML = statusOpts(draft.status);
+    const f = F();
+    f.address.value = draft.address; f.city.value = draft.city || ''; f.status.value = draft.status;
+    f.visible.value = draft.visible ? '1' : '0'; f.headline.value = draft.headline || ''; f.description.value = draft.description || '';
+    $('ed-custom').classList.toggle('hidden', !draft.page);
+    document.querySelector('#lst-editor .ed-media').classList.toggle('hidden', !!draft.page);
+    $('ed-delete').classList.toggle('hidden', !l || !!draft.page);
+    $('ed-view').classList.toggle('hidden', !l); if (l) $('ed-view').href = listingUrl(l);
+    renderDraftMedia();
+    $('lst-editor').classList.add('open'); f.address.focus();
+  }
+  const closeEditor = () => { $('lst-editor').classList.remove('open'); draft = null; };
+  $('ed-close').addEventListener('click', closeEditor);
+  $('lst-editor').addEventListener('click', (e) => { if (e.target === $('lst-editor')) closeEditor(); });
+
+  const isVid = (u) => /\.(mp4|mov|m4v|webm)(#|$)/i.test(u);
+  const mini = (u, i, field, numbered) => `<div class="mini">${isVid(u) ? `<video src="${esc(u)}#t=0.5" muted preload="metadata" playsinline></video>` : `<img src="${esc(u)}" alt="" loading="lazy">`}${numbered ? `<span class="n">${i + 1}</span>` : ''}<button type="button" data-rm="${field}" data-i="${i}" aria-label="Remove">×</button></div>`;
+  function renderDraftMedia() {
+    $('ed-cover').innerHTML = (draft.cover ? mini(draft.cover, 0, 'cover') : '') + `<button type="button" class="btn ghost small" data-pick-for="cover">${draft.cover ? 'Change' : 'Choose photo'}</button>`;
+    $('ed-video').innerHTML = (draft.video ? mini(draft.video, 0, 'video') : '') + `<button type="button" class="btn ghost small" data-pick-for="video">${draft.video ? 'Change' : 'Choose video'}</button>`;
+    $('ed-photos').innerHTML = draft.photos.map((u, i) => mini(u, i, 'photos', true)).join('') + `<button type="button" class="btn ghost small" data-pick-for="photos">+ Add photos</button>`;
+    $('ed-films').innerHTML = draft.films.map((u, i) => mini(u, i, 'films', true)).join('') + `<button type="button" class="btn ghost small" data-pick-for="films">+ Add films</button>`;
+  }
+  $('ed-form').addEventListener('click', (e) => {
+    const rm = e.target.closest('[data-rm]');
+    if (rm) { const k = rm.dataset.rm; if (Array.isArray(draft[k])) draft[k].splice(+rm.dataset.i, 1); else draft[k] = ''; renderDraftMedia(); return; }
+    const pk = e.target.closest('[data-pick-for]');
+    if (pk) {
+      const k = pk.dataset.pickFor;
+      openLPicker({ type: k === 'cover' || k === 'photos' ? 'image' : 'video', multi: k === 'photos' || k === 'films',
+        title: { cover: 'Choose the cover photo', video: 'Choose the cover video', photos: 'Add gallery photos', films: 'Add films' }[k],
+        done: (urls) => { if (Array.isArray(draft[k])) draft[k] = [...draft[k], ...urls.filter((u) => !draft[k].includes(u))]; else draft[k] = urls[0] || ''; renderDraftMedia(); } });
+    }
+  });
+  $('ed-save').addEventListener('click', async () => {
+    const f = F();
+    if (!f.address.value.trim()) { toast('Add the address first', true); f.address.focus(); return; }
+    const listing = { ...draft, address: f.address.value, city: f.city.value, status: f.status.value, visible: f.visible.value === '1', headline: f.headline.value, description: f.description.value };
+    if (!draft.id) delete listing.id;
+    $('ed-save').disabled = true;
+    try {
+      const r = await api('/api/admin/listings', { method: 'POST', body: { listing } });
+      state.listings = r.listings; renderListings(); closeEditor();
+      toast('Saved. Live on the site in about a minute.');
+    } catch (err) { toast(err.message, true); }
+    $('ed-save').disabled = false;
+  });
+  $('ed-delete').addEventListener('click', async () => {
+    if (!draft?.id || !confirm(`Delete the listing "${draft.address}"? Its page will stop working. Photos stay in the library.`)) return;
+    try { const r = await api('/api/admin/listings', { method: 'DELETE', body: { id: draft.id } }); state.listings = r.listings; renderListings(); closeEditor(); toast('Listing deleted'); }
+    catch (err) { toast(err.message, true); }
+  });
+
+  // picker for listings (single or multiple)
+  let lp = null, lpFolder = ALL; const lpSel = new Set();
+  function openLPicker(opts) {
+    lp = opts; lpSel.clear();
+    $('lp-title').textContent = opts.title; $('lp-upload').accept = opts.type + '/*'; $('lp-upload').multiple = opts.multi;
+    $('lp-done').classList.toggle('hidden', !opts.multi);
+    renderLPicker(); $('lpicker').classList.add('open');
+  }
+  function renderLPicker() {
+    const usable = state.media.filter((m) => m.type === lp.type);
+    $('lp-chips').innerHTML = chipsHtml(lpFolder, usable, false);
+    const items = usable.filter((m) => inFolder(m, lpFolder));
+    $('lp-grid').innerHTML = items.length
+      ? items.map((m) => `<div class="tile pick ${lpSel.has(m.url) ? 'sel' : ''}" data-lp="${esc(m.url)}"><span class="check">✓</span>${thumbHtml(m.url, m.type)}<div class="meta"><b>${esc(m.name)}</b>${fmtSize(m.size)}</div></div>`).join('')
+      : `<div class="empty" style="grid-column:1/-1">No ${lp.type === 'image' ? 'photos' : 'videos'} here yet. Use <b>Upload new</b>.</div>`;
+    $('lp-done').textContent = lpSel.size ? `Add ${lpSel.size} selected` : 'Add selected';
+  }
+  const closeLP = () => { $('lpicker').classList.remove('open'); lp = null; };
+  $('lp-close').addEventListener('click', closeLP);
+  $('lpicker').addEventListener('click', (e) => { if (e.target === $('lpicker')) closeLP(); });
+  $('lp-chips').addEventListener('click', (e) => { const c = e.target.closest('[data-folder]'); if (c) { lpFolder = c.dataset.folder; renderLPicker(); } });
+  $('lp-grid').addEventListener('click', (e) => {
+    const t = e.target.closest('[data-lp]'); if (!t) return;
+    if (!lp.multi) { const done = lp.done; closeLP(); done([t.dataset.lp]); return; }
+    lpSel.has(t.dataset.lp) ? lpSel.delete(t.dataset.lp) : lpSel.add(t.dataset.lp); renderLPicker();
+  });
+  $('lp-done').addEventListener('click', () => { const done = lp.done, urls = state.media.filter((m) => lpSel.has(m.url)).map((m) => m.url).reverse(); closeLP(); done(urls); });
+  $('lp-upload').addEventListener('change', async (e) => {
+    const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
+    const done = lp.done; closeLP(); toast('Uploading… you can watch progress under Upload');
+    const urls = [];
+    for (const f of files) { const item = await uploadOne(f); if (item) urls.push(item.url); }
+    if (urls.length) done(urls);
+  });
 
   // ---------- leads ----------
   let leads = [];

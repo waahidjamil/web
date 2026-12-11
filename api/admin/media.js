@@ -20,10 +20,17 @@ export default async function handler(req, res) {
     const c = await readConfig();
     for (const [slot, value] of Object.entries(c.slots)) if (urls.includes(value.url)) delete c.slots[slot];
     for (const u of urls) delete c.folders[u];
+    // Take deleted files out of any listing that used them.
+    for (const l of c.listings || []) {
+      l.photos = (l.photos || []).filter((u) => !urls.includes(u));
+      l.films = (l.films || []).filter((u) => !urls.includes(u));
+      if (urls.includes(l.cover)) l.cover = '';
+      if (urls.includes(l.video)) l.video = '';
+    }
     await writeConfig(c);
     await Promise.all(urls.map((u) => deleteMedia(u).catch(() => {})));
     const media = (await listMedia()).filter((m) => !urls.includes(m.url)); // listing can lag a moment
-    return res.status(200).json({ media, assignments: c.slots, folders: c.folders, folderList: c.folderList });
+    return res.status(200).json({ media, assignments: c.slots, folders: c.folders, folderList: c.folderList, listings: c.listings });
   }
 
   res.status(405).end();

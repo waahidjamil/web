@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages/listing.css">
 </head>
-<body>
+<body data-listing-page="979-saigon-cir">
 
   <!-- NAVIGATION -->
   <nav class="navbar" role="navigation" aria-label="Main navigation">
@@ -41,9 +41,6 @@
             <a href="sell">Sell My Home</a>
             <a href="buy-home">Buy a Home</a>
             <a href="contact">Home Valuation</a>
-            <a href="cash-offers">Cash Offers</a>
-            <a href="flexible-commissions">Flexible Commissions</a>
-            <a href="luxury">Luxury & Concierge</a>
             <a href="investment-properties">Investment Properties</a>
           </div>
         </div>
@@ -65,7 +62,7 @@
   <section class="lst-hero" style="background-image:url('https://ewtzxlmqwb1bdpdp.public.blob.vercel-storage.com/media/1-web-or-mls-asc_21_1-qVZwymoYSyymCqzmVoYqBUaRrBOcRF.jpg')">
     <button type="button" class="lst-sound lst-hero-sound" hidden aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path class="wave" d="M16.5 12A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg><span>Tap for sound</span></button>
     <div class="container">
-      <div class="lst-tag">Coming Soon</div>
+      <div class="lst-tag" data-listing-status="979-saigon-cir">Coming Soon</div>
       <h1>979 Saigon Circle</h1>
       <div class="lst-address">McLean, Virginia 22102</div>
       <div class="lst-price lst-price-request">Price Upon Request</div>
@@ -300,6 +297,7 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/listings.js" defer></script>
   <script>
   (function () {
     var tiles = Array.prototype.slice.call(document.querySelectorAll('.lst-track > button'));

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TITLE}} | Jamil Realty</title>
+  <meta name="description" content="{{DESC}}">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESC}}">
+  <meta property="og:image" content="{{OG_IMAGE}}">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS loaded in order: tokens → reset → global → components → page-specific -->
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/reset.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages/listing.css">
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="/" class="navbar-brand" aria-label="Jamil Realty Home"><svg class="nav-logo" width="240" height="50" viewBox="0 0 240 50" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="logoClip"><rect width="46" height="46" x="2" y="2" rx="6"/></clipPath><linearGradient id="logoShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="white" stop-opacity="0"/><stop offset="0.5" stop-color="white" stop-opacity="0.25"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient></defs><rect width="46" height="46" x="2" y="2" rx="6" fill="#C9A96E"/><rect width="30" height="60" x="-30" y="-5" fill="url(#logoShine)" clip-path="url(#logoClip)"><animate attributeName="x" from="-30" to="50" dur="3s" repeatCount="indefinite" begin="0s"/></rect><text x="25" y="32" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="22" fill="#0B1D3A">JR</text><text x="64" y="32" font-family="Outfit,sans-serif" font-weight="700" font-size="20" fill="#0B1D3A" letter-spacing="3">JAMIL REALTY</text></svg></a>
+      <button class="navbar-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="navbar-links">
+        <a href="/">Home</a>
+        <div class="nav-dropdown">
+          <a href="/services" class="nav-dropdown-toggle">Services</a>
+          <div class="nav-dropdown-menu">
+            <a href="/sell">Sell My Home</a>
+            <a href="/buy-home">Buy a Home</a>
+            <a href="/contact">Home Valuation</a>
+            <a href="/investment-properties">Investment Properties</a>
+          </div>
+        </div>
+        <a href="/contact">Portfolio</a>
+        <a href="/about">About</a>
+        <div class="nav-dropdown">
+          <a href="/investors" class="nav-dropdown-toggle">Investors</a>
+          <div class="nav-dropdown-menu">
+            <a href="/contact">Investor Overview</a>
+            <a href="/financing">Financing</a>
+          </div>
+        </div>
+        <a href="/contact" class="btn btn-primary btn-sm">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ===== LISTING PAGE (built from /admin → Listings) ===== -->
+{{HERO}}
+{{INTRO}}
+{{FILMS}}
+{{GALLERY}}
+  <section class="lst-request" id="request" style="{{REQUEST_BG}}">
+    <div class="container lst-request-grid">
+      <div class="lst-request-copy">
+        <div class="lst-label">Property Package</div>
+        <h2>Price and full details, <em>sent&nbsp;to&nbsp;you.</em></h2>
+        <p>Pricing for {{ADDRESS}} is available upon request. Tell us where to send it and we'll share the price, floor plans and complete property details.</p>
+        <p class="lst-request-call">Prefer to talk? Call <a class="gold-flash" href="tel:7037824830">(703) 782-4830</a></p>
+        <ul class="lst-receive">
+          <li>Pricing</li>
+          <li>Floor plans</li>
+          <li>Full details</li>
+          <li>Private showings</li>
+        </ul>
+        {{REQUEST_PHOTO}}
+      </div>
+      <form class="lst-form" id="lead-form" novalidate>
+        <input type="hidden" name="property" value="{{PROPERTY}}">
+        <div class="lst-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+        <div class="lst-row">
+          <label><span>First name <span class="lst-req" aria-hidden="true">*</span></span><input name="firstName" autocomplete="given-name" required></label>
+          <label><span>Last name <span class="lst-req" aria-hidden="true">*</span></span><input name="lastName" autocomplete="family-name" required></label>
+        </div>
+        <label><span>Email <span class="lst-req" aria-hidden="true">*</span></span><input name="email" type="email" autocomplete="email" required></label>
+        <label><span>Phone <span class="lst-req" aria-hidden="true">*</span></span><input name="phone" type="tel" autocomplete="tel" required></label>
+        <fieldset class="lst-choice">
+          <legend>Are you working with an agent? <span class="lst-req" aria-hidden="true">*</span></legend>
+          <label><input type="radio" name="hasAgent" value="no" checked> No</label>
+          <label><input type="radio" name="hasAgent" value="yes"> Yes</label>
+        </fieldset>
+        <div class="lst-agent" hidden>
+          <label><span>Your agent's name <span class="lst-req" aria-hidden="true">*</span></span><input name="agentName" autocomplete="off" placeholder="First and last name"></label>
+          <label><span>Their brokerage</span><input name="agentBrokerage" autocomplete="off" placeholder="e.g. Compass"></label>
+        </div>
+        <label>Anything else?<textarea name="message" rows="3" placeholder="Timeline, questions, preferred showing times…"></textarea></label>
+        <button type="submit" class="lst-btn gold lst-submit">Send Me the Details</button>
+        <p class="lst-form-msg" role="status" aria-live="polite"></p>
+        <p class="lst-consent">By submitting, you agree to be contacted by Jamil Realty about this property and expressly consent to receive texts and calls at the number you provided, including marketing, from Samson Properties about real estate related matters, but not as a condition of purchase. Message frequency varies. Text Help for help and Stop to cancel.</p>
+      </form>
+      <div class="lst-thanks" hidden>
+        <div class="lst-label">Thank you</div>
+        <h2>It's on <em>the way.</em></h2>
+        <p>We've received your request and will send the price and full property details shortly. For anything urgent, call <a href="tel:7037824830">(703) 782-4830</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="lst-lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lst-lb-btn lst-lb-close" aria-label="Close">&times;</button>
+    <button class="lst-lb-btn lst-lb-prev" aria-label="Previous photo">&#8249;</button>
+    <img alt="">
+    <button class="lst-lb-btn lst-lb-next" aria-label="Next photo">&#8250;</button>
+    <div class="lst-lb-count"></div>
+    <div class="lst-lb-thumbs" aria-label="All photos"></div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">JAMIL REALTY</div>
+          <p class="footer-description">High-performance real estate across Virginia, Maryland, Washington DC, and West Virginia.</p>
+        </div>
+        <div>
+          <div class="footer-heading">Navigate</div>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/services">Services</a></li>
+            <li><a href="/investors">Investors</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Services</div>
+          <ul class="footer-links">
+            <li><a href="/sell">Sell My Home</a></li>
+            <li><a href="/buy-home">Buy a Home</a></li>
+            <li><a href="/cash-offers">Cash Offers</a></li>
+            <li><a href="/investment-properties">Investment</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Contact</div>
+          <ul class="footer-links">
+            <li><a href="/contact">Get in Touch</a></li>
+            <li><a href="mailto:info@jamilrealty.com">Email Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-disclaimer">Jamil Realty operates under Samson Properties. All real estate information is deemed reliable but not guaranteed. This website does not constitute legal, financial, or tax advice. Equal Housing Opportunity.</p>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Jamil Realty. All rights reserved.</span>
+        <span>VA &bull; MD &bull; DC &bull; WV</span>
+      </div>
+    </div>
+  </footer>
+
+    <script src="/js/main.js"></script>
+  <script src="/js/listings.js" defer></script>
+  <script>
+  (function () {
+    var tiles = Array.prototype.slice.call(document.querySelectorAll('.lst-track > button'));
+    var lb = document.getElementById('lightbox'), img = lb.querySelector('img'), count = lb.querySelector('.lst-lb-count');
+    var i = 0;
+    // Thumbnail strip (phones): swipe through, tap to jump.
+    var strip = lb.querySelector('.lst-lb-thumbs'), thumbs = tiles.map(function (t, n) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Photo ' + (n + 1));
+      var im = document.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.src = t.querySelector('img').src;
+      b.appendChild(im); b.addEventListener('click', function (e) { e.stopPropagation(); show(n); }); strip.appendChild(b); return b;
+    });
+    var scrubbing = false;
+    function show(n) {
+      i = (n + tiles.length) % tiles.length; var s = tiles[i].querySelector('img'); img.src = s.src; img.alt = s.alt; count.textContent = (i + 1) + ' / ' + tiles.length;
+      thumbs.forEach(function (b, k) { b.classList.toggle('on', k === i); });
+      if (!scrubbing) { var t = thumbs[i]; strip.scrollTo({ left: t.offsetLeft - strip.clientWidth / 2 + t.offsetWidth / 2, behavior: 'smooth' }); }
+    }
+    // Dragging the strip scrubs the big photo: whichever thumbnail sits in the middle is shown.
+    var idle;
+    strip.addEventListener('touchstart', function () { scrubbing = true; clearTimeout(idle); }, { passive: true });
+    strip.addEventListener('touchend', function () { clearTimeout(idle); idle = setTimeout(function () { scrubbing = false; }, 700); }, { passive: true });
+    strip.addEventListener('scroll', function () {
+      if (!scrubbing) return;
+      var mid = strip.scrollLeft + strip.clientWidth / 2, best = i, d = 1e9;
+      thumbs.forEach(function (b, k) { var c = Math.abs(b.offsetLeft + b.offsetWidth / 2 - mid); if (c < d) { d = c; best = k; } });
+      if (best !== i) show(best);
+      clearTimeout(idle); idle = setTimeout(function () { scrubbing = false; }, 700);
+    }, { passive: true });
+    function open(n) { show(n); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function close() { lb.classList.remove('open'); document.body.style.overflow = ''; tiles[i].focus(); }
+    tiles.forEach(function (t, n) { t.addEventListener('click', function () { open(n); }); });
+    lb.querySelector('.lst-lb-close').addEventListener('click', close);
+    lb.querySelector('.lst-lb-prev').addEventListener('click', function () { show(i - 1); });
+    lb.querySelector('.lst-lb-next').addEventListener('click', function () { show(i + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1);
+    });
+    var x0 = null;
+    lb.addEventListener('touchstart', function (e) { x0 = e.target.closest('.lst-lb-thumbs') ? null : e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  })();
+  </script>
+  <script>
+  (function () {
+    var form = document.getElementById('lead-form');
+    if (!form) return;
+    var msg = form.querySelector('.lst-form-msg'), btn = form.querySelector('.lst-submit');
+    var agentBox = form.querySelector('.lst-agent'), agentInput = form.querySelector('[name=agentName]');
+    form.querySelectorAll('[name=hasAgent]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        var yes = form.querySelector('[name=hasAgent]:checked').value === 'yes';
+        agentBox.hidden = !yes; agentInput.required = yes;
+        if (yes) agentInput.focus();
+      });
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      msg.textContent = '';
+      var d = Object.fromEntries(new FormData(form).entries());
+      if (!d.firstName || !d.lastName || !/^\S+@\S+\.\S+$/.test(d.email || '') || (d.phone || '').replace(/\D/g, '').length < 10) {
+        msg.textContent = 'Please fill in your name, a valid email and a phone number.';
+        return;
+      }
+      if (d.hasAgent === 'yes' && !(d.agentName || '').trim()) {
+        msg.textContent = "Please add your agent's name.";
+        agentInput.focus();
+        return;
+      }
+      d.page = location.href;
+      btn.disabled = true; btn.textContent = 'Sending…';
+      fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+        .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+        .then(function () {
+          form.hidden = true;
+          var t = document.querySelector('.lst-thanks'); t.hidden = false;
+          document.querySelector('.lst-request-copy').hidden = true;
+        })
+        .catch(function () {
+          msg.textContent = 'Something went wrong. Please call us at (703) 782-4830.';
+          btn.disabled = false; btn.textContent = 'Send Me the Details';
+        });
+    });
+  })();
+  </script>
+  <script>
+  // Phone carousel: arrows switch between vertical videos. Leaving a video unloads it so its sound stops.
+  (function () {
+    document.querySelectorAll('[data-carousel]').forEach(function (phone) {
+      var slides = phone.querySelectorAll('.lst-slide'), i = 0;
+      var wrap = phone.parentNode, dots = phone.querySelectorAll('.lst-dots i'), cap = wrap.querySelector('.lst-film-cap-tall');
+      function go(n) {
+        var cur = slides[i], f = cur.querySelector('iframe');
+        if (f) { f.dataset.src = f.src; f.src = 'about:blank'; }
+        var v = cur.querySelector('video'); if (v) v.pause();
+        cur.classList.remove('is-active');
+        i = (n + slides.length) % slides.length;
+        var next = slides[i], nf = next.querySelector('iframe');
+        if (nf && nf.dataset.src) nf.src = nf.dataset.src;
+        next.classList.add('is-active');
+        var nv = next.querySelector('video[data-autoplay]'); if (nv) { nv.muted = true; var pr = nv.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+        if (cap) { cap.querySelector('b').textContent = next.dataset.title; cap.querySelector('i').textContent = next.dataset.sub; }
+      }
+      phone.querySelector('.prev').addEventListener('click', function () { go(i - 1); });
+      phone.querySelector('.next').addEventListener('click', function () { go(i + 1); });
+    });
+  })();
+  </script>
+  <script>
+  // Gallery slider: swipe or arrows; counter follows the photo in view.
+  (function () {
+    var root = document.querySelector('[data-gallery]'); if (!root) return;
+    var track = root.querySelector('.lst-track'), items = track.children, n = items.length;
+    var num = document.querySelector('.lst-gal-count b'), cur = 0;
+    function go(k) { k = (k + n) % n; track.scrollTo({ left: items[k].offsetLeft - track.offsetLeft, behavior: 'smooth' }); }
+    track.addEventListener('scroll', function () {
+      var k = Math.round(track.scrollLeft / items[0].offsetWidth);
+      if (k !== cur) { cur = Math.max(0, Math.min(n - 1, k)); num.textContent = cur + 1; }
+    }, { passive: true });
+    root.querySelector('.prev').addEventListener('click', function () { go(cur - 1); });
+    root.querySelector('.next').addEventListener('click', function () { go(cur + 1); });
+    document.querySelector('.lst-gal-all').addEventListener('click', function () { items[cur].click(); });
+  })();
+  </script>
+  <script>
+  // Phone videos: tap anywhere to play / pause, nothing else.
+  document.querySelectorAll('.lst-tap').forEach(function (b) {
+    var v = b.parentNode.querySelector('video');
+    function sync() { b.classList.toggle('is-playing', !v.paused); }
+    // Starts on its own (muted, browsers require it). Tap pauses; tap again plays with sound.
+    b.addEventListener('click', function () { if (v.paused) { v.muted = false; v.dataset.userPaused = ''; v.play(); } else { v.dataset.userPaused = '1'; v.pause(); } });
+    v.addEventListener('play', sync); v.addEventListener('pause', sync);
+    v.addEventListener('ended', function () { v.currentTime = 0; sync(); });
+    sync();
+    // Start muted when the phone scrolls into view (only the slide that's showing); stop when it leaves.
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var on = v.parentNode.classList.contains('is-active');
+        if (e.isIntersecting && on && v.hasAttribute('data-autoplay') && v.paused && !v.dataset.userPaused) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        if (!e.isIntersecting && !v.paused) v.pause();
+      });
+    }, { threshold: 0.5 }).observe(v);
+  });
+  </script>
+  <script>
+  // Property package photo: size it to line up with the form's bottom (measured with the agent fields closed),
+  // then keep that size so opening "Yes" doesn't stretch the photo.
+  (function () {
+    var ph = document.querySelector('.lst-request-photo'), form = document.getElementById('lead-form'), agent = document.querySelector('.lst-agent');
+    if (!ph || !form) return;
+    function fit() {
+      if (window.innerWidth <= 900) { ph.style.height = ''; return; }
+      if (agent && !agent.hidden) return;
+      ph.style.height = 'auto';
+      var h = form.getBoundingClientRect().bottom - ph.getBoundingClientRect().top;
+      ph.style.height = Math.max(220, Math.round(h)) + 'px';
+    }
+    window.addEventListener('load', fit); window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    fit();
+  })();
+  </script>
+</body>
+</html>

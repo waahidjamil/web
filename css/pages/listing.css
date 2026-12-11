@@ -543,3 +543,32 @@ a.lst-slide-soon { display: block; text-decoration: none; cursor: pointer; }
   .lst-request-copy p, .lst-request-copy .lst-receive { max-width: none; width: 100%; }
   .lst-request-copy p { text-wrap: pretty; }
 }
+
+/* ===== Listing pages built from /admin → Listings (/homes/<id>) ===== */
+.lst-hero { position: relative; }
+.lst-hero-bgvideo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
+.lst-hero-bgvideo ~ .container { position: relative; z-index: 1; }
+.lst-intro { padding: 96px 0; background: #fff; text-align: center; }
+.lst-intro h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); font-weight: 500; line-height: 1.15; color: var(--color-navy); max-width: 820px; margin: 0 auto; text-wrap: balance; }
+.lst-intro-text { max-width: 720px; margin: 22px auto 0; }
+.lst-intro-text p { color: var(--color-dark-gray); line-height: 1.8; margin-top: 14px; }
+.lst-film-grid-single { grid-template-columns: minmax(0, 340px); justify-content: center; }
+.lst-single .lst-phone-arrow, .lst-single .lst-dots { display: none; }
+@media (max-width: 768px) { .lst-intro { padding: 64px 0; } }
+
+/* /listings: cards for listings added in /admin → Listings */
+.lmx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; margin-top: 40px; }
+.lmx-grid[hidden] { display: none; }
+.lmx-card { display: block; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 18px 50px rgba(11, 29, 58, .12); text-decoration: none; color: inherit; transition: transform .3s ease, box-shadow .3s ease; }
+.lmx-card:hover { transform: translateY(-4px); box-shadow: 0 26px 60px rgba(11, 29, 58, .18); }
+.lmx-media { position: relative; aspect-ratio: 4 / 3; background: var(--color-navy); }
+.lmx-media img, .lmx-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lmx-media .lsts-live { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.lmx-body { padding: 22px 24px 26px; text-align: center; }
+.lmx-body h3 { font-size: 1.25rem; font-weight: 600; color: var(--color-navy); }
+.lmx-body p { margin-top: 4px; color: var(--color-mid-gray); font-size: .9rem; letter-spacing: .04em; }
+.lmx-link { display: inline-block; margin-top: 16px; font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--color-gold-dark, var(--color-gold)); }
+/* Sold / under contract: calmer badge, no pulse */
+.lsts-live[data-status="sold"] i, .lsts-live[data-status="under-contract"] i, .lsts-live[data-status="off-market"] i { animation: none; }
+.lst-films:has(.lst-film-grid-single) .lst-films-head { display: block; text-align: center; }
+.lst-films:has(.lst-film-grid-single) .lst-films-head .lst-sub { margin: 12px auto 0; }
