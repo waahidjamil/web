@@ -295,7 +295,16 @@
           <label><span>Your agent's name <span class="lst-req" aria-hidden="true">*</span></span><input name="agentName" autocomplete="off" placeholder="First and last name"></label>
           <label><span>Their brokerage</span><input name="agentBrokerage" autocomplete="off" placeholder="e.g. Compass"></label>
         </div>
-        <label>Anything else?<textarea name="message" rows="3" placeholder="Timeline, questions, preferred showing times…" autocomplete="off"></textarea></label>
+        <fieldset class="lst-sched">
+          <legend>Schedule a private showing <span class="lst-opt">optional</span></legend>
+          <div class="lst-days" data-days role="radiogroup" aria-label="Preferred day"></div>
+          <div class="lst-times" role="radiogroup" aria-label="Preferred time">
+            <label><input type="radio" name="showingTime" value="Morning (9–12)"><span><b>Morning</b><i>9 – 12</i></span></label>
+            <label><input type="radio" name="showingTime" value="Afternoon (12–4)"><span><b>Afternoon</b><i>12 – 4</i></span></label>
+            <label><input type="radio" name="showingTime" value="Evening (4–7)"><span><b>Evening</b><i>4 – 7</i></span></label>
+          </div>
+        </fieldset>
+        <label>Anything else?<textarea name="message" rows="2" placeholder="Questions, timeline, anything we should know…" autocomplete="off"></textarea></label>
         <button type="submit" class="lst-btn gold lst-submit">Send Me the Details</button>
         <p class="lst-form-msg" role="status" aria-live="polite"></p>
         <p class="lst-consent">By submitting, you agree to be contacted by Jamil Realty about this property and expressly consent to receive texts and calls at the number you provided, including marketing, from Samson Properties about real estate related matters, but not as a condition of purchase. Message frequency varies. Text Help for help and Stop to cancel.</p>
@@ -652,5 +661,40 @@
   });
   </script>
   <script src="js/parallax.js" defer></script>
+  <script>
+  // Showing scheduler: next 10 days as tappable chips (tap again to clear).
+  (function () {
+    var box = document.querySelector('[data-days]'); if (!box) return;
+    var D = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var html = '';
+    for (var i = 1; i <= 10; i++) {
+      var d = new Date(); d.setDate(d.getDate() + i);
+      var iso = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      var nice = D[d.getDay()] + ', ' + M[d.getMonth()] + ' ' + d.getDate();
+      html += '<label><input type="radio" name="showingDate" value="' + nice + '" data-iso="' + iso + '"><span><i>' + D[d.getDay()] + '</i><b>' + d.getDate() + '</b><i>' + M[d.getMonth()] + '</i></span></label>';
+    }
+    box.innerHTML = html;
+    document.querySelectorAll('.lst-sched input[type=radio]').forEach(function (r) {
+      r.addEventListener('mousedown', function () { r._was = r.checked; });
+      r.addEventListener('click', function () { if (r._was) { r.checked = false; r._was = false; } });
+    });
+  })();
+  </script>
+
+  <div class="lst-stickybar" aria-hidden="true">
+    <a href="#request" class="go" tabindex="-1">Request Price &amp; Details</a>
+    <a href="tel:7037824830" class="call" tabindex="-1" aria-label="Call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+  </div>
+  <script>
+  // Phones: show the bar once the hero is scrolled past; hide it while the form is on screen.
+  (function () {
+    var bar = document.querySelector('.lst-stickybar'), hero = document.querySelector('.lst-hero'), req = document.getElementById('request');
+    if (!bar || !hero || !req || !('IntersectionObserver' in window)) return;
+    var pastHero = false, atForm = false;
+    function sync() { var on = pastHero && !atForm; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true'); bar.querySelectorAll('a').forEach(function (a) { a.tabIndex = on ? 0 : -1; }); }
+    new IntersectionObserver(function (e) { pastHero = !e[0].isIntersecting; sync(); }, { threshold: 0.15 }).observe(hero);
+    new IntersectionObserver(function (e) { atForm = e[0].isIntersecting; sync(); }, { rootMargin: '0px 0px -30% 0px' }).observe(req);
+  })();
+  </script>
 </body>
 </html>

@@ -731,13 +731,13 @@
     try {
       ({ leads } = await api('/api/admin/leads'));
       if (!leads.length) { $('leads').innerHTML = '<div class="empty">No leads yet. They\'ll show up here as soon as someone fills out a listing form.</div>'; return; }
-      $('leads').innerHTML = '<div class="leads-wrap"><table class="leads-table"><thead><tr><th>Received</th><th>Name</th><th>Contact</th><th>Agent?</th><th>Property</th><th>Message</th><th></th></tr></thead><tbody>' +
+      $('leads').innerHTML = '<div class="leads-wrap"><table class="leads-table"><thead><tr><th>Received</th><th>Name</th><th>Contact</th><th>Agent?</th><th>Property</th><th>Showing</th><th>Message</th><th></th></tr></thead><tbody>' +
         leads.map((l) => l.unreadable
-          ? `<tr><td>${esc(new Date(l.receivedAt).toLocaleString())}</td><td colspan="5" style="color:var(--mid)">Saved with an older password, can't be read</td><td><button class="lead-del" data-del-lead="${esc(l.url)}" title="Delete lead" aria-label="Delete lead">Delete</button></td></tr>`
+          ? `<tr><td>${esc(new Date(l.receivedAt).toLocaleString())}</td><td colspan="6" style="color:var(--mid)">Saved with an older password, can't be read</td><td><button class="lead-del" data-del-lead="${esc(l.url)}" title="Delete lead" aria-label="Delete lead">Delete</button></td></tr>`
           : `<tr><td>${esc(new Date(l.receivedAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }))}</td>
              <td><b>${esc(l.firstName)} ${esc(l.lastName)}</b></td>
              <td><a href="mailto:${esc(l.email)}">${esc(l.email)}</a><br><a href="tel:${esc(l.phone)}">${esc(l.phone)}</a></td>
-             <td>${l.hasAgent === 'yes' ? `Yes${l.agentName ? `<br><b>${esc(l.agentName)}</b>` : ''}${l.agentBrokerage ? `<br><span style="color:var(--mid)">${esc(l.agentBrokerage)}</span>` : ''}` : 'No'}</td><td>${esc(l.property)}</td><td class="msg">${esc(l.message)}</td><td><button class="lead-del" data-del-lead="${esc(l.url)}" data-who="${esc(l.firstName + ' ' + l.lastName)}" title="Delete lead" aria-label="Delete lead">Delete</button></td></tr>`).join('') +
+             <td>${l.hasAgent === 'yes' ? `Yes${l.agentName ? `<br><b>${esc(l.agentName)}</b>` : ''}${l.agentBrokerage ? `<br><span style="color:var(--mid)">${esc(l.agentBrokerage)}</span>` : ''}` : 'No'}</td><td>${esc(l.property)}</td><td>${l.showingDate || l.showingTime ? `<b>${esc(l.showingDate || 'Any day')}</b><br><span style="color:var(--mid)">${esc(l.showingTime || 'Any time')}</span>` : '<span style="color:var(--mid)">—</span>'}</td><td class="msg">${esc(l.message)}</td><td><button class="lead-del" data-del-lead="${esc(l.url)}" data-who="${esc(l.firstName + ' ' + l.lastName)}" title="Delete lead" aria-label="Delete lead">Delete</button></td></tr>`).join('') +
         '</tbody></table></div>';
     } catch (e) { if (e.message !== 'Signed out') $('leads').innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
   }
@@ -749,7 +749,7 @@
     catch (err) { toast(err.message, true); b.disabled = false; }
   });
   $('leads-csv').addEventListener('click', () => {
-    const cols = ['receivedAt', 'firstName', 'lastName', 'email', 'phone', 'hasAgent', 'agentName', 'agentBrokerage', 'property', 'message'];
+    const cols = ['receivedAt', 'firstName', 'lastName', 'email', 'phone', 'hasAgent', 'agentName', 'agentBrokerage', 'property', 'showingDate', 'showingTime', 'message'];
     const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
     const csv = [cols.join(','), ...leads.filter((l) => !l.unreadable).map((l) => cols.map((c) => q(l[c])).join(','))].join('\n');
     const a = document.createElement('a');

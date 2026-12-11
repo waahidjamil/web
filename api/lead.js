@@ -24,6 +24,8 @@ export default async function handler(req, res) {
     agentName: b.hasAgent === 'yes' ? clean(b.agentName, 120) : '',
     agentBrokerage: b.hasAgent === 'yes' ? clean(b.agentBrokerage, 120) : '',
     message: String(b.message ?? '').trim().slice(0, 2000),
+    showingDate: clean(b.showingDate, 40),
+    showingTime: clean(b.showingTime, 40),
     property: clean(b.property, 120),
     page: clean(b.page, 300),
     receivedAt: new Date().toISOString(),
