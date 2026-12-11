@@ -113,12 +113,15 @@
           <label><span>Their brokerage</span><input name="agentBrokerage" autocomplete="off" placeholder="e.g. Compass"></label>
         </div>
         <fieldset class="lst-sched">
-          <legend>Schedule a private showing <span class="lst-opt">optional</span></legend>
+          <legend class="lst-vh">Private showing</legend>
+          <button type="button" class="lst-sched-toggle" aria-expanded="false"><span class="plus" aria-hidden="true"></span><span class="txt">Schedule a private showing</span></button>
+          <div class="lst-sched-body" hidden>
           <div class="lst-days" data-days role="radiogroup" aria-label="Preferred day"></div>
           <div class="lst-times" role="radiogroup" aria-label="Preferred time">
             <label><input type="radio" name="showingTime" value="Morning (9–12)"><span><b>Morning</b><i>9 – 12</i></span></label>
             <label><input type="radio" name="showingTime" value="Afternoon (12–4)"><span><b>Afternoon</b><i>12 – 4</i></span></label>
             <label><input type="radio" name="showingTime" value="Evening (4–7)"><span><b>Evening</b><i>4 – 7</i></span></label>
+          </div>
           </div>
         </fieldset>
         <label>Anything else?<textarea name="message" rows="2" placeholder="Questions, timeline, anything we should know…" autocomplete="off"></textarea></label>
@@ -380,6 +383,12 @@
       html += '<label><input type="radio" name="showingDate" value="' + nice + '" data-iso="' + iso + '"><span><i>' + D[d.getDay()] + '</i><b>' + d.getDate() + '</b><i>' + M[d.getMonth()] + '</i></span></label>';
     }
     box.innerHTML = html;
+    var tg = document.querySelector('.lst-sched-toggle'), body = document.querySelector('.lst-sched-body');
+    tg.addEventListener('click', function () {
+      var open = body.hidden; body.hidden = !open; tg.setAttribute('aria-expanded', open);
+      tg.querySelector('.txt').textContent = open ? 'No showing for now' : 'Schedule a private showing';
+      if (!open) document.querySelectorAll('.lst-sched input').forEach(function (r) { r.checked = false; });
+    });
     document.querySelectorAll('.lst-sched input[type=radio]').forEach(function (r) {
       r.addEventListener('mousedown', function () { r._was = r.checked; });
       r.addEventListener('click', function () { if (r._was) { r.checked = false; r._was = false; } });
@@ -396,8 +405,10 @@
   (function () {
     var bar = document.querySelector('.lst-stickybar'), hero = document.querySelector('.lst-hero'), req = document.getElementById('request');
     if (!bar || !hero || !req || !('IntersectionObserver' in window)) return;
-    var pastHero = false, atForm = false;
-    function sync() { var on = pastHero && !atForm; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true'); bar.querySelectorAll('a').forEach(function (a) { a.tabIndex = on ? 0 : -1; }); }
+    var pastHero = false, atForm = false, ready = false, timer = null;
+    // Wait 5 seconds after they start scrolling before offering the bar.
+    addEventListener('scroll', function () { if (!timer) timer = setTimeout(function () { ready = true; sync(); }, 5000); }, { passive: true });
+    function sync() { var on = ready && pastHero && !atForm; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true'); bar.querySelectorAll('a').forEach(function (a) { a.tabIndex = on ? 0 : -1; }); }
     new IntersectionObserver(function (e) { pastHero = !e[0].isIntersecting; sync(); }, { threshold: 0.15 }).observe(hero);
     new IntersectionObserver(function (e) { atForm = e[0].isIntersecting; sync(); }, { rootMargin: '0px 0px -30% 0px' }).observe(req);
   })();
