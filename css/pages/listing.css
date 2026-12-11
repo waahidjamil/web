@@ -143,6 +143,8 @@
 @media (max-width: 900px) {
   .lst-request { padding: 72px 0; }
   .lst-request-grid { grid-template-columns: 1fr; gap: 32px; }
+  .lst-request-copy { text-align: center; }
+  .lst-request h2 { text-wrap: balance; }
   .lst-form { padding: 24px; }
   .lst-row { grid-template-columns: 1fr; }
 }
