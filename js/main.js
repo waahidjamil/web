@@ -758,3 +758,29 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
 });
+
+/* Phone fields on every form: numbers only, auto-formatted as (703) 555-1234 */
+(function () {
+  function fmt(v) {
+    var d = v.replace(/\D/g, '');
+    if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1);
+    d = d.slice(0, 10);
+    if (d.length > 6) return '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+    if (d.length > 3) return '(' + d.slice(0, 3) + ') ' + d.slice(3);
+    if (d.length > 0) return '(' + d;
+    return '';
+  }
+  function prep(el) { el.setAttribute('inputmode', 'tel'); el.setAttribute('maxlength', '14'); }
+  document.querySelectorAll('input[type="tel"]').forEach(prep);
+  document.addEventListener('input', function (e) {
+    var el = e.target;
+    if (!el || el.tagName !== 'INPUT' || el.type !== 'tel') return;
+    var before = el.value, out = fmt(before);
+    if (out !== before) el.value = out;
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var el = e.target;
+    if (!el || el.tagName !== 'INPUT' || el.type !== 'tel' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key.length === 1 && !/[0-9]/.test(e.key)) e.preventDefault();
+  }, true);
+})();
