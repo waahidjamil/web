@@ -42,6 +42,7 @@
             <a href="investment-properties">Investment Properties</a>
           </div>
         </div>
+        <a href="listings">Listings</a>
         <a href="about">About</a>
         <div class="nav-dropdown">
           <a href="investors" class="nav-dropdown-toggle">Investors</a>
@@ -215,7 +216,7 @@
       <div class="property-marquee-track">
 
         <!-- Georgetown — Featured Marketing (film on the Luxury page) -->
-        <a href="luxury#luxShowcaseSection" class="property-card property-card-link">
+        <a href="previous-listings#georgetown" class="property-card property-card-link">
           <div class="property-image">
             <img data-slot="home-portfolio-georgetown" src="https://ewtzxlmqwb1bdpdp.public.blob.vercel-storage.com/media/7-web-or-mls-dsc04749-qbegJOZ0HhOGkXgwPCoxWmVM8Sw8EP.jpg" alt="Georgetown Estate" loading="lazy">
             <span class="property-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
@@ -283,7 +284,7 @@
         <!-- Duplicates for seamless loop -->
 
         <!-- Georgetown — Featured Marketing (film on the Luxury page) -->
-        <a href="luxury#luxShowcaseSection" class="property-card property-card-link">
+        <a href="previous-listings#georgetown" class="property-card property-card-link">
           <div class="property-image">
             <img data-slot="home-portfolio-georgetown" src="https://ewtzxlmqwb1bdpdp.public.blob.vercel-storage.com/media/7-web-or-mls-dsc04749-qbegJOZ0HhOGkXgwPCoxWmVM8Sw8EP.jpg" alt="Georgetown Estate" loading="lazy">
             <span class="property-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
@@ -473,6 +474,8 @@
   // Featured listing film: plays silently on a loop while on screen (like the old YouTube feature).
   (function () {
     var v = document.querySelector('.featured-video');
+    // Phones get a lighter 720p copy (looks the same on a phone screen, ~40% smaller).
+    if (v && window.matchMedia('(max-width: 768px)').matches) v.src = v.getAttribute('src').replace('saigon-featured.mp4', 'saigon-featured-720.mp4');
     if (!v) return;
     v.muted = true;
     if (!('IntersectionObserver' in window)) { v.preload = 'auto'; v.play().catch(function () {}); return; }
