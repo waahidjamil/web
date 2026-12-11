@@ -439,7 +439,6 @@ a.lsts-card:hover { transform: translateY(-3px); }
 .lst-slide iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .lst-slide-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
 a.lst-slide-soon { display: block; text-decoration: none; cursor: pointer; }
-.lst-soon-ig { font-style: normal; font-size: .72rem; color: rgba(255,255,255,.55); letter-spacing: .04em; margin-top: 18px; }
 .lst-slide-soon { background: radial-gradient(circle at 50% 40%, #1a2f55 0%, var(--color-navy-dark) 70%); }
 .lst-soon { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #fff; text-align: center; }
 .lst-soon-ico { width: 58px; height: 58px; border-radius: 50%; border: 1px solid var(--color-gold); display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
