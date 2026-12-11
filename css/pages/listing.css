@@ -478,3 +478,7 @@ a.lst-slide-soon { display: block; text-decoration: none; cursor: pointer; }
 /* dots sit just under the phone; both captions use the same top spacing so they line up */
 .lst-iphone .lst-dots { position: absolute; left: 0; right: 0; bottom: -24px; margin: 0; }
 .lst-film-grid .lst-film-cap, .lst-film-cap-tall { margin-top: 38px; }
+@media (max-width: 900px) {
+  .lst-gallery .lst-label, .lst-gallery h2 { text-align: center; }
+  .lst-gallery > .container > .lst-sub { text-align: center; margin-left: auto; margin-right: auto; }
+}
