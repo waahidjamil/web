@@ -201,7 +201,8 @@
 .lst-film.tall { max-width: none; }
 .lst-film-cap { margin-top: 14px; }
 @media (max-width: 900px) {
-  .lst-films .lst-films-head { display: block; }
+  .lst-films .lst-films-head { display: block; text-align: center; }
+  .lst-films .lst-films-head .lst-sub { margin-left: auto; margin-right: auto; text-wrap: balance; }
   .lst-film-grid { grid-template-columns: 1fr; }
   .lst-film.tall { max-width: 340px; }
 }
