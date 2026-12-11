@@ -532,3 +532,8 @@ a.lst-slide-soon { display: block; text-decoration: none; cursor: pointer; }
   .lst-request-grid { align-items: start; }
   .lst-request-photo { flex: none; }
 }
+
+@media (max-width: 768px) {
+  /* let the first and last thumbnails reach the middle, and snap each one to center */
+  .lst-lb-thumbs { padding-left: calc(50% - 34px); padding-right: calc(50% - 34px); scroll-snap-type: x mandatory; }
+}

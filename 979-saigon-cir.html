@@ -311,11 +311,23 @@
       var im = document.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.src = t.querySelector('img').src;
       b.appendChild(im); b.addEventListener('click', function (e) { e.stopPropagation(); show(n); }); strip.appendChild(b); return b;
     });
+    var scrubbing = false;
     function show(n) {
       i = (n + tiles.length) % tiles.length; var s = tiles[i].querySelector('img'); img.src = s.src; img.alt = s.alt; count.textContent = (i + 1) + ' / ' + tiles.length;
       thumbs.forEach(function (b, k) { b.classList.toggle('on', k === i); });
-      var t = thumbs[i]; strip.scrollTo({ left: t.offsetLeft - strip.clientWidth / 2 + t.offsetWidth / 2, behavior: 'smooth' });
+      if (!scrubbing) { var t = thumbs[i]; strip.scrollTo({ left: t.offsetLeft - strip.clientWidth / 2 + t.offsetWidth / 2, behavior: 'smooth' }); }
     }
+    // Dragging the strip scrubs the big photo: whichever thumbnail sits in the middle is shown.
+    var idle;
+    strip.addEventListener('touchstart', function () { scrubbing = true; clearTimeout(idle); }, { passive: true });
+    strip.addEventListener('touchend', function () { clearTimeout(idle); idle = setTimeout(function () { scrubbing = false; }, 700); }, { passive: true });
+    strip.addEventListener('scroll', function () {
+      if (!scrubbing) return;
+      var mid = strip.scrollLeft + strip.clientWidth / 2, best = i, d = 1e9;
+      thumbs.forEach(function (b, k) { var c = Math.abs(b.offsetLeft + b.offsetWidth / 2 - mid); if (c < d) { d = c; best = k; } });
+      if (best !== i) show(best);
+      clearTimeout(idle); idle = setTimeout(function () { scrubbing = false; }, 700);
+    }, { passive: true });
     function open(n) { show(n); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
     function close() { lb.classList.remove('open'); document.body.style.overflow = ''; tiles[i].focus(); }
     tiles.forEach(function (t, n) { t.addEventListener('click', function () { open(n); }); });
