@@ -708,7 +708,8 @@ a.lst-slide-soon { display: block; text-decoration: none; cursor: pointer; }
 /* Signature film (desktop): fill the space — blurred film still behind, wider layout, highlight row */
 @media (min-width: 769px) {
   .lst-signature { padding: 110px 0; isolation: isolate; }
-  .lst-signature::after { content: ''; position: absolute; inset: -40px; z-index: -1; background: url('/media/saigon/saigon-signature-poster.jpg') center / cover no-repeat; filter: blur(28px) saturate(1.1); opacity: .35; }
+  /* soft glow of the film only behind the phone, fading into navy */
+  .lst-signature .lst-phone::before { content: ''; position: absolute; inset: -14% -55%; z-index: -1; background: url('/media/saigon/saigon-signature-poster.jpg') center / cover no-repeat; filter: blur(48px) saturate(1.15); opacity: .55; -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent 100%); mask-image: radial-gradient(closest-side, #000 35%, transparent 100%); pointer-events: none; }
   .lst-signature::before { z-index: 0; }
   .lst-signature-grid { max-width: 1160px; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 80px; }
   .lst-signature h2 { text-wrap: balance; }
