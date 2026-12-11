@@ -704,3 +704,20 @@ a.lst-slide-soon { display: block; text-decoration: none; cursor: pointer; }
   .lst-tour { padding: 72px 0; }
   .lst-tour-frame { aspect-ratio: 4 / 5; margin-top: 32px; }
 }
+
+/* Signature film (desktop): fill the space — blurred film still behind, wider layout, highlight row */
+@media (min-width: 769px) {
+  .lst-signature { padding: 110px 0; isolation: isolate; }
+  .lst-signature::after { content: ''; position: absolute; inset: -40px; z-index: -1; background: url('/media/saigon/saigon-signature-poster.jpg') center / cover no-repeat; filter: blur(28px) saturate(1.1); opacity: .35; }
+  .lst-signature::before { z-index: 0; }
+  .lst-signature-grid { max-width: 1160px; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 80px; }
+  .lst-signature h2 { text-wrap: balance; }
+  .lst-signature .lst-phone { width: min(380px, 100%); }
+}
+.lst-sig-points { list-style: none; padding: 0; margin: 30px 0 34px; display: flex; flex-wrap: wrap; row-gap: 14px; }
+.lst-sig-points li { padding-right: 26px; margin-right: 0; }
+.lst-sig-points li + li { padding-left: 26px; }
+.lst-sig-points li { padding: 0 18px; border-left: 1px solid rgba(201,169,110,.35); }
+.lst-sig-points li:first-child { padding-left: 0; border-left: 0; }
+.lst-sig-points b { display: block; font-size: 1.15rem; font-weight: 600; color: var(--color-gold); }
+.lst-sig-points span { display: block; margin-top: 4px; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.65); }
