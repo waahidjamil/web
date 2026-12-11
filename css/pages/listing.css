@@ -849,3 +849,7 @@ button.lst-btn { font-family: inherit; cursor: pointer; }
 .lst-form-done .lst-done-call { font-size: .9rem; color: var(--color-mid-gray); }
 .lst-form-done a { color: var(--color-gold-dark, var(--color-gold)); text-decoration: none; font-weight: 600; }
 @keyframes lstDoneIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* in-page jumps (Contact tab, Request buttons) land below the fixed menu bar, smoothly */
+html { scroll-behavior: smooth; }
+#request, #film, #gallery, #tour, #neighborhood { scroll-margin-top: 66px; }
