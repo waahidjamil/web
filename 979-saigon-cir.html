@@ -444,7 +444,10 @@
           var h = form.offsetHeight;
           // Desktop: line the card up with the bottom of the photo on the left. Phones: compact card.
           var photo = document.querySelector('.lst-request-photo');
-          if (window.innerWidth > 900 && photo) form.style.height = Math.max(380, Math.round(photo.getBoundingClientRect().bottom - form.getBoundingClientRect().top)) + 'px';
+          if (window.innerWidth > 900 && photo) {
+            var col = Math.round(photo.getBoundingClientRect().bottom - form.getBoundingClientRect().top), ch = Math.min(col, 560);
+            form.style.height = ch + 'px'; form.style.marginTop = Math.round((col - ch) / 2) + 'px'; // centered against the left column
+          }
           else form.style.minHeight = Math.min(h, 440) + 'px';
           form.classList.add('is-done');
           var done = document.createElement('div');
