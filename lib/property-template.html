@@ -254,7 +254,7 @@
         .then(function () {
           // Keep the same white panel: swap the fields for a "Submitted" message.
           var h = form.offsetHeight;
-          form.style.minHeight = (window.innerWidth > 900 ? h : Math.min(h, 460)) + 'px';
+          form.style.minHeight = Math.min(h, 440) + 'px';
           form.classList.add('is-done');
           var done = document.createElement('div');
           done.className = 'lst-form-done'; done.setAttribute('role', 'status');
