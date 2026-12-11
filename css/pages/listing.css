@@ -836,3 +836,16 @@ button.lst-btn { font-family: inherit; cursor: pointer; }
 .lst-thanks { grid-column: 1 / -1; text-align: center; max-width: 640px; margin: 0 auto; padding: 40px 0; }
 .lst-thanks h2 { color: #fff; }
 .lst-thanks h2 em { color: var(--color-gold); font-style: italic; }
+
+/* Form submitted: same white panel, fields swapped for a confirmation */
+.lst-form.is-done > *:not(.lst-form-done) { display: none !important; }
+.lst-form.is-done { display: flex; align-items: center; justify-content: center; }
+.lst-form-done { text-align: center; padding: 30px 10px; animation: lstDoneIn .5s ease both; }
+.lst-done-ico { width: 72px; height: 72px; margin: 0 auto 22px; border-radius: 50%; border: 1px solid var(--color-gold); background: rgba(201,169,110,.12); display: flex; align-items: center; justify-content: center; }
+.lst-done-ico svg { width: 30px; height: 30px; fill: none; stroke: var(--color-gold-dark, var(--color-gold)); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.lst-form-done h3 { font-size: clamp(2rem, 3.4vw, 2.6rem); font-weight: 500; color: var(--color-navy); margin-top: 8px; }
+.lst-form-done h3 em { color: var(--color-gold); font-style: normal; }
+.lst-form-done p { color: var(--color-dark-gray); margin: 14px auto 0; max-width: 360px; line-height: 1.7; }
+.lst-form-done .lst-done-call { font-size: .9rem; color: var(--color-mid-gray); }
+.lst-form-done a { color: var(--color-gold-dark, var(--color-gold)); text-decoration: none; font-weight: 600; }
+@keyframes lstDoneIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
