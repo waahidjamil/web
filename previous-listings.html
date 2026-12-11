@@ -258,6 +258,14 @@
     document.querySelector('.plst-count').lastChild.textContent = ' / ' + n;
     function go(k, smooth) { k = (k + n) % n; track.scrollTo({ left: cards[k].offsetLeft - track.offsetLeft, behavior: smooth === false ? 'auto' : 'smooth' }); }
     function sync() { var k = Math.round(track.scrollLeft / track.clientWidth); if (k !== cur && cards[k]) { cur = k; num.textContent = k + 1; name.textContent = cards[k].dataset.name; } }
+    // Phones: little dots over the photo instead of arrows (swipe to move).
+    var dots = document.createElement('div'); dots.className = 'plst-dots'; dots.setAttribute('aria-hidden', 'true');
+    for (var j = 0; j < n; j++) dots.appendChild(document.createElement('i'));
+    root.appendChild(dots);
+    function paintDots() { for (var j = 0; j < n; j++) dots.children[j].classList.toggle('on', j === cur); }
+    function placeDots() { var film = cards[0].querySelector('.plst-film'); if (film) dots.style.top = (film.getBoundingClientRect().bottom - root.getBoundingClientRect().top - 26) + 'px'; }
+    addEventListener('resize', placeDots); addEventListener('load', placeDots); placeDots(); paintDots();
+    var _sync = sync; sync = function () { _sync(); paintDots(); };
     track.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
     root.querySelector('.prev').addEventListener('click', function () { go(cur - 1); });
     root.querySelector('.next').addEventListener('click', function () { go(cur + 1); });

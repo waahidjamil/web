@@ -903,3 +903,12 @@ html { scroll-behavior: smooth; }
 }
 @keyframes lstSweep { 0%, 55% { left: -60%; } 100% { left: 130%; } }
 @media (prefers-reduced-motion: reduce) { .lst-stickybar .go::after { animation: none; display: none; } }
+
+/* Previous listings on phones: Twitter-style dots on the photo, no arrows (swipe) */
+.plst-dots { display: none; }
+@media (max-width: 900px) {
+  .plst-arrow { display: none !important; }
+  .plst-dots { display: flex; justify-content: center; gap: 7px; position: absolute; left: 0; right: 0; z-index: 3; pointer-events: none; }
+  .plst-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.5); box-shadow: 0 1px 4px rgba(0,0,0,.35); transition: background .2s, transform .2s; }
+  .plst-dots i.on { background: #fff; transform: scale(1.25); }
+}
