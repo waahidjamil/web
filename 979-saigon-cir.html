@@ -442,7 +442,10 @@
         .then(function () {
           // Keep the same white panel: swap the fields for a "Submitted" message.
           var h = form.offsetHeight;
-          form.style.minHeight = Math.min(h, 440) + 'px';
+          // Desktop: line the card up with the bottom of the photo on the left. Phones: compact card.
+          var photo = document.querySelector('.lst-request-photo');
+          if (window.innerWidth > 900 && photo) form.style.height = Math.max(380, Math.round(photo.getBoundingClientRect().bottom - form.getBoundingClientRect().top)) + 'px';
+          else form.style.minHeight = Math.min(h, 440) + 'px';
           form.classList.add('is-done');
           var done = document.createElement('div');
           done.className = 'lst-form-done'; done.setAttribute('role', 'status');
